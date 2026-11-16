@@ -18,7 +18,7 @@ const esc = x => String(x == null ? '' : x).replace(/[&<>"']/g, c => ({ '&': '&a
 const ls = { get(k) { try { return localStorage.getItem(k) } catch (e) { return null } }, set(k, v) { try { localStorage.setItem(k, v) } catch (e) { } }, del(k) { try { localStorage.removeItem(k) } catch (e) { } } };
 
 /* ---------- 狀態(只存本機) ---------- */
-const fresh = () => ({ v: 3, setup: null, a: { fs: 0, hc: 0, rm: 0 }, m: {}, done: {} });
+const fresh = () => ({ v: 3, setup: null, a: { fs: 0, hc: 0, rm: 0 }, m: {}, done: {}, cat: null, seed: 0 });
 let S = fresh();
 try { const o = JSON.parse(ls.get(KEY) || 'null'); if (o && o.v === 3) S = Object.assign(fresh(), o) } catch (e) { }
 const save = () => ls.set(KEY, JSON.stringify(S));
@@ -94,6 +94,32 @@ function cond(c) {
 }
 const showPar = () => cond('p13|par');
 
+/* ---------- 機械貓夥伴及本機廣場 ----------
+   每位同學有一隻機械貓夥伴(隨機配對,可更換);每完成一個模組,廣場多一位機械貓同學。
+   全部只存本機:沒有連線、沒有其他用戶的資料、沒有排名。 */
+const CATS = window.PF_CATS || [];
+const catN = id => { const c = CATS.find(x => x.id === id); return c ? c.n[CL()] : '' };
+const catSrc = id => 'img/cats/' + id + '.webp';
+function ensureCat() { if (!CATS.length) return; if (!S.cat || !CATS.some(c => c.id === S.cat)) S.cat = CATS[Math.floor(Math.random() * CATS.length)].id; if (!S.seed) S.seed = 1 + Math.floor(Math.random() * 1e6) }
+function friends() {
+  const o = CATS.map(c => c.id).filter(x => x !== S.cat); let s = S.seed || 7;
+  for (let i = o.length - 1; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1);[o[i], o[j]] = [o[j], o[i]] }
+  return o.slice(0, Math.min(Object.keys(S.done).length, o.length));
+}
+const PPOS = [[17, 31], [83, 31], [30, 20], [70, 20], [9, 14], [91, 14], [22, 4], [78, 4], [38, 3], [62, 3]];
+function plaza(msg) {
+  ensureCat(); if (!S.cat) return ''; const fr = friends(), show = fr.slice(-10);
+  return `<section class="plaza" aria-label="${esc(T('plzH'))}"><div class="pb say">${esc(msg)}</div>${show.map((id, i) => `<img class="fr" src="${catSrc(id)}" alt="${esc(catN(id))}" style="left:${PPOS[i][0]}%;bottom:${PPOS[i][1]}%" width="199" height="240">`).join('')}<img class="me" src="${catSrc(S.cat)}" alt="${esc(T('plzMe', { n: catN(S.cat) }))}" width="199" height="240"><button class="pbtn" data-a="catsheet" id="catbtn">${esc(T('plzChange'))}</button></section>
+   <p class="fine say">${esc(fr.length ? T('plzN', { n: fr.length }) : T('plz0'))}</p>`;
+}
+function catSheet() {
+  const old = $('sheet'); if (old) { old.remove(); const b = $('catbtn'); if (b) b.focus(); return }
+  const el = document.createElement('div'); el.className = 'sheet'; el.id = 'sheet';
+  el.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="${esc(T('plzPick'))}"><div class="row sb"><h2>${esc(T('plzPick'))}</h2><button class="btn s" data-a="catsheet" id="shx">${esc(T('close'))}</button></div><p class="fine">${esc(T('plzPickP'))}</p>
+   <div class="catgrid">${CATS.map(c => `<button data-a="catpick" data-c="${c.id}" aria-pressed="${S.cat === c.id}"><img src="${catSrc(c.id)}" alt="" loading="lazy" width="199" height="240">${esc(c.n[CL()])}</button>`).join('')}</div></div>`;
+  document.body.appendChild(el); $('shx').focus();
+}
+
 /* ---------- 模組 ---------- */
 const mods = trk => X[trk].mods.filter(m => !m.for || !S.setup || !(has('2a') || has('2b')) || m.for.some(has));
 const mod = (trk, id) => X[trk].mods.find(m => m.id === id);
@@ -104,7 +130,8 @@ function nextMod(trk) { return mods(trk).find(m => !isDone(trk, m.id)) || null }
 function progress(trk) { const a = mods(trk); return { n: a.filter(m => isDone(trk, m.id)).length, all: a.length } }
 function blocks(bs, out) { out = out || []; bs.forEach(b => { if (b[0] === 'if') { if (cond(b[1])) blocks(b[2], out) } else out.push(b) }); return out }
 
-function guide(txt) { return `<div class="guide"><img src="img/f0.webp" alt="" width="52" height="52"><div class="bub say"><b>${esc(T('cat'))}</b>${fx(txt)}</div></div>` }
+let CURM = null;   // 目前模組(賽道二五個準則模組由對應的思維英雄做教練)
+function guide(txt) { const h = CURM && CURM.hero; return `<div class="guide"><img src="img/f${h || 0}.webp" alt="" width="52" height="52"><div class="bub say"><b>${esc(h ? X.ui.heroN[h - 1] : T('cat'))}</b>${fx(txt)}</div></div>` }
 const t3sub = () => { const d = (S.m['t3.m1'] || { d: {} }).d.sub; return d === 1 ? 'b' : 'a' };
 const cntOf = (s, unit) => unit === 'w' ? (s.trim() ? s.trim().split(/\s+/).length : 0) : s.replace(/\s/g, '').length;
 
@@ -270,13 +297,17 @@ function vHome() {
   else if (it.t1) today = `<section class="today"><span class="eb">${esc(T('todayEb'))} · ${esc(trkName('t1'))}</span><h2>${esc(T('t1TodayH', { g: X.ui.grades[s.g] }))}</h2><p>${esc(T('t1TodayP'))}</p><button class="btn" data-a="leg" data-h="t1-${s.g.toLowerCase()}">${esc(T('start'))} →</button></section>`;
   else { const ms = S.m[mkey(it.trk, it.m.id)]; today = `<section class="today"><span class="eb">${esc(T('todayEb'))} · ${esc(trkName(it.trk))}</span><h2>${esc(it.m.t)}</h2><p>${esc(T('mins', { n: it.m.mins }))} · ${esc(it.m.aim)}</p><a class="btn" href="${href(it.trk, it.m.id)}">${esc(T(ms && ms.step ? 'cont' : 'start'))} →</a></section>` }
   const prog = myTrks().map(trk => {
-    if (trk === 't1') return `<div class="card prog"><div class="hd"><b>${esc(trkName('t1'))}</b><span>${esc(T('t1Soon'))}</span></div><p class="dl">${dlLine('t1')}</p><a class="lnk" href="${href('t1')}">${esc(T('openMap'))} →</a></div>`;
+    if (trk === 't1') return `<div class="card prog"><div class="hd"><b><img src="img/f6.webp" alt="" width="34" height="34">${esc(trkName('t1'))}</b><span>${esc(T('t1Soon'))}</span></div><p class="dl">${dlLine('t1')}</p><a class="lnk" href="${href('t1')}">${esc(T('openMap'))} →</a></div>`;
     const p = progress(trk), who = trk === 't2' ? ['2a', '2b'].filter(has) : [trk];
-    return `<div class="card prog"><div class="hd"><b>${esc(trkName(trk))}${trk === 't2' ? ' · ' + who.map(x => x.toUpperCase()).join('＋') : ''}</b><span>${esc(T('progN', p))}</span></div>
+    return `<div class="card prog"><div class="hd"><b><img src="img/f${trk === 't2' ? 5 : 0}.webp" alt="" width="34" height="34">${esc(trkName(trk))}${trk === 't2' ? ' · ' + who.map(x => x.toUpperCase()).join('＋') : ''}</b><span>${esc(T('progN', p))}</span></div>
      <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="${p.all}" aria-valuenow="${p.n}" aria-label="${esc(trkName(trk))}"><i style="width:${p.all ? Math.round(p.n / p.all * 100) : 0}%"></i></div>
      ${who.map(w => `<p class="dl">${dlLine(w)}</p>`).join('')}<a class="lnk" href="${href(trk)}">${esc(T('openMap'))} →</a></div>`
   }).join('');
+  ensureCat(); save();
+  const tc = S.cat ? `<img class="tcat" src="${catSrc(S.cat)}" alt="" width="199" height="240">` : '';
+  today = today.replace('<section class="today">', '<section class="today' + (tc ? ' hascat' : '') + '">').replace('</section>', tc + '</section>');
   return `<span class="eb">${esc(T('homeEb'))}</span><h1>${esc(T(s.role === 'p' ? 'homeHP' : 'homeH'))}</h1>
+   ${plaza(T(!it ? 'plzHiDone' : s.role === 'p' ? 'plzHiP' : 'plzHi', { n: catN(S.cat) }))}
    <p><span class="tag">${esc(X.ui.grades[s.g])}</span>${s.tr.map(t => `<span class="tag ${trkOf(t)}">${esc(X.ui['c_' + t])}</span>`).join('')}${s.city ? `<span class="tag">${esc(T('cityTag'))}</span>` : ''}<a class="lnk" href="${href('setup')}">${esc(T('change'))}</a></p>
    ${s.city && has('t1') ? `<div class="okbox say">${fx(T('cityNote'))}</div>` : ''}
    ${today}
@@ -314,7 +345,7 @@ function vSetup() {
 /* 培訓地圖 */
 function vMap(trk) {
   const D = X[trk], list = mods(trk), nx = nextMod(trk), who = trk === 't2' ? ['2a', '2b'].filter(has) : [trk];
-  const item = (m, i) => { const done = isDone(trk, m.id), ms = S.m[mkey(trk, m.id)]; return `<li><a href="${href(trk, m.id)}" class="${done ? 'done' : nx && nx.id === m.id ? 'cur' : ''}"><span class="no" aria-hidden="true">${done ? '✓' : i + 1}</span><span class="tx"><b>${esc(m.t)}</b><small>${esc(m.tag)} · ${esc(T('mins', { n: m.mins }))}</small></span><span class="st">${esc(done ? T('stDone') : ms && ms.step ? T('stGo') : '')}</span></a></li>` };
+  const item = (m, i) => { const done = isDone(trk, m.id), ms = S.m[mkey(trk, m.id)]; return `<li><a href="${href(trk, m.id)}" class="${done ? 'done' : nx && nx.id === m.id ? 'cur' : ''}">${m.hero ? `<img class="hf" src="img/f${m.hero}.webp" alt="" width="48" height="48">` : `<span class="no" aria-hidden="true">${done ? '✓' : i + 1}</span>`}<span class="tx"><b>${esc(m.t)}</b><small>${m.hero ? esc(X.ui.heroN[m.hero - 1]) + ' · ' : ''}${esc(m.tag)} · ${esc(T('mins', { n: m.mins }))}</small></span>${!done && nx && nx.id === m.id && S.cat ? `<img class="here" src="${catSrc(S.cat)}" alt="${esc(T('here'))}" width="199" height="240">` : `<span class="st">${esc(done ? T('stDone') : ms && ms.step ? T('stGo') : '')}</span>`}</a></li>` };
   let h = `<span class="eb">${esc(T('mapEb'))}</span><h1>${esc(D.name)}</h1><p class="lead say">${fx(D.lead)}</p>`;
   if (D.see) h += `<div class="okbox say">${fx(D.see)}</div>`;
   if (!S.setup) h += `<div class="warnbox say">${esc(T('needSetup'))} <a class="lnk" href="${href('setup')}">${esc(T('nav_setup'))} →</a></div>`;
@@ -337,11 +368,11 @@ function vT1() {
 }
 /* 模組頁 */
 function vMod(trk, id) {
-  const M = mod(trk, id); if (!M) return vMap(trk);
+  const M = mod(trk, id); if (!M) return vMap(trk); CURM = M;
   const ms = mst(trk, id), n = M.steps.length, list = mods(trk), idx = list.findIndex(m => m.id === id);
   if (ms.step >= n) {
-    const nx = nextMod(trk), d = new Date(S.done[mkey(trk, id)] || Date.now());
-    return `<span class="eb">${esc(X[trk].name)}</span><h1>${esc(T('modDoneH'))}</h1><div class="stampbig" role="img" aria-label="${esc(T('stDone'))}"><span>${esc(T('stDone'))}<br><small>${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}</small></span></div>
+    ensureCat(); const nx = nextMod(trk), d = new Date(S.done[mkey(trk, id)] || Date.now()), FR = friends(), NF = FR[FR.length - 1];
+    return `<span class="eb">${esc(X[trk].name)}</span><h1>${esc(T('modDoneH'))}</h1><div class="celebr">${S.cat ? `<img src="${catSrc(S.cat)}" alt="" width="199" height="240">` : ''}<div class="stampbig" role="img" aria-label="${esc(T('stDone'))}"><span>${esc(T('stDone'))}<br><small>${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}</small></span></div>${NF ? `<img class="nf" src="${catSrc(NF)}" alt="" width="199" height="240">` : ''}</div>${NF ? `<p class="okbox say" style="text-align:center">${esc(T('plzNew', { n: catN(NF), all: FR.length }))}</p>` : ''}
      <p class="lead say" style="text-align:center"><b>${esc(M.t)}</b><br>${fx(M.take || '')}</p>
      <div class="row" style="justify-content:center">${nx ? `<a class="btn" href="${href(trk, nx.id)}">${esc(T('nextMod'))}：${esc(nx.t)} →</a>` : `<a class="btn" href="${href('home')}">${esc(T('backHome'))} →</a>`}<a class="btn s" href="${href(trk)}">${esc(T('backMap'))}</a><button class="btn s" data-a="redo">${esc(T('redo'))}</button></div><p class="fine" style="text-align:center">${esc(T('rest'))}</p>`;
   }
@@ -377,7 +408,7 @@ function render(focusKey) {
   document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   $('lang').setAttribute('aria-label', T('langAria')); $('disp').setAttribute('aria-label', T('dispH')); $('disp').title = T('dispH');
   const up = R.mod ? href(v) : href('home'), bk = $('back');
-  bk.classList.toggle('hide', v === 'home' && !R.mod); bk.href = up; bk.textContent = '←'; bk.setAttribute('aria-label', R.mod ? T('backMap') : T('backHome'));
+  bk.classList.toggle('hide', v === 'home' && !R.mod); $('mark').classList.toggle('hide', !(v === 'home' && !R.mod)); bk.href = up; bk.textContent = '←'; bk.setAttribute('aria-label', R.mod ? T('backMap') : T('backHome'));
   let h;
   if (v === 'home') h = vHome(); else if (v === 'setup') h = vSetup(); else if (v === 't1') h = vT1();
   else if (v === 't2' || v === 't3') h = R.mod ? vMod(v, R.mod) : vMap(v);
@@ -431,6 +462,8 @@ document.addEventListener('click', e => {
   if (d.a === 'a11y') { if (d.k === 'dark') { const on = ls.get(TKEY) === 'dark'; on ? ls.set(TKEY, 'light') : ls.set(TKEY, 'dark') } else S.a[d.k] = S.a[d.k] ? 0 : 1; save(); applyA11y(); sheet(); sheet(); return }
   if (d.a === 'clr') { if (!d.sure) { d.sure = '1'; b.textContent = T('clrSure'); setTimeout(() => { if (b.isConnected) { delete b.dataset.sure; b.textContent = T('clr') } }, 4000); return } ls.del(KEY); ls.del(LEG); S = fresh(); W = null; applyA11y(); location.hash = '#' + LANG; lastRoute = ''; reroute(); toast(T('cleared')); return }
   if (d.a === 'leg') { toLegacy(d.h); return }
+  if (d.a === 'catsheet') { catSheet(); return }
+  if (d.a === 'catpick') { S.cat = d.c; save(); $('sheet').remove(); render(false); const cb = $('catbtn'); if (cb) cb.focus(); toast(T('plzNow', { n: catN(S.cat) })); return }
   if (d.a === 'tts') { sayPage(); return }
   /* 設定 */
   if (d.a === 'sutr') { const i = W.tr.indexOf(d.t); i < 0 ? W.tr.push(d.t) : W.tr.splice(i, 1); W.tr.sort((a, b) => TRK.indexOf(a) - TRK.indexOf(b)); if (!W.tr.includes('t1')) W.city = false; render(fk); return }
@@ -441,7 +474,7 @@ document.addEventListener('click', e => {
   if (d.a === 'sunext') {
     if (b.getAttribute('aria-disabled')) { toast(T(['suG1', 'suG2', 'suG3'][W.step])); return }
     if (W.step < 2) { W.step++; render(); return }
-    S.setup = { tr: W.tr, g: W.g, role: W.role, city: !!W.city }; save(); W = null; location.hash = '#' + LANG; lastRoute = ''; reroute(); return
+    S.setup = { tr: W.tr, g: W.g, role: W.role, city: !!W.city }; ensureCat(); save(); W = null; location.hash = '#' + LANG; lastRoute = ''; reroute(); return
   }
   /* 模組 */
   if (!R.mod) return; const trk = R.view, ms = mst(trk, R.mod), D = ms.d, id = d.id, re = () => { save(); render(fk) };

@@ -97,6 +97,29 @@ ul.ul{margin:.2em 0 .8em;padding-left:1.25em}ul.ul li{margin:.25em 0}
 .nav2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .nav2 a,.nav2 button{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:64px;text-decoration:none;color:var(--ink);font-weight:800;box-shadow:var(--shadow)}
 .nav2 small{display:block;font-weight:600;color:var(--ink3);font-size:.78rem}
+/* 機械貓廣場(本機:每完成一個模組,多一位機械貓同學;不連線、不上傳) */
+.plaza{position:relative;border-radius:20px;overflow:hidden;margin:10px 0 6px;aspect-ratio:16/11;background:#DCEBF7 url(../img/plaza_wide.webp) center 60%/cover no-repeat;border:1px solid var(--line);box-shadow:var(--shadow)}
+.plaza img{position:absolute;width:auto;transform:translateX(-50%);filter:drop-shadow(0 5px 5px rgba(20,30,80,.28))}
+.plaza .me{left:50%;bottom:17%;height:47%;z-index:3;animation:bob 3.2s ease-in-out infinite}
+.plaza .fr{height:25%;z-index:2}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-5px)}}
+.plaza .pb{position:absolute;left:10px;right:10px;top:10px;background:rgba(255,255,255,.94);color:#1F1A2B;border-radius:14px;padding:8px 12px;font-weight:800;font-size:.9rem;line-height:1.45;z-index:4;box-shadow:0 2px 10px rgba(20,30,80,.15)}
+.plaza .pbtn{position:absolute;right:8px;bottom:8px;z-index:5;min-height:44px;border-radius:99px;border:0;background:rgba(31,26,43,.82);color:#fff;font-weight:800;font-size:.82rem;padding:6px 14px}
+.catgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.catgrid button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 2px 4px;min-height:44px;font-size:.72rem;font-weight:700;line-height:1.25}
+.catgrid button[aria-pressed="true"]{border-color:var(--pf);background:var(--pfsoft)}
+.catgrid img{display:block;height:74px;width:auto;margin:0 auto 2px}
+.today{position:relative;overflow:hidden}.today .tcat{position:absolute;right:6px;bottom:0;height:104px;width:auto;opacity:.98}
+.today.hascat h2,.today.hascat p{padding-right:84px}
+.prog .hd img{width:34px;height:34px;border-radius:50%;background:var(--pfsoft);border:2px solid var(--pf);vertical-align:middle;margin-right:6px}
+.map .hf{flex:none;width:48px;height:48px;border-radius:50%;background:var(--pfsoft);border:2px solid var(--pf)}
+.map a.done .hf{border-color:var(--ok)}
+.map .here{flex:none;height:54px;width:auto}
+.celebr{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:8px 0}
+.celebr img{height:120px;width:auto}.celebr img.nf{height:96px;animation:pop2 .7s ease-out}
+.celebr .stampbig{margin:0 0 6px;width:118px;height:118px;font-size:.9rem}
+@keyframes pop2{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+#mark{flex:none;display:inline-grid;place-items:center}#mark.hide{display:none}
 /* 設定三步 */
 .steps3{display:flex;gap:6px;margin:6px 0 14px}
 .steps3 i{flex:1;height:8px;border-radius:9px;background:var(--line)}.steps3 i.on{background:var(--pf)}
