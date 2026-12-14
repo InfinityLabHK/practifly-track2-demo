@@ -31,5 +31,5 @@
 
 ## 港生活．講生活（財商遊戲）
 
-- 可玩版 v2.0-a1：https://infinitylabhk.github.io/practifly-track2-demo/hk-life/ （`hk-life/index.html`，五回合，不用帳號，進度只存在本機瀏覽器）
+- 可玩版 v2.0-a2：https://infinitylabhk.github.io/practifly-track2-demo/hk-life/ （`hk-life/index.html`，維港環島 3D 場景，五回合，不用帳號，進度只存在本機瀏覽器；網址加 `?street=1` 可看舊直街版）
 - 3D 小鎮展示：https://infinitylabhk.github.io/practifly-track2-demo/hk-life/showcase.html
