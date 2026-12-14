@@ -28,3 +28,8 @@
 | activity-images-A4-sc.pdf | 活動圖片(網頁與卡的實際畫面) |
 
 賽道一用模擬練習題,賽道二用兩條示範題,都不是正式比賽題目。正式題目、提交方式、截止日期及評分細則,以章程及大會公布為準。
+
+## 港生活．講生活（財商遊戲）
+
+- 可玩版 v2.0-a1：https://infinitylabhk.github.io/practifly-track2-demo/hk-life/ （`hk-life/index.html`，五回合，不用帳號，進度只存在本機瀏覽器）
+- 3D 小鎮展示：https://infinitylabhk.github.io/practifly-track2-demo/hk-life/showcase.html
