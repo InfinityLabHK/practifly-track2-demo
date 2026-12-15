@@ -29,7 +29,7 @@ body.tour .bar{height:7vh}
 .brand small{font-weight:600;opacity:.6;font-size:12px}
 body.tour .brand{opacity:0}
 </style>
-<div class="brand"><i></i>港生活．講生活 <small>v2.0 3D 小鎮 · 12/14 版</small></div>
+<div class="brand"><i></i>港生活．講生活 <small>v2.0 3D 小鎮 · 12/15 版</small></div>
 
 <style>
 .title{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity 1.2s}
@@ -351,6 +351,9 @@ M3.NAMES={home:'星光小屋',work:'百業廣場',market:'心願市集',bank:'�
 let SIGN_ON=true; M3.setSigns=v=>{SIGN_ON=!!v};
 function sign(p,L,text,w,h,x,y,z,opt){ if(!SIGN_ON){ return new THREE.Group(); }
   opt = opt||{};
+  let key=null; for(const k in (M3.NAMES||{})) if(M3.NAMES[k]===text) key=k;
+  if(!opt.legacy && M3.plaque && key){
+    const pg = M3.plaque({w:Math.max(w,h/.3), text, en:M3.EN[key==='light'?'dream':key]||'', icon:false, leg:0}); pg.position.set(x,y,z); p.add(pg); return pg; }
   const g = new THREE.Group(); g.position.set(x,y,z); p.add(g);
   box(g,L,w,h,.22,.06,mat('wood',opt.frame||PAL.woodD),0,0,0);
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round(512*h/w);
@@ -367,6 +370,34 @@ function sign(p,L,text,w,h,x,y,z,opt){ if(!SIGN_ON){ return new THREE.Group(); }
   return g;
 }
 M3.sign = sign;
+/* ================= v2.0-a4：地標名牌（琺瑯牌：深藍底、金邊、白字＋英文副題；遊戲及展示共用） ================= */
+M3.EN={work:'WORK PLAZA',bank:'STAR COIN BANK',home:'STARLIGHT HOME',fate:'FORTUNE PIER',market:'WISH MARKET',shield:'STAR SHIELD STATION',dream:'DREAM LIGHTHOUSE',shop:'SEASIDE SHOP'};
+M3.plaque=function(o){o=o||{};const W=o.w||6,H=W*.3,leg=o.leg==null?.9:o.leg,icon=o.icon!==false;
+  const g=new THREE.Group(),CW=1024,CH=Math.round(CW*H/W);
+  const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;tx.generateMipmaps=true;tx.minFilter=THREE.LinearMipmapLinearFilter;
+  const sh=new THREE.Shape(),r=H*.32,w2=W/2,h2=H/2;sh.moveTo(-w2+r,-h2);sh.lineTo(w2-r,-h2);sh.quadraticCurveTo(w2,-h2,w2,-h2+r);sh.lineTo(w2,h2-r);sh.quadraticCurveTo(w2,h2,w2-r,h2);sh.lineTo(-w2+r,h2);sh.quadraticCurveTo(-w2,h2,-w2,h2-r);sh.lineTo(-w2,-h2+r);sh.quadraticCurveTo(-w2,-h2,-w2+r,-h2);
+  const gold=new THREE.MeshStandardMaterial({color:C(0xD9A93C),metalness:.75,roughness:.32}),navy=new THREE.MeshStandardMaterial({color:C(0x1A2E52),metalness:.2,roughness:.6});
+  const body=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.04,bevelSize:.05,bevelSegments:2,curveSegments:8}),gold);body.position.z=-.16;g.add(body);
+  const fg=new THREE.ShapeGeometry(sh,8);const uv=fg.attributes.uv,pos=fg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)+w2)/W,(pos.getY(i)+h2)/H);
+  const fm=new THREE.MeshBasicMaterial({map:tx,toneMapped:false}),face=new THREE.Mesh(fg,fm);face.position.z=.045;face.scale.set(.965,.9,1);g.add(face);
+  if(leg>0)[-1,1].forEach(sx=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,leg+.3,10),navy);p.position.set(sx*W*.3,-h2-leg/2+.12,-.1);g.add(p);const cap=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),gold);cap.position.set(sx*W*.3,-h2-leg+.02,-.1);g.add(cap)});
+  const col='#'+new THREE.Color(o.color||0x3FA894).getHexString(),en=o.en||'';
+  function draw(text,isGold){const x=cv.getContext('2d');x.clearRect(0,0,CW,CH);
+    const bg=x.createLinearGradient(0,0,0,CH);bg.addColorStop(0,isGold?'#4A2E0C':'#24406E');bg.addColorStop(1,isGold?'#2E1C06':'#13284A');x.fillStyle=bg;x.fillRect(0,0,CW,CH);
+    x.strokeStyle=isGold?'rgba(255,214,120,.9)':'rgba(232,193,90,.75)';x.lineWidth=5;const m=16,rr=CH*.28;x.beginPath();x.roundRect?x.roundRect(m,m,CW-2*m,CH-2*m,rr):x.rect(m,m,CW-2*m,CH-2*m);x.stroke();
+    let ox=0;if(icon){const cx=CH*.62,cy=CH/2,R=CH*.36;x.fillStyle=col;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle='rgba(255,255,255,.92)';x.beginPath();x.arc(cx,cy,R*.8,0,7);x.fill();ox=CH*1.08}
+    const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif',avail=CW-ox-CH*.42,t=String(text||'');
+    let fs=Math.round(CH*(en?.46:.56));x.font=`900 ${fs}px ${F}`;while(x.measureText(t).width>avail&&fs>CH*.24){fs-=4;x.font=`900 ${fs}px ${F}`}
+    const cxT=ox+(CW-ox-CH*.18)/2,ty=en?CH*.43:CH*.53;x.textAlign='center';x.textBaseline='middle';
+    if(x.letterSpacing!==undefined)x.letterSpacing=Math.round(fs*.06)+'px';
+    x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=6;x.shadowOffsetY=3;x.fillStyle='#FFFFFF';x.fillText(t,cxT,ty);x.shadowColor='transparent';
+    if(en){let es=Math.round(CH*.13);x.font=`800 ${es}px "Montserrat","Avenir Next","Segoe UI",Arial,sans-serif`;if(x.letterSpacing!==undefined)x.letterSpacing=Math.round(es*.28)+'px';while(x.measureText(en).width>avail&&es>14){es-=1;x.font=`800 ${es}px "Montserrat","Avenir Next","Segoe UI",Arial,sans-serif`}x.fillStyle=isGold?'#FFD983':'#E8C15A';x.fillText(en,cxT,CH*.76)}
+    if(x.letterSpacing!==undefined)x.letterSpacing='0px';
+    if(isGold){x.fillStyle='#FFD24A';x.font=`900 ${Math.round(CH*.2)}px ${F}`;x.fillText('★',CW-CH*.32,CH*.28)}
+    tx.needsUpdate=true}
+  draw(o.text,o.gold);g.userData.plaque={c:cv,tx,draw,W,H,iconX:icon?(-w2+H*.62*W/W*(1)):0};
+  g.userData.plaque.iconX=icon?-w2+(CH*.62/CW)*W:0;return g};
+
 
 /* ================= 心願市集 ================= */
 M3.market = function(opts){

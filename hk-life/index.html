@@ -452,6 +452,13 @@ body.town.ring[data-scr=market] .mtwo{grid-template-columns:1fr}
 @media(max-width:899px){body.town.ring[data-scr=market] #app{max-height:min(84vh,calc(100vh - var(--hudh,140px) - 6px))}body.town.ring.pop[data-scr=market] #sheetT{display:none!important}}
 .prdch em{letter-spacing:0!important;font-size:7.6pt!important;color:#5d7480!important}.prkb{margin-top:.8mm}.prdcs{gap:2mm}.prdc{padding:2.2mm 3.2mm}.prdc p{margin:.6mm 0 0}
 body.town.ring .pbar .pbx{order:3!important;flex-basis:100%!important}body.town.ring .pbar h2{min-width:10em}
+
+.prpill .pbi{position:relative;height:17mm;display:flex;align-items:center;justify-content:center}.prpill .prbdg{height:17mm;width:auto;filter:drop-shadow(0 2mm 3mm rgba(0,0,0,.35))}
+.prpill.locked .prbdg{filter:grayscale(1) brightness(.75);opacity:.45}.prpill .lk{position:absolute;font-size:10pt;right:calc(50% - 9mm);bottom:0}
+.prsum{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm}.prsum>div{background:#fff;border:1pt solid var(--pl);border-radius:2.2mm;padding:2.2mm 2.6mm;font-size:7.9pt;line-height:1.45;color:#41565f}
+.prsum .c{display:inline-block;font-size:6.6pt;font-weight:800;color:#fff;background:var(--teal);border-radius:99mm;padding:.2mm 1.8mm;margin-right:1.4mm}.prsum b{font-size:8.8pt;color:#17323b}.prsum p{margin:.8mm 0 0}
+@media(max-width:760px){.prsum{grid-template-columns:1fr}}
+.prmeth td,.prmeth th{padding:.8mm 2mm!important}
 </style></head><body>
 <canvas id="town" aria-hidden="true"></canvas><div id="hud" role="banner"></div><main id="app"></main><div id="townui" role="region" aria-label="小鎮操作"></div><button id="sheetT" class="btn sm alt" data-act="sheet" aria-label="收起或展開面板">收起／展開</button><div id="mm" aria-hidden="true"><img data-art="minimap" alt=""><i id="mmdot"></i></div><div id="adm"></div><div id="fx" aria-live="polite"></div>
 <script>
@@ -464,7 +471,7 @@ const DATA={"rules":"V1205-RC8-UI-DICE","jobs":[{"id":"J01","p":"A","s":"O","nam
 const T2S={"並": "并", "乾": "干", "亂": "乱", "佈": "布", "佔": "占", "來": "来", "係": "系", "倉": "仓", "個": "个", "們": "们", "側": "侧", "傘": "伞", "備": "备", "傳": "传", "傷": "伤", "僱": "雇", "價": "价", "儀": "仪", "優": "优", "儲": "储", "兌": "兑", "兒": "儿", "內": "内", "兩": "两", "冊": "册", "別": "别", "則": "则", "剛": "刚", "創": "创", "劃": "划", "劇": "剧", "動": "动", "務": "务", "勞": "劳", "勵": "励", "區": "区", "協": "协", "卻": "却", "參": "参", "吳": "吴", "員": "员", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚨": "咙", "嚮": "向", "國": "国", "圍": "围", "園": "园", "圓": "圆", "圖": "图", "堅": "坚", "報": "报", "場": "场", "塊": "块", "塗": "涂", "壞": "坏", "夠": "够", "夢": "梦", "夥": "伙", "夾": "夹", "娛": "娱", "媽": "妈", "學": "学", "實": "实", "審": "审", "寫": "写", "寵": "宠", "寶": "宝", "將": "将", "專": "专", "尋": "寻", "對": "对", "導": "导", "屜": "屉", "層": "层", "屬": "属", "島": "岛", "師": "师", "帳": "帐", "帶": "带", "幣": "币", "幫": "帮", "幾": "几", "庫": "库", "廚": "厨", "廣": "广", "張": "张", "強": "强", "後": "后", "徑": "径", "從": "从", "復": "复", "愛": "爱", "態": "态", "慣": "惯", "慮": "虑", "慳": "悭", "憶": "忆", "應": "应", "戰": "战", "戲": "戏", "戶": "户", "捨": "舍", "捲": "卷", "掛": "挂", "揀": "拣", "換": "换", "損": "损", "搶": "抢", "摺": "折", "撐": "撑", "撥": "拨", "撿": "捡", "擁": "拥", "擇": "择", "擊": "击", "擋": "挡", "擔": "担", "據": "据", "擬": "拟", "擲": "掷", "擺": "摆", "攝": "摄", "攤": "摊", "數": "数", "斷": "断", "於": "于", "時": "时", "暢": "畅", "暫": "暂", "暱": "昵", "曆": "历", "書": "书", "會": "会", "東": "东", "條": "条", "棄": "弃", "棧": "栈", "業": "业", "構": "构", "樂": "乐", "樓": "楼", "標": "标", "樣": "样", "樹": "树", "橋": "桥", "機": "机", "橫": "横", "檔": "档", "檢": "检", "檻": "槛", "櫚": "榈", "欄": "栏", "歡": "欢", "歷": "历", "歸": "归", "氣": "气", "決": "决", "沒": "没", "況": "况", "淨": "净", "減": "减", "測": "测", "準": "准", "溫": "温", "滿": "满", "漁": "渔", "潤": "润", "濕": "湿", "濟": "济", "濱": "滨", "瀏": "浏", "灣": "湾", "為": "为", "無": "无", "熱": "热", "燈": "灯", "燒": "烧", "燙": "烫", "營": "营", "爐": "炉", "狀": "状", "獎": "奖", "獨": "独", "獲": "获", "獸": "兽", "現": "现", "環": "环", "產": "产", "畫": "画", "當": "当", "疇": "畴", "疊": "叠", "療": "疗", "發": "发", "盤": "盘", "確": "确", "碼": "码", "磚": "砖", "礎": "础", "礙": "碍", "禮": "礼", "稅": "税", "種": "种", "稱": "称", "積": "积", "穩": "稳", "穫": "获", "競": "竞", "筆": "笔", "節": "节", "範": "范", "築": "筑", "簡": "简", "簽": "签", "籌": "筹", "籠": "笼", "籤": "签", "粵": "粤", "糧": "粮", "紀": "纪", "約": "约", "紅": "红", "紋": "纹", "紙": "纸", "級": "级", "紮": "扎", "細": "细", "紹": "绍", "終": "终", "組": "组", "結": "结", "絡": "络", "給": "给", "統": "统", "經": "经", "綠": "绿", "維": "维", "網": "网", "線": "线", "編": "编", "練": "练", "縮": "缩", "總": "总", "繞": "绕", "繪": "绘", "繹": "绎", "繼": "继", "續": "续", "義": "义", "習": "习", "聞": "闻", "聲": "声", "職": "职", "聽": "听", "腦": "脑", "腳": "脚", "腸": "肠", "膚": "肤", "臉": "脸", "與": "与", "興": "兴", "舉": "举", "舊": "旧", "舖": "铺", "華": "华", "萬": "万", "葉": "叶", "著": "着", "藍": "蓝", "藝": "艺", "蘿": "萝", "處": "处", "號": "号", "虧": "亏", "螢": "萤", "術": "术", "裏": "里", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "褲": "裤", "見": "见", "規": "规", "視": "视", "親": "亲", "覺": "觉", "覽": "览", "觀": "观", "訂": "订", "計": "计", "訊": "讯", "討": "讨", "託": "托", "記": "记", "設": "设", "訴": "诉", "診": "诊", "評": "评", "試": "试", "詩": "诗", "話": "话", "該": "该", "詳": "详", "誌": "志", "認": "认", "語": "语", "說": "说", "誰": "谁", "課": "课", "調": "调", "請": "请", "論": "论", "講": "讲", "謝": "谢", "謹": "谨", "識": "识", "議": "议", "護": "护", "讀": "读", "變": "变", "讓": "让", "負": "负", "財": "财", "貨": "货", "販": "贩", "責": "责", "貴": "贵", "買": "买", "貸": "贷", "費": "费", "貼": "贴", "資": "资", "賞": "赏", "賣": "卖", "賺": "赚", "購": "购", "賽": "赛", "贈": "赠", "跡": "迹", "車": "车", "軟": "软", "軸": "轴", "較": "较", "載": "载", "輔": "辅", "輕": "轻", "輛": "辆", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "辦": "办", "辭": "辞", "農": "农", "這": "这", "連": "连", "週": "周", "進": "进", "遊": "游", "運": "运", "過": "过", "達": "达", "遠": "远", "適": "适", "遲": "迟", "選": "选", "遺": "遗", "還": "还", "邊": "边", "邏": "逻", "郵": "邮", "醫": "医", "釋": "释", "針": "针", "鈕": "钮", "鉛": "铅", "銀": "银", "銷": "销", "錄": "录", "錢": "钱", "錯": "错", "錶": "表", "鍵": "键", "鎖": "锁", "鎮": "镇", "鏈": "链", "鏡": "镜", "鐘": "钟", "長": "长", "門": "门", "閉": "闭", "開": "开", "閒": "闲", "間": "间", "閱": "阅", "闆": "板", "闊": "阔", "關": "关", "闡": "阐", "陳": "陈", "陸": "陆", "陽": "阳", "隊": "队", "階": "阶", "際": "际", "隨": "随", "險": "险", "隱": "隐", "雙": "双", "雞": "鸡", "離": "离", "難": "难", "電": "电", "靜": "静", "響": "响", "頁": "页", "頂": "顶", "項": "项", "順": "顺", "須": "须", "預": "预", "頒": "颁", "領": "领", "頭": "头", "題": "题", "額": "额", "顏": "颜", "願": "愿", "類": "类", "顧": "顾", "顯": "显", "風": "风", "颱": "台", "飯": "饭", "飲": "饮", "飾": "饰", "餅": "饼", "養": "养", "餘": "余", "館": "馆", "饋": "馈", "馬": "马", "騎": "骑", "驗": "验", "驚": "惊", "驟": "骤", "體": "体", "鬆": "松", "魚": "鱼", "鳥": "鸟", "麵": "面", "麼": "么", "黃": "黄", "點": "点", "齊": "齐", "齒": "齿"};
 // ===== P2-21 總開關：發佈版改為 false，「原型」「測試值」「測試計法」字樣會一次過拿走（v0.9.3：已定名，數學題已審，不再有「暫名」「示範題・待審核」） =====
 const DRAFT_LABELS=false;
-const VER='v2.0-a3';
+const VER='v2.0-a4';
 const DR=(s,alt='')=>DRAFT_LABELS?s:alt;
 const GAME='港生活．講生活';
 const TITLE=()=>DRAFT_LABELS?`${GAME}｜原型 ${VER}`:GAME;
@@ -1067,7 +1074,7 @@ function mkSign(sc,key,L,y,z,W,leg){W=W||6.2;const c=document.createElement('can
  const bd=new THREE.Mesh(new THREE.BoxGeometry(W,H,.3),[wood,wood,wood,wood,face,wood]);g.add(bd);[-1,1].forEach(s=>{const ph=leg||.8,p=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,ph,8),wood);p.position.set(s*W*.34,-H/2-ph/2+.1,-.06);g.add(p)});
  const ic=mkIcon(key);if(ic){ic.position.set(-W/2+.78,.05,.55);ic.userData.y=.05;ic.userData.ph=L.x;g.add(ic);TOWN.icons.push(ic)}
  g.position.set(L.x,y,z);g.rotation.x=leg?0:.1;g.userData={c,tx,key,text:L.n,col:L.r,ic:!!ic};sc.add(g);TOWN.signs.push(g);return g}
-function drawSigns(){(TOWN.signs||[]).forEach(g=>{const u=g.userData,x=u.c.getContext('2d'),col='#'+u.col.toString(16).padStart(6,'0'),rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
+function drawSigns(){if(TOWN.ring3){(TOWN.signs||[]).forEach(g=>{const u=g.userData;if(u.draw)u.draw(T(u.text),!!u.gold)});return}(TOWN.signs||[]).forEach(g=>{const u=g.userData,x=u.c.getContext('2d'),col='#'+u.col.toString(16).padStart(6,'0'),rr=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
  x.clearRect(0,0,640,168);x.fillStyle=u.gold?'#D49C2A':'#5C3A24';x.fillRect(0,0,640,168);x.fillStyle=col;rr(8,8,624,152,26);x.fill();x.fillStyle='#FFF8E6';rr(18,18,604,132,20);x.fill();
  const t=T(u.text)+(u.gold?' ★':''),ox=u.ic?150:0;x.fillStyle='#183A55';x.textAlign='center';x.textBaseline='middle';let fs=84;x.font=`bold ${fs}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`;while(x.measureText(t).width>(580-ox)&&fs>40){fs-=4;x.font=`bold ${fs}px "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif`}x.fillText(t,ox+(640-ox)/2-6,88);u.tx.needsUpdate=true})}
 function mkIcon(key){const G=new THREE.Group(),M=(c,e)=>new THREE.MeshLambertMaterial({color:c,emissive:e||0}),add=(geo,mat,px,py,pz)=>{const m=new THREE.Mesh(geo,mat);m.position.set(px||0,py||0,pz||0);G.add(m);return m};
@@ -1327,7 +1334,7 @@ function reportPages(){const e=fmbEval(),sc=e.sc,j=job(),aw=AWARDS.map(a=>({...a
  const cover=`<section class="prpg prcover"><div class="prbrand">PRACTIFLY AI</div><div class="prbsub">AI-POWERED FINANCIAL THINKING · INFINITY LAB R&amp;D</div>
  <div class="prcere">港生活．講生活 · 香港財商體驗 · ${ds}</div><div class="prdoc">財 商 M B T I 體 驗 報 告</div><h1>${nm}</h1>
  <div class="prsch">${GRADES[S.grade]||''}${S.sid?`・學生編號 ${SID()}`:''}・本局職業：${j?j.name:'—'}</div><div class="prcomp">${R()} 個月港島生活 · ${S.mode==='team'?'小組':'個人'}模式</div>
- <div class="prpills">${aw.map(a=>`<div class="prpill${a.on?'':' locked'}"><div class="ic">${a.on?'🏅':'🔒'}</div><div class="t">${a.n}</div><div class="s">${a.on?'本局獲得':'下次再挑戰'}</div></div>`).join('')}</div>
+ <div class="prpills">${aw.map(a=>`<div class="prpill${a.on?'':' locked'}"><div class="pbi">${I('bdg_'+a.k,'prbdg')}${a.on?'':'<span class="lk">🔒</span>'}</div><div class="t">${a.n}</div><div class="s">${a.on?'本局獲得':'下次再挑戰'}</div></div>`).join('')}</div>
  <div class="prstats"><div class="prstat"><div class="lab">TOTAL SCORE</div><div class="v">${f1(sc.T)}<small>／100</small></div><div class="s2">四個之星總分</div></div>
  <div class="prstat"><div class="lab">FINANCE MBTI</div><div class="v">${e.code==='XX'?'—':e.code}</div><div class="s2">${T[0]}</div></div>
  <div class="prstat"><div class="lab">DREAMS</div><div class="v">${S.done.length}<small> 個</small></div><div class="s2">${S.done.length?S.done.slice(0,2).map(id=>byId(DATA.dreams,id).name).join('、')+(S.done.length>2?'…':''):'下次先揀一個夢想'}</div></div>
@@ -1358,20 +1365,29 @@ function reportPages(){const e=fmbEval(),sc=e.sc,j=job(),aw=AWARDS.map(a=>({...a
  const p3=`<section class="prpg"><div class="kick">FIVE DOMAINS · 知 × 行</div><h2 class="prsec"><span class="no">3</span>五大範疇・逐項解讀</h2>
  <p class="prsmall">每個範疇看兩方面：<b>知</b>＝情境問卷的選擇；<b>行</b>＝你在遊戲中真正做的決定。等級分「起步・發展中・穩定・突出」。</p>
  <div class="prdcs">${cards}</div>${foot(3)}</section>`;
- const p4=`<section class="prpg prpg3"><div class="kick">REFLECTION · MY VOICE</div><h2 class="prsec"><span class="no">4</span>我的反思</h2>
+ const p4=`<section class="prpg prpg3"><div class="kick">LEARNING SUMMARY · 學習摘要</div><h2 class="prsec"><span class="no">4</span>學習摘要</h2>
+ <div class="prsum">${learnSum(e).map(x=>`<div><span class="c">${x[0]}</span><b>${x[1]}</b><p>${x[2]}</p></div>`).join('')}</div>
+ <div class="kick" style="margin-top:4mm">REFLECTION · MY VOICE</div><h2 class="prsec"><span class="no">5</span>我的反思</h2>
  <div class="grid2"><div class="prbox"><h4>✍️ 我覺得自己最做得好</h4><p class="prbig">${rf(0)}</p></div><div class="prbox"><h4>🎯 下次最想改進</h4><p class="prbig">${rf(1)}</p></div><div class="prbox"><h4>💭 分清需要和想要的信心</h4><p class="prbig">${rf(2)}</p></div></div>
  ${RF.length&&RF[0]!=null?`<p class="prsmall">${refEcho(e,RF)}</p>`:''}
- <div class="kick" style="margin-top:5mm">NEXT STEPS · 下一局行動</div><h2 class="prsec"><span class="no">5</span>三個下一步</h2>
+ <div class="kick" style="margin-top:5mm">NEXT STEPS · 下一局行動</div><h2 class="prsec"><span class="no">6</span>三個下一步</h2>
  <div class="prs3"><div class="s3"><span class="sn">STEP 1</span><div class="t">下一局試試</div>${nextTry(sc)}</div>
  <div class="s3"><span class="sn">STEP 2</span><div class="t">加強「${low.d}」</div>${low.tip}</div>
  <div class="s3"><span class="sn">STEP 3</span><div class="t">回家問問家人</div>${j&&V2&&V2.jobs30[S.job]?`像${j.name}一樣想一想：${NW(V2.jobs30[S.job].c)}`:DISC()[3]}</div></div>
  <div class="prnext"><b>給家長和老師</b>　先看第 3 頁標示「知道未做到」或「做得到・再想清楚」的範疇，問孩子：「如果再玩一次，第 1 個月你會怎樣分配星幣？」問卷結果與遊戲行為不一致時，兩者分開看，不代表能力高低。</div>
- <div class="kick" style="margin-top:5mm">METHOD · 量度方法</div><h2 class="prsec"><span class="no">6</span>財商 MBTI 怎樣得出</h2>
+ <div class="kick" style="margin-top:5mm">METHOD · 量度方法</div><h2 class="prsec"><span class="no">7</span>財商 MBTI 怎樣得出</h2>
  <table class="prtab prmeth"><tr><th>範疇</th><th>知（問卷）</th><th>行（遊戲決策）</th></tr>${FMBD.map(x=>`<tr><td><b>${x.k} ${x.d}</b></td><td>${band()?BANDN[band()]:''}題庫「${x.d}」2 題</td><td>${x.bdef}</td></tr>`).join('')}</table>
  <p class="prnote">知和行各換算成 0–4 的同一把尺，兩者平均成為該範疇的表現；取最高的兩個範疇組成風格代號（B 收支、S 消費、E 儲蓄、G 夢想、R 保障），五項相差少於 0.8 為「均衡理財家」；問卷少於 8 題作答不分類。「不肯定」和「未作答」分開處理，未作答不當作不懂。問卷不影響薪金、職業、獎章或總分。${FMB_VER}</p>
  <div class="prband"><div><b>${S.done.length}</b><span>完成夢想</span></div><div><b>${S.stars||0}</b><span>快樂星</span></div><div><b>${e.answered}/${e.total}</b><span>問卷作答</span></div><div><b>${aw.filter(a=>a.on).length}/4</b><span>四個之星</span></div><p>Infinity Lab R&amp;D Limited · ${GAME} · 本報告只記錄遊戲中的選擇，不評價學生；遊戲中的星幣、星盾都不是真實金融或保險產品。</p></div>
  ${foot(4)}</section>`;
  return `<div class="prw">${cover}${p2}${p3}${p4}</div>`}
+function learnSum(e){const H=e.H,o=S.obs||{},J=band()==='J',inc=H.map(h=>h.salary),spent=H.reduce((a,h)=>a+(h.spent||0),0),ins=H.filter(h=>h.insurable),cov=H.reduce((a,h)=>a+(h.cover||0),0),ML=mathList(),mOK=ML.filter((q,i)=>S.math.ans[i]===q.a).length,up=Math.max(...inc)!==Math.min(...inc);
+ return [['FQ1','金錢價值',`市集共花 ${$(spent)} 星幣，本局得到 ${S.stars||0} 粒快樂星；用了 ${o.free||0} 次免費活動。`],
+ ['FQ2','收入與職業',`職業「${job()?job().name:'—'}」。薪金由數學小測決定（答對 ${mOK}／5），每月 ${$(inc[0]||0)}${up?'，完成進修後加薪':''}；職業不影響薪金。`],
+ ['FQ3','消費與預算',`每月先付生活費才到銀行和市集；${o.short?`有 ${o.short} 個月付完後星幣不夠`:`${H.length} 個月都付得起生活費`}。`],
+ ['FQ4','儲蓄與目標',`${o.podR||0} 個月有存入${PN()}，期末 ${$(S.pod)}；完成夢想 ${S.done.length} 個。`],
+ ['FQ5','風險管理',`${H.filter(h=>h.shield).length} 個月買了星盾；遇到 ${ins.length} 次保障範圍內的事件${ins.length?`，其中 ${ins.filter(h=>h.shield).length} 次有星盾，代付合共 ${$(cov)} 星幣`:''}。`],
+ ['TIP','居民貼士',`${DATA.tips.length} 個理財貼士看了 ${(S.tipSeen||[]).length} 個，可在「教師附錄」重溫。`]]}
 function D_TIE(e){return e.D.tie?'第二、三個範疇同樣突出，按遊戲決策較好的一項排先。':''}
 function refEcho(e,RF){const map={'先付生活費':'B','每月儲錢':'E','買星盾做準備':'R','完成夢想':'G','用免費活動找快樂':'S'},k=map[REFLQ[0].o[RF[0]]],x=k&&e.D.find(d=>d.k===k);if(!x)return '';const l=flv(x.B);
  return l[2]>=3?`你覺得自己「${REFLQ[0].o[RF[0]]}」做得好，遊戲紀錄也顯示「${x.d}」的行動達到「${l[1]}」。`:`你覺得自己「${REFLQ[0].o[RF[0]]}」做得好；遊戲紀錄中「${x.d}」的行動是「${l[1]}」，下一局可以再留意。`}
@@ -1395,7 +1411,11 @@ function rMark(root){root.traverse(o=>{(Array.isArray(o.material)?o.material:o.m
 function rBuild(k,lod){window.M3_LINEAR=0;M3.setSigns(false);let g;try{g=M3[RFN[k]]({lod})}finally{M3.setSigns(true)}const bb=new THREE.Box3().setFromObject(g);g.userData.top=bb.max.y;g.userData.front=bb.max.z;
  const a=RING[k]*DEG;g.position.set(Math.sin(a)*RBR,0,Math.cos(a)*RBR);g.rotation.y=a;rMark(g);(TOWN.m3=TOWN.m3||[]).push(g);return g}
 function rLocal(k,x,y,z){const a=RING[k]*DEG,c=Math.cos(a),s=Math.sin(a);return new THREE.Vector3(Math.sin(a)*RBR+x*c+z*s,y,Math.cos(a)*RBR-x*s+z*c)}
-function rSign(sc,k,L,g,lx,ly,lz,W,leg){const s=mkSign(sc,k,L,0,0,W,leg),p=rLocal(k,lx,ly,lz);s.position.copy(p);s.rotation.set(leg?0:.08,RING[k]*DEG,0,'YXZ');rFix(s);return s}
+function rSign(sc,k,L,g,lx,ly,lz,W,leg){W=W||6.2;const pq=M3.plaque({w:W,text:T(L.n),en:M3.EN[k]||'',color:L.r,leg:leg||.9,icon:true}),u=pq.userData.plaque;
+ pq.traverse(o=>{(Array.isArray(o.material)?o.material:o.material?[o.material]:[]).forEach(m=>m.userData.lf=1)});
+ const ic=mkIcon(k);if(ic){ic.position.set(u.iconX,0,.42);ic.scale.setScalar(.92);ic.userData.y=0;ic.userData.ph=L.x||0;pq.add(ic);TOWN.icons.push(ic)}
+ pq.userData={key:k,text:L.n,col:L.r,ic:!!ic,gold:false,draw:u.draw,plaque:u};sc.add(pq);TOWN.signs.push(pq);
+ pq.position.copy(rLocal(k,lx,ly,lz));pq.rotation.set(leg?0:.08,RING[k]*DEG,0,'YXZ');rFix(pq);return pq}
 function skyTex(k){TOWN.skyC=TOWN.skyC||{};const n=Math.round(k*10);if(TOWN.skyC[n])return TOWN.skyC[n];const D=['#3B9ADE','#5BADE7','#8CC8EE'],K=['#6F5BC9','#8F6AD6','#B47BD8'],mx=(a,b)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),n/10).getHexString();
  const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,mx(D[0],K[0]));gr.addColorStop(.55,mx(D[1],K[1]));gr.addColorStop(1,mx(D[2],K[2]));x.fillStyle=gr;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return TOWN.skyC[n]=t}
 function initRing(){const cv=document.getElementById('town'),lod=rlod();const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,lod==='lo'?1.5:1.75));
@@ -1619,6 +1639,9 @@ M3.NAMES={home:'星光小屋',work:'百業廣場',market:'心願市集',bank:'�
 let SIGN_ON=true; M3.setSigns=v=>{SIGN_ON=!!v};
 function sign(p,L,text,w,h,x,y,z,opt){ if(!SIGN_ON){ return new THREE.Group(); }
   opt = opt||{};
+  let key=null; for(const k in (M3.NAMES||{})) if(M3.NAMES[k]===text) key=k;
+  if(!opt.legacy && M3.plaque && key){
+    const pg = M3.plaque({w:Math.max(w,h/.3), text, en:M3.EN[key==='light'?'dream':key]||'', icon:false, leg:0}); pg.position.set(x,y,z); p.add(pg); return pg; }
   const g = new THREE.Group(); g.position.set(x,y,z); p.add(g);
   box(g,L,w,h,.22,.06,mat('wood',opt.frame||PAL.woodD),0,0,0);
   const cv = document.createElement('canvas'); cv.width = 512; cv.height = Math.round(512*h/w);
@@ -1635,6 +1658,34 @@ function sign(p,L,text,w,h,x,y,z,opt){ if(!SIGN_ON){ return new THREE.Group(); }
   return g;
 }
 M3.sign = sign;
+/* ================= v2.0-a4：地標名牌（琺瑯牌：深藍底、金邊、白字＋英文副題；遊戲及展示共用） ================= */
+M3.EN={work:'WORK PLAZA',bank:'STAR COIN BANK',home:'STARLIGHT HOME',fate:'FORTUNE PIER',market:'WISH MARKET',shield:'STAR SHIELD STATION',dream:'DREAM LIGHTHOUSE',shop:'SEASIDE SHOP'};
+M3.plaque=function(o){o=o||{};const W=o.w||6,H=W*.3,leg=o.leg==null?.9:o.leg,icon=o.icon!==false;
+  const g=new THREE.Group(),CW=1024,CH=Math.round(CW*H/W);
+  const cv=document.createElement('canvas');cv.width=CW;cv.height=CH;const tx=new THREE.CanvasTexture(cv);tx.encoding=THREE.sRGBEncoding;tx.anisotropy=8;tx.generateMipmaps=true;tx.minFilter=THREE.LinearMipmapLinearFilter;
+  const sh=new THREE.Shape(),r=H*.32,w2=W/2,h2=H/2;sh.moveTo(-w2+r,-h2);sh.lineTo(w2-r,-h2);sh.quadraticCurveTo(w2,-h2,w2,-h2+r);sh.lineTo(w2,h2-r);sh.quadraticCurveTo(w2,h2,w2-r,h2);sh.lineTo(-w2+r,h2);sh.quadraticCurveTo(-w2,h2,-w2,h2-r);sh.lineTo(-w2,-h2+r);sh.quadraticCurveTo(-w2,-h2,-w2+r,-h2);
+  const gold=new THREE.MeshStandardMaterial({color:C(0xD9A93C),metalness:.75,roughness:.32}),navy=new THREE.MeshStandardMaterial({color:C(0x1A2E52),metalness:.2,roughness:.6});
+  const body=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelThickness:.04,bevelSize:.05,bevelSegments:2,curveSegments:8}),gold);body.position.z=-.16;g.add(body);
+  const fg=new THREE.ShapeGeometry(sh,8);const uv=fg.attributes.uv,pos=fg.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,(pos.getX(i)+w2)/W,(pos.getY(i)+h2)/H);
+  const fm=new THREE.MeshBasicMaterial({map:tx,toneMapped:false}),face=new THREE.Mesh(fg,fm);face.position.z=.045;face.scale.set(.965,.9,1);g.add(face);
+  if(leg>0)[-1,1].forEach(sx=>{const p=new THREE.Mesh(new THREE.CylinderGeometry(.075,.09,leg+.3,10),navy);p.position.set(sx*W*.3,-h2-leg/2+.12,-.1);g.add(p);const cap=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),gold);cap.position.set(sx*W*.3,-h2-leg+.02,-.1);g.add(cap)});
+  const col='#'+new THREE.Color(o.color||0x3FA894).getHexString(),en=o.en||'';
+  function draw(text,isGold){const x=cv.getContext('2d');x.clearRect(0,0,CW,CH);
+    const bg=x.createLinearGradient(0,0,0,CH);bg.addColorStop(0,isGold?'#4A2E0C':'#24406E');bg.addColorStop(1,isGold?'#2E1C06':'#13284A');x.fillStyle=bg;x.fillRect(0,0,CW,CH);
+    x.strokeStyle=isGold?'rgba(255,214,120,.9)':'rgba(232,193,90,.75)';x.lineWidth=5;const m=16,rr=CH*.28;x.beginPath();x.roundRect?x.roundRect(m,m,CW-2*m,CH-2*m,rr):x.rect(m,m,CW-2*m,CH-2*m);x.stroke();
+    let ox=0;if(icon){const cx=CH*.62,cy=CH/2,R=CH*.36;x.fillStyle=col;x.beginPath();x.arc(cx,cy,R,0,7);x.fill();x.fillStyle='rgba(255,255,255,.92)';x.beginPath();x.arc(cx,cy,R*.8,0,7);x.fill();ox=CH*1.08}
+    const F='"Noto Sans TC","PingFang TC","Microsoft JhengHei","Heiti TC",sans-serif',avail=CW-ox-CH*.42,t=String(text||'');
+    let fs=Math.round(CH*(en?.46:.56));x.font=`900 ${fs}px ${F}`;while(x.measureText(t).width>avail&&fs>CH*.24){fs-=4;x.font=`900 ${fs}px ${F}`}
+    const cxT=ox+(CW-ox-CH*.18)/2,ty=en?CH*.43:CH*.53;x.textAlign='center';x.textBaseline='middle';
+    if(x.letterSpacing!==undefined)x.letterSpacing=Math.round(fs*.06)+'px';
+    x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=6;x.shadowOffsetY=3;x.fillStyle='#FFFFFF';x.fillText(t,cxT,ty);x.shadowColor='transparent';
+    if(en){let es=Math.round(CH*.13);x.font=`800 ${es}px "Montserrat","Avenir Next","Segoe UI",Arial,sans-serif`;if(x.letterSpacing!==undefined)x.letterSpacing=Math.round(es*.28)+'px';while(x.measureText(en).width>avail&&es>14){es-=1;x.font=`800 ${es}px "Montserrat","Avenir Next","Segoe UI",Arial,sans-serif`}x.fillStyle=isGold?'#FFD983':'#E8C15A';x.fillText(en,cxT,CH*.76)}
+    if(x.letterSpacing!==undefined)x.letterSpacing='0px';
+    if(isGold){x.fillStyle='#FFD24A';x.font=`900 ${Math.round(CH*.2)}px ${F}`;x.fillText('★',CW-CH*.32,CH*.28)}
+    tx.needsUpdate=true}
+  draw(o.text,o.gold);g.userData.plaque={c:cv,tx,draw,W,H,iconX:icon?(-w2+H*.62*W/W*(1)):0};
+  g.userData.plaque.iconX=icon?-w2+(CH*.62/CW)*W:0;return g};
+
 
 /* ================= 心願市集 ================= */
 M3.market = function(opts){
