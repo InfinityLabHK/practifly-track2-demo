@@ -1063,7 +1063,7 @@ M3.lighthouse = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(
   // 光束
   const beamG=new THREE.ConeGeometry(1.5,17,24,1,true); beamG.translate(0,-8.5,0); beamG.rotateZ(Math.PI/2);
   const beamM=new THREE.MeshBasicMaterial({color:0xFFE9A0,transparent:true,opacity:.09,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
-  const beam=new THREE.Mesh(beamG,beamM); beam.position.y=13.1; beam.userData.lhBeam=1; G.add(beam);
+  const beam=new THREE.Mesh(beamG,beamM); beam.position.y=13.1; beam.userData.lhBeam=1; beam.visible=false; G.add(beam);
   G.userData.anim.push(t=>{ beam.rotation.y=t*.7; tip.rotation.y=t; });
   if(SIGN_ON){ const c=document.createElement('canvas'); c.width=512; c.height=128; const x=c.getContext('2d'); x.fillStyle='#4B2E83'; x.beginPath(); if(x.roundRect) x.roundRect(4,4,504,120,40); else x.rect(4,4,504,120); x.fill(); x.fillStyle='#F4EEFF'; x.beginPath(); if(x.roundRect) x.roundRect(14,14,484,100,32); else x.rect(14,14,484,100); x.fill(); x.fillStyle='#4B2E83'; x.font='900 64px "PingFang TC","Noto Sans TC",sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(M3.NAMES.light,256,68);
     const tx=new THREE.CanvasTexture(c); if(THREE.sRGBEncoding) tx.encoding=THREE.sRGBEncoding; const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,depthTest:true})); sp.scale.set(5.2,1.3,1); sp.position.set(0,9.6,2.6); sp.renderOrder=3; G.add(sp); }
@@ -1172,6 +1172,53 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
   if(M3.plaque){[[1,'獅子山','LION ROCK'],[-1,'獅子山','LION ROCK']].forEach(([sx,t,en])=>{const pq=M3.plaque({w:3.8,text:t,en,icon:false,leg:1.1});pq.position.set(sx*14.2,1.5,0);pq.rotation.y=sx*Math.PI/2;G.add(pq)})}
   return G; };
 
+
+/* ================= v2.0-a6：Practifly 幻彩立體紙飛機（粉紅＋幻彩漸變，開場飛入港生活世界） ================= */
+M3.paperPlane = function(opts){ opts=opts||{}; const S=opts.scale||1;
+  const G=new THREE.Group(); G.name='practiflyPlane';
+  const V={N:[0,0,1.7],C:[0,-.02,-1.35],WL:[-1.15,.34,-1.45],WR:[1.15,.34,-1.45],K:[0,-.55,-1.15],TL:[-1.28,.68,-1.4],TR:[1.28,.68,-1.4],ML:[-.6,.2,-.2],MR:[.6,.2,-.2]};
+  const tris=[['N','C','WL'],['N','WR','C'],['N','K','C'],['N','C','K'],['WL','TL','ML'],['MR','TR','WR']];
+  const pos=[],col=[],base=[];
+  const pal={N:0xFF2E93,C:0xD13BFF,WL:0x4FC8FF,WR:0xFF8AD0,K:0xE0218A,TL:0x7BF2E3,TR:0xFFC46B,ML:0xFF5FB8,MR:0xB57BFF};
+  tris.forEach(t=>t.forEach(k=>{pos.push(...V[k]);const c=new THREE.Color(pal[k]);base.push(c.clone());col.push(c.r,c.g,c.b)}));
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
+  // 立體感：按每塊面向固定光源預先算明暗（不受場景燈光沖淡，顏色保持鮮艷）
+  const nr=g.attributes.normal,L=new THREE.Vector3(.35,.85,.4).normalize(),shade=[];for(let i=0;i<nr.count;i++){const d=Math.abs(nr.getX(i)*L.x+nr.getY(i)*L.y+nr.getZ(i)*L.z);shade.push(.62+.38*d)}
+  const m=new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.DoubleSide,toneMapped:false});
+  const plane=new THREE.Mesh(g,m);G.add(plane);
+  const eg=new THREE.EdgesGeometry(g,1),edge=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:0xFFFFFF,transparent:true,opacity:.75,toneMapped:false}));G.add(edge);
+  G.scale.setScalar(S);
+  const hsl={},tmp=new THREE.Color();
+  G.userData.shimmer=function(t){const a=g.attributes.color;for(let i=0;i<base.length;i++){base[i].getHSL(hsl);tmp.setHSL((hsl.h+.07*Math.sin(t*2.2+i*.7)+1)%1,Math.min(1,hsl.s+.05),Math.min(.7,hsl.l+.06*Math.sin(t*3+i)));a.setXYZ(i,tmp.r*shade[i],tmp.g*shade[i],tmp.b*shade[i])}a.needsUpdate=true};
+  return G; };
+/* 開場飛行：由鏡頭附近飛入，掠過海港，繞獅子山一圈，然後俯衝入小島中心化成幻彩光點 */
+M3.planeFlight = function(scene, camera, opts){ opts=opts||{}; const dur=opts.dur||7, ctr=opts.center||new THREE.Vector3(0,9,0), R=opts.r||20, S=opts.scale||2.2;
+  const pl=M3.paperPlane({scale:S}); scene.add(pl);
+  const cp=camera.position.clone(), dir=new THREE.Vector3().subVectors(ctr,cp).normalize(), side=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
+  const a0=Math.atan2(cp.x-ctr.x,cp.z-ctr.z), pts=[];
+  pts.push(cp.clone().addScaledVector(dir,9).addScaledVector(side,-3).add(new THREE.Vector3(0,-1.5,0)));
+  pts.push(cp.clone().lerp(ctr,.45).addScaledVector(side,8).add(new THREE.Vector3(0,4,0)));
+  for(let i=0;i<=6;i++){const a=a0+.9+i*(Math.PI*2/6)*.95;pts.push(new THREE.Vector3(ctr.x+Math.sin(a)*R*(1-i*.06),ctr.y+6-i*.6,ctr.z+Math.cos(a)*R*(1-i*.06)))}
+  pts.push(new THREE.Vector3(ctr.x,ctr.y+4,ctr.z));
+  const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+  // 幻彩光點（加色混合）
+  const N=90,sg=new THREE.BufferGeometry(),sp=new Float32Array(N*3),sc=new Float32Array(N*3),life=new Float32Array(N);for(let i=0;i<N;i++){sp[i*3+1]=-999}
+  sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(sc,3));
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.9)');gr.addColorStop(.6,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
+  const smat=new THREE.PointsMaterial({size:opts.spark||1.1,map:new THREE.CanvasTexture(cv),vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,opacity:.9});
+  const spark=new THREE.Points(sg,smat);spark.frustumCulled=false;scene.add(spark);
+  const HUE=[0xFF4FA0,0xB45CFF,0x56D8FF,0xFFD66E,0x7BF2E3,0xFF9BD5].map(h=>new THREE.Color(h));let k=0,t0=null,last=0,done=false;
+  const emit=(p,n,spd)=>{for(let j=0;j<n;j++){const i=k++%N;sp[i*3]=p.x+(Math.random()-.5)*spd;sp[i*3+1]=p.y+(Math.random()-.5)*spd;sp[i*3+2]=p.z+(Math.random()-.5)*spd;const c=HUE[(Math.random()*HUE.length)|0];sc[i*3]=c.r;sc[i*3+1]=c.g;sc[i*3+2]=c.b;life[i]=1}};
+  const tan=new THREE.Vector3(),pp=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+  return {obj:pl, update(now){ if(done) return false; if(t0==null)t0=now; const t=now-t0, dt=Math.min(.05,Math.max(0,t-last)); last=t; const u=Math.min(1,t/dur), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+      if(u<1){ curve.getPointAt(e,pp); curve.getTangentAt(Math.min(.999,e),tan); pl.position.copy(pp); pl.lookAt(pp.clone().add(tan)); pl.rotateZ(-Math.sin(e*Math.PI*6)*.35); pl.userData.shimmer(t); emit(pp,1,.5);
+        const fade=u>.88?1-(u-.88)/.12:1; pl.scale.setScalar(S*Math.max(.05,fade)); if(u>.9&&Math.random()<.6) emit(pp,6,2.4); }
+      else if(pl.visible){ pl.visible=false; for(let i=0;i<4;i++) emit(pl.position,12,4); }
+      let alive=0; for(let i=0;i<N;i++){ if(life[i]>0){ life[i]-=dt*.9; sp[i*3+1]+=dt*.8; if(life[i]<=0)sp[i*3+1]=-999; else alive++; const f=Math.max(0,life[i]);  } }
+      sg.attributes.position.needsUpdate=true; sg.attributes.color.needsUpdate=true; smat.opacity=1;
+      if(u>=1 && alive===0){ scene.remove(pl); scene.remove(spark); sg.dispose(); done=true; return false; } return true; },
+    skip(){ scene.remove(pl); scene.remove(spark); done=true; } }; };
+
 /* 統計三角形數，用來比較高清／手機版 */
 M3.stats = function(obj){ let tri=0, n=0; obj.traverse(o=>{ if(o.isMesh){ n++; const g=o.geometry; tri += g.index? g.index.count/3 : g.attributes.position.count/3; } }); return {meshes:n, tris:Math.round(tri)}; };
 
@@ -1227,7 +1274,7 @@ const porch = new THREE.PointLight(M3.C(0x9FFFF0), 0, 10, 2); sc.add(porch);
 const stall = new THREE.PointLight(M3.C(0xFFC673), 0, 13, 2); sc.add(stall);
 
 const S = {bg: q.get('bg')==='3d'?'3d':'art', lod: (q.get('lod')||(!q.get('hi')&&Math.min(screen.width,screen.height)<700))?'lo':'hi', k:0, kGoal:0, yaw:.2, pitch:.2, dist:60, tgt:new THREE.Vector3(0,6,1), zoom:1};
-let harbour=null, town=null, market=null, shield=null, artBg=null, cardsG=null, ring=null, glowList=[], cityList=[], beamList=[], duskSprites=[];
+let harbour=null, town=null, market=null, shield=null, artBg=null, cardsG=null, ring=null, glowList=[], cityList=[], beamList=[], duskSprites=[], lhList=[], planeFx=null, planePending=false;
 function build(){
   [harbour,town].forEach(o=>o&&sc.remove(o));
   const sz = S.lod==='lo'?1024:2048; sun.shadow.mapSize.set(sz,sz); if(sun.shadow.map){ sun.shadow.map.dispose(); sun.shadow.map=null; }
@@ -1247,10 +1294,11 @@ function build(){
   if(!ring){ ring = new THREE.Group(); ring.position.set(0,22,0); sc.add(ring);
     ART.cards.forEach((cd,i)=>{ const a=i/ART.cards.length*Math.PI*2; const c=M3.card(cd.src,3.4); c.position.set(Math.sin(a)*13,0,Math.cos(a)*13); c.rotation.y=a; ring.add(c); });
     ring.visible=false; ring.userData.op=0; }
-  glowList=[]; cityList=[]; beamList=[]; duskSprites=[];
+  glowList=[]; cityList=[]; beamList=[]; duskSprites=[]; lhList=[];
   [harbour,town].forEach(o=>o.traverse(n=>{
     if(n.isSprite && n.userData.duskGlow) duskSprites.push(n);
     if(!n.isMesh) return;
+    if(n.userData.lhBeam) lhList.push(n);
     if(n.userData.beam) beamList.push(n);
     else if(n.material.userData.city) cityList.push(n.material);
     else if(n.material.userData.glow!=null) glowList.push(n.material);
@@ -1275,6 +1323,7 @@ function light(k, force){
   cityList.forEach(m=>{ m.emissiveIntensity = 1.2*k*k; if(m.userData.base) m.color.copy(m.userData.base).multiplyScalar(1-.62*k); });
   const bk = Math.max(0,(k-.55)/.45); beamList.forEach(b=>b.material.opacity = .5*bk);
   duskSprites.forEach(s=>s.material.opacity = .9*k);
+  lhList.forEach(b=>{ b.visible = k>.3; b.material.opacity = .09*Math.min(1,(k-.3)/.5); });
   if(artBg) artBg.userData.setK(k);
   porch.intensity = 6*k; stall.intensity = 5*k; const bp=(key,d)=>{ const b=BLD.find(x=>x.k===key); const a=b.a*Math.PI/180, r=b.r+d; return [Math.sin(a)*r, Math.cos(a)*r]; }; { const [x,z]=bp('shield',5); porch.position.set(x,2.4,z); } { const [x,z]=bp('market',4); stall.position.set(x,4,z); }
 }
@@ -1303,7 +1352,7 @@ const TOUR = [
   K('market',-.6,{d:5,k:0}),
   K('light',.25,{d:6,k:0,cap:['夢想燈塔','把大目標拆成小步，一步步實現']}),
   K('shield',.3,{d:6,k:0,cap:['星盾站','保障是一份分擔，意外來時有人同你頂']}),
-  Object.assign({}, {tgt:SHOTS.emblem.tgt, yaw:SHOTS.emblem.yaw, pitch:.06, dist:13, d:5, k:0, cap:['星盾徽章','雙手托住小屋，守護你的家']}),
+  Object.assign({}, {tgt:SHOTS.emblem.tgt, yaw:SHOTS.emblem.yaw, pitch:.06, dist:13, d:5, k:0, cap:['星盾徽章','金色星盾，守護你的家']}),
   K('fate',.3,{d:6,k:0,cap:['命運碼頭','好事壞事都可能發生，準備好就不怕']}),
   K('home',.3,{d:6,k:0,cap:['星光小屋','一個月完結，回家結算']}),
   {tgt:[0,22,0], yaw:7.2, pitch:.1, dist:36, d:6, k:0, ring:1, cap:['原創卡牌','市集、夢想、命運、職業，每張都有自己的故事']},
@@ -1318,7 +1367,7 @@ const ease = t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 let tour = null, fly = null;
 const capEl = document.getElementById('cap'); const titleEl = document.getElementById('title');
 function caption(c){ if(!c){ capEl.classList.remove('on'); return; } if(typeof SFX!=='undefined') SFX.whoosh(); capEl.querySelector('b').textContent=c[0]; capEl.querySelector('span').textContent=c[1]; capEl.classList.add('on'); }
-function startTour(){ tour = {i:0, t:0}; fly=null; document.body.classList.add('tour'); const f=TOUR[0]; S.tgt.set(...f.tgt); S.yaw=f.yaw; S.pitch=f.pitch; S.dist=f.dist; S.zoom=1; caption(f.cap); }
+function startTour(){ tour = {i:0, t:0}; fly=null; if(!reduce||q.get('plane')){ if(planeFx){planeFx.skip();planeFx=null} planePending=true; } document.body.classList.add('tour'); const f=TOUR[0]; S.tgt.set(...f.tgt); S.yaw=f.yaw; S.pitch=f.pitch; S.dist=f.dist; S.zoom=1; caption(f.cap); }
 function stopTour(){ if(!tour) return; tour=null; S.ring=false; medalsShow(false); showFact(null); showDone(false); document.body.classList.remove('tour'); caption(null); S.yaw = ((S.yaw%(Math.PI*2))+Math.PI*3)%(Math.PI*2)-Math.PI; }
 function goShot(name){ const s=SHOTS[name]; let dy=s.yaw-S.yaw; dy=((dy+Math.PI)%(Math.PI*2)+Math.PI*2)%(Math.PI*2)-Math.PI;
   fly = {t:0, d:1.6, from:{tgt:S.tgt.clone(),yaw:S.yaw,pitch:S.pitch,dist:S.dist*S.zoom}, to:{tgt:new THREE.Vector3(...s.tgt),yaw:S.yaw+dy,pitch:s.pitch,dist:s.dist}}; S.zoom=1; }
@@ -1706,6 +1755,8 @@ function frame(now){
   cam.position.set(S.tgt.x + Math.sin(S.yaw)*Math.cos(pE)*d, S.tgt.y + Math.sin(pE)*d, S.tgt.z + Math.cos(S.yaw)*Math.cos(pE)*d);
   if(cam.position.y < 1.5) cam.position.y = 1.5;
   cam.lookAt(S.tgt);
+  if(planePending){ planePending=false; cam.updateMatrixWorld(); planeFx = M3.planeFlight(sc, cam, {dur:7.5, center:new THREE.Vector3(0,9,0), r:24, scale:4.2, spark:1.5}); }
+  if(planeFx && !planeFx.update(now/1000)) planeFx=null;
   if(!reduce || q.get('still')){ (harbour.userData.anim||[]).forEach(f=>f(t)); town.children.forEach(o=>(o.userData.anim||[]).forEach(f=>f(t))); }
   if(cardsG) cardsG.children.forEach(c=>{ const [x,y,z,r,i,ry]=c.userData.base; c.position.y = y+Math.sin(t*1.2+i)*.18; c.rotation.set(0, ry+Math.sin(t*.7+i)*.12, r); });
   if(ring){ const goal = S.ring?1:0; ring.userData.op += (goal-ring.userData.op)*Math.min(1,dt*2.5); ring.visible = ring.userData.op>.02; ring.scale.setScalar(.6+.4*ring.userData.op); ring.rotation.y = t*.12; ring.children.forEach(c=>c.children[0].material.opacity = ring.userData.op); }
