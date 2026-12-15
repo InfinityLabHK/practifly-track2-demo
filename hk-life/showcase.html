@@ -392,7 +392,7 @@ M3.market = function(opts){
   // 側牆圓窗
   [-6.42,6.42].forEach(sx=>{
     const ring = mesh(new THREE.TorusGeometry(.55,.12,8,L.cyl),mat('wood',PAL.woodD),sx,2.3,-.8,G); ring.rotation.y = Math.PI/2;
-    const gl = mesh(new THREE.CircleGeometry(.55,L.cyl),mat('glassW',PAL.glass,{r:.15,e:0xFFD58A,ei:0}),sx+(sx<0?-.02:.02),2.3,-.8,G); gl.rotation.y = sx<0?-Math.PI/2:Math.PI/2;
+    const gl = mesh(new THREE.CircleGeometry(.55,L.cyl),mat('glassW',PAL.glass,{r:.15,e:0xFFD58A,ei:0}),sx+(sx<0?-.06:.06),2.3,-.8,G); gl.rotation.y = sx<0?-Math.PI/2:Math.PI/2;
   });
   // 貨架三層＋貨品
   const wood = mat('wood',PAL.wood);
@@ -894,8 +894,10 @@ M3.card = function(src, w){
 function archPathShape(w,h,r){ const s=new THREE.Shape(); s.moveTo(-w/2,0); s.lineTo(w/2,0); s.lineTo(w/2,h-r); s.absarc(0,h-r,w/2,0,Math.PI,false); s.lineTo(-w/2,0); return s; }
 function windowUnit(p,L,w,h,x,y,z,frameM,glassM,sillM,ry){
   const g=new THREE.Group(); g.position.set(x,y,z); if(ry) g.rotation.y=ry; p.add(g);
-  box(g,L,w+.3,h+.3,.22,.06,frameM,0,0,0); box(g,L,w,h,.1,.02,glassM,0,0,.06);
-  box(g,L,.07,h,.14,.01,frameM,0,0,.1); box(g,L,w,.07,.14,.01,frameM,0,0,.1);
+  // 窗框四邊（不再用整塊實心框），玻璃退後、窗格凸出，避免共面閃爍
+  const fw=.15; box(g,L,w+.3,fw,.22,.03,frameM,0,h/2+fw/2,0); box(g,L,w+.3,fw,.22,.03,frameM,0,-h/2-fw/2,0); box(g,L,fw,h,.22,.03,frameM,w/2+fw/2,0,0); box(g,L,fw,h,.22,.03,frameM,-w/2-fw/2,0,0);
+  const gl=box(g,L,w,h,.06,0,glassM,0,0,-.02); gl.receiveShadow=false; gl.castShadow=false;
+  box(g,L,.07,h,.12,0,frameM,0,0,.05); box(g,L,w,.07,.12,0,frameM,0,0,.05);
   if(sillM) box(g,L,w+.6,.18,.45,.04,sillM,0,-h/2-.2,.15);
   return g;
 }
@@ -1049,7 +1051,7 @@ M3.seaShop = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(opt
   const gab=new THREE.Shape(); gab.moveTo(-3.7,0); gab.lineTo(3.7,0); gab.lineTo(0,2.9); gab.lineTo(-3.7,0);
   mesh(new THREE.ShapeGeometry(gab),wall,0,5.25,2.31,G);
   // 山牆圓窗
-  const rw=mesh(new THREE.CircleGeometry(.5,L.cyl),mat('glassS2',0x8EC6E0,{r:.15,e:0xFFD08A,ei:0}),0,6.3,2.33,G);
+  const rw=mesh(new THREE.CircleGeometry(.5,L.cyl),mat('glassS2',0x8EC6E0,{r:.15,e:0xFFD08A,ei:0}),0,6.3,2.37,G);
   // 拱門、拱窗
   const ad=new THREE.ExtrudeGeometry(archPathShape(1.4,2.6,.7),{depth:.15,bevelEnabled:false,curveSegments:L.curve}); mesh(ad,blue,-1.9,.65,2.3,G);
   const awin=new THREE.ExtrudeGeometry(archPathShape(2,2.2,1),{depth:.12,bevelEnabled:false,curveSegments:L.curve});
