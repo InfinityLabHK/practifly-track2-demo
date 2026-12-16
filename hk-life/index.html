@@ -507,6 +507,67 @@ body[data-scr=market] .pgr .btn{min-height:44px;min-width:44px}
 body[data-scr=market] .pgr .btn.nx:not(:disabled){background:#183A55;color:#fff;border-color:#183A55}
 body[data-scr=market] .pgr .pgn{font-weight:800;min-width:3em;text-align:center}
 @media(max-width:700px){body[data-scr=market] .pgr .lg{display:none}body[data-scr=market] .pbar{flex-wrap:wrap!important}body[data-scr=market] .pbar h1,body[data-scr=market] .pbar h2{min-width:0!important;flex:1 1 100%!important}body[data-scr=market] .pbar .pgr{margin-left:auto}}
+/* b2：領薪金邊信封／生活費分出三項（Chai a7 第 4 項） */
+.fxs2{position:relative;height:136px;display:flex;align-items:center;justify-content:space-between;padding:0 7%;gap:10px}
+.env2{position:relative;width:104px;height:70px;flex:none;perspective:300px}
+.env2 .envb{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#FFF6DF,#F6DFA8);border:3px solid #D9A93A;box-shadow:0 6px 14px #b8871f44,inset 0 0 0 2px #fff7}
+.env2 .envf{position:absolute;left:0;right:0;top:0;height:46px;transform-origin:top;background:linear-gradient(180deg,#F4D58A,#E8B84F);clip-path:polygon(0 0,100% 0,50% 100%);border-radius:10px 10px 0 0;animation:envOpen .6s .25s ease-out both;z-index:2}
+.env2 .envc{position:absolute;left:12%;right:12%;top:12px;height:40px;border-radius:6px;background:linear-gradient(180deg,#FFE58A,#F2B829);color:#7A4A00;font-weight:900;font-size:17px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px #FFD24A;animation:envUp .55s .75s ease-out both;z-index:1}
+@keyframes envOpen{to{transform:rotateX(180deg)}}
+@keyframes envUp{0%{transform:translateY(14px);opacity:0}100%{transform:translateY(-22px);opacity:1}}
+.beam2{position:relative;flex:1;height:100%}
+.beam2 i{position:absolute;left:0;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,#FFF6C8 0,#FFD24A 45%,#F2B82900 72%);box-shadow:0 0 16px #FFD24A;animation:beamFly 1s calc(1.05s + var(--k,0)*.09s) cubic-bezier(.4,.1,.3,1) both}
+.beam2 i:nth-child(2){--k:1}.beam2 i:nth-child(3){--k:2}.beam2 i:nth-child(4){--k:3}.beam2 i:nth-child(5){--k:4}
+@keyframes beamFly{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:1}60%{transform:translate(calc(50% + 40px),-34px) scale(1.15)}100%{left:100%;transform:translate(-8px,0) scale(.4);opacity:0}}
+.beam2::after{content:"";position:absolute;left:4%;right:6%;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:linear-gradient(90deg,#FFD24A00,#FFD24A,#FFF2B0);filter:blur(2px);opacity:0;animation:beamLine 1.1s 1s ease-out both}
+@keyframes beamLine{0%{opacity:0;transform:scaleX(.2);transform-origin:left}40%{opacity:.9}100%{opacity:0;transform:scaleX(1)}}
+.wal2{animation:walPulse .5s 2s ease-out both}
+@keyframes walPulse{0%{transform:scale(1)}40%{transform:scale(1.12);box-shadow:0 0 0 6px #FFD24A66,0 0 22px #FFD24A}100%{transform:scale(1)}}
+.split2{flex:1;display:flex;gap:8px;justify-content:flex-end}
+.sp2{width:86px;border-radius:14px;background:#fff;border:2px solid var(--line);padding:6px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;animation:spOut .55s calc(.55s + var(--i)*.28s) cubic-bezier(.3,1.4,.5,1) both;box-shadow:0 4px 10px #0001}
+.sp2 .ic2 svg{width:34px;height:34px}.sp2 b{font-size:14px}.sp2 em{font-style:normal;font-weight:800;color:#C2410C;font-size:15px;white-space:nowrap}
+@keyframes spOut{0%{transform:translateX(calc(-120px - var(--i)*90px)) scale(.4);opacity:0}100%{transform:none;opacity:1}}
+@media(max-width:520px){.fxs2{padding:0 2%;height:150px}.env2{width:86px;height:60px}.sp2{width:72px}.sp2 .ic2 svg{width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){.fxs2 *,.fxs2{animation:none!important}.env2 .envf{transform:rotateX(180deg)}.env2 .envc{transform:translateY(-22px)}.beam2 i{display:none}}
+/* b2：夢想燈塔——卡圖置上、詳情置下；選定後單張預覽（Chai a7 第 7 項） */
+.dlist .dgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.dlist .dcard{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:8px}
+.dlist .dcard .mi{width:100%;height:auto!important;aspect-ratio:1;object-fit:contain;background:#fff}
+.dlist .dcard .dn2{line-height:1.3}.dlist .dcard .dpr{font-weight:700;color:#0B5B57;white-space:nowrap}
+.dsingle .dpk{flex-direction:column;align-items:stretch}
+.dsingle .dpk .di{width:100%!important;max-width:360px;max-height:38vh;height:auto;object-fit:contain;align-self:center;background:#fff}
+.dsingle .dback{margin:0 0 6px}.dsingle .dback .btn{min-height:44px}
+.dsingle .eff{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.dsingle .eff{grid-template-columns:1fr}}
+/* b2：星盾站購買頁兩層雙欄 */
+.shtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;padding:10px 14px}
+.shtl{display:flex;align-items:center;gap:10px}.shtl .shi{width:52px;height:52px}.shtl .sht{display:block;font-size:20px}.shtl .prm{font-size:18px;font-weight:800;color:#0B6B60}
+.shtr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}.shtr>span b{font-size:20px;white-space:nowrap}
+.shpod summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:flex-end}
+.shrl{margin:4px 0 8px;padding-left:1.2em}.shrl li{margin:3px 0}
+.kr{color:var(--loss)}.kg{color:var(--cov)}.kb{color:var(--self)}.shtab .btn.on{background:#183A55!important;color:#fff!important;border-color:#183A55!important}
+.shtab{display:flex;gap:6px;margin-bottom:6px}.shtab .btn{min-height:44px;flex:1}
+.shx1 .shr b{white-space:nowrap}.shlg{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:700;margin:4px 0 0}
+.shfoot .btn.shbuy,.shfoot .btn.shno{flex:1 1 0;min-height:52px;font-size:17px}
+.shfoot .btn.shno{background:#fff;color:var(--ink);border:2px solid #183A55}
+/* b2：命運碼頭揭卡三步（Chai a7 第 11 項）：①上方圖文摘要 ②三個金額 ③付款方法 */
+body .fres{display:flex!important;flex-direction:column;gap:8px}
+body .fres>.evc{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:left;padding:10px 12px}
+body .fres>.evc .tag{grid-column:2;grid-row:1;justify-self:start;align-self:end}
+body .fres>.evc .cardimg{grid-column:1;grid-row:1/3;width:88px!important;max-width:88px!important;margin:0!important}
+body .fres>.evc>p{grid-column:2;grid-row:2;text-align:left!important;margin:2px 0!important;font-size:16px;overflow-wrap:anywhere}
+body .fres>div:last-child{display:flex;flex-direction:column;gap:8px}
+body .fres .shres .shr b{white-space:nowrap;font-size:clamp(20px,2.3vw,32px)}
+body .fres .shres .shr small{white-space:nowrap}
+.fres>.evc::before,.fres .shres h3::before,.fres>div:last-child>.card:not(.shres) h3::before{display:inline-block;min-width:1.6em;height:1.6em;line-height:1.6em;border-radius:50%;background:#183A55;color:#fff;text-align:center;font-size:13px;margin-right:6px;font-weight:800}
+.fres .shres h3::before{content:"2"}.fres>div:last-child>.card:not(.shres) h3::before{content:"3"}
+.fres>.evc{position:relative}.fres>.evc::before{content:"1";position:absolute;left:6px;top:6px;z-index:1}
+.fate .fc{flex:1 1 0;width:auto;max-width:170px}
+body.town .shtwo{display:flex!important;flex-direction:column;gap:8px}
+@media(max-width:1180px){.shtwo{display:flex!important;flex-direction:column;gap:8px}}
+.v3w .v3dg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.v3w .box.sm2{margin:0;padding:8px 10px;font-size:13px;line-height:1.45}.v3w .box.sm2 h2{font-size:14.5px!important}.v3w .box.sm2 .v3d{width:56px;height:56px;flex:0 0 56px}
+.v3w .v3t td{font-size:13.5px;line-height:1.5;padding:6px 8px}
 </style></head><body>
 <canvas id="town" aria-hidden="true"></canvas><div id="hud" role="banner"></div><main id="app"></main><div id="townui" role="region" aria-label="小鎮操作"></div><button id="sheetT" class="btn sm alt" data-act="sheet" aria-label="收起或展開面板">收起／展開</button><div id="mm" aria-hidden="true"><img data-art="minimap" alt=""><i id="mmdot"></i></div><div id="adm"></div><div id="fx" aria-live="polite"></div>
 <script>
@@ -516,10 +577,10 @@ const I=(k,c='')=>`<img data-art="\u0001${k}\u0002" class="${c}" alt="">`;
 // v1.0-rc5（U3）：keep＝圖片未載入時保留位置（小地圖在頁尾才載入），載入後再填
 function hyd(el,keep){if(!el)return;el.querySelectorAll('img[data-art]').forEach(i=>{const u=ART[i.dataset.art];if(u){if(i.getAttribute('src')!==u)i.src=u}else if(!keep)i.remove()})}
 const DATA={"rules":"V1205-RC8-UI-DICE","jobs":[{"id":"J01","p":"A","s":"O","name":"數據分析師","cat":"白領","intro":"你把社區的數字整理好，看看有甚麼變化。今局會從資料中找出有用的線索。","art":"js_J01"},{"id":"J02","p":"A","s":"C","name":"程式設計師","cat":"白領","intro":"你設計幫大家做事的電腦工具。今局要排好步驟，再試試工具能否順利運作。","art":"js_J02"},{"id":"J03","p":"A","s":"X","name":"科學家","cat":"白領","intro":"你觀察身邊的世界，提出問題並找答案。今局會從記錄中發現新事情。","art":"js_J03"},{"id":"J04","p":"A","s":"P","name":"工程師","cat":"白領","intro":"你想辦法讓橋、機器或工具做得更好。今局會比較幾種設計，選合適的方法。","art":"js_J04"},{"id":"J05","p":"A","s":"H","name":"醫生","cat":"白領","intro":"有人身體不舒服時，你會先了解情況。今局會用安全的模擬線索，決定怎樣幫忙。","art":"js_J05"},{"id":"J06","p":"H","s":"A","name":"護士","cat":"白領","intro":"你留意需要照顧的人，聽他們說話。今局會安排先做哪件事，讓大家得到照顧。","art":"js_J06"},{"id":"J07","p":"H","s":"C","name":"老師","cat":"白領","intro":"你用容易明白的例子教學生。今局會選一個方法，把新知識講清楚。","art":"js_J07"},{"id":"J08","p":"H","s":"O","name":"社工","cat":"白領","intro":"街坊遇到困難時，你會先聽他說。今局要整理需要，再找合適的幫忙方法。","art":"js_J08"},{"id":"J09","p":"H","s":"X","name":"獸醫","cat":"白領","intro":"動物不舒服時，你會留意牠的情況。今局會用線索選擇下一步照顧方法。","art":"js_J09"},{"id":"J10","p":"H","s":"P","name":"照顧員","cat":"藍領","intro":"你幫需要協助的人過好每一天。今局會按清單準備用品和安排日常工作。","art":"js_J10"},{"id":"J11","p":"C","s":"A","name":"動畫師","cat":"白領","intro":"你把一張張畫連起來，讓角色動起來。今局要排好畫面，讓故事容易看懂。","art":"js_J11"},{"id":"J12","p":"C","s":"H","name":"兒童圖書作家","cat":"白領","intro":"你把想像的故事寫給小朋友看。今局會選角色和情節，做出一本小故事。","art":"js_J12"},{"id":"J13","p":"C","s":"P","name":"室內設計師","cat":"白領","intro":"你為房間想出好用又好看的擺設。今局會按需要選家具位置和顏色。","art":"js_J13"},{"id":"J14","p":"C","s":"O","name":"電影導演","cat":"白領","intro":"你安排拍電影的故事和畫面。今局會決定先拍甚麼，讓大家合作完成短片。","art":"js_J14"},{"id":"J15","p":"C","s":"X","name":"舞台佈景師","cat":"藍領","intro":"你為表演準備舞台場景。今局會選佈景和擺放位置，讓演出順利進行。","art":"js_J15"},{"id":"J16","p":"O","s":"A","name":"會計師","cat":"白領","intro":"你幫大家記錄收到和花掉的錢。今局會核對帳目，找出漏記的地方。","art":"js_J16"},{"id":"J17","p":"O","s":"H","name":"律師","cat":"白領","intro":"有人遇到需要了解的規則時，你幫他弄清楚。今局會整理資料，選合適的說明方法。","art":"js_J17"},{"id":"J18","p":"O","s":"C","name":"活動策劃員","cat":"白領","intro":"你幫街坊辦一場活動。今局會安排時間、地方和用品，讓大家玩得開心。","art":"js_J18"},{"id":"J19","p":"O","s":"X","name":"旅行策劃師","cat":"白領","intro":"你為街坊安排好玩的旅行。今局先看不同地方，再排好路線和時間。","art":"js_J19"},{"id":"J20","p":"O","s":"P","name":"貨倉管理員","cat":"藍領","intro":"貨倉有好多貨物，你知道它們放在哪裏。今局會按清單找貨和點算數量。","art":"js_J20"},{"id":"J21","p":"P","s":"A","name":"電力維修員","cat":"藍領","intro":"你幫忙檢查需要維修的電力設備。遊戲只做安全的圖片辨認和步驟排序。","art":"js_J21"},{"id":"J22","p":"P","s":"H","name":"水管維修員","cat":"藍領","intro":"你找出水管漏水的地方。遊戲只安排處理次序，不會操作真工具。","art":"js_J22"},{"id":"J23","p":"P","s":"C","name":"廚師","cat":"藍領","intro":"你按菜單準備食物，也留意材料夠不夠。今局會用有限材料完成訂單。","art":"js_J23"},{"id":"J24","p":"P","s":"O","name":"機器維修員","cat":"藍領","intro":"機器用不到時，你按步驟找出原因。今局會排列檢查次序，讓機器重新運作。","art":"js_J24"},{"id":"J25","p":"P","s":"X","name":"大樓維修員","cat":"藍領","intro":"你定期檢查大樓設施。今局會看報告，決定哪個問題先處理。","art":"js_J25"},{"id":"J26","p":"X","s":"A","name":"動植物研究員","cat":"白領","intro":"你到不同地方觀察動物和植物。今局會記下線索，看看環境有甚麼變化。","art":"js_J26"},{"id":"J27","p":"X","s":"H","name":"導遊","cat":"白領","intro":"你帶大家認識港島的地方和故事。今局會安排路線，照顧同行的人。","art":"js_J27"},{"id":"J28","p":"X","s":"C","name":"園藝員","cat":"藍領","intro":"你照顧公園的花草。今局會看看陽光和水，替植物找合適的位置。","art":"js_J28"},{"id":"J29","p":"X","s":"O","name":"建築師","cat":"白領","intro":"你觀察街道和房屋，再設計好用的建築。今局要選位置和安排空間。","art":"js_J29"},{"id":"J30","p":"X","s":"P","name":"救生員","cat":"藍領","intro":"你留意泳池或海邊有沒有人需要幫忙。遊戲只辨認安全提示與求助步驟。","art":"js_J30"}],"quiz":[{"id":"Q01","src":"要介紹一個地方","q":"新朋友第一次來港島，你想怎樣帶他認識這裏？","o":[["先找一些資料","A"],["先問他想看甚麼","H"],["畫一張小地圖","C"]]},{"id":"Q02","src":"大家一齊辦活動","q":"大家準備辦活動","o":[["先排時間","O"],["先整理場地","P"],["先去看看地方","X"]]},{"id":"Q03","src":"一件東西用唔到","q":"有東西壞了","o":[["找找哪裏壞了","A"],["想想先做甚麼","O"],["動手檢查","P"]]},{"id":"Q04","src":"有新同學來了","q":"有新同學來了","o":[["陪他聊天","H"],["畫張小地圖","C"],["帶他四處走","X"]]},{"id":"Q05","src":"週末想出去玩","q":"週末想出去玩","o":[["看要花多少錢","A"],["問朋友想玩甚麼","H"],["找個新地方","X"]]},{"id":"Q06","src":"大家準備表演","q":"大家準備表演","o":[["畫海報","C"],["排表演次序","O"],["做小道具","P"]]},{"id":"Q07","src":"要做一個小展覽","q":"要做一個小展覽","o":[["查有趣的資料","A"],["想一個故事","C"],["做個模型","P"]]},{"id":"Q08","src":"學校舉辦運動日","q":"學校舉辦運動日","o":[["幫忙照顧同學","H"],["排比賽次序","O"],["看看比賽場地","X"]]},{"id":"Q09","src":"大雨過後要幫忙","q":"大雨過後要幫忙","o":[["找出哪裏有問題","A"],["安排誰做甚麼","O"],["到安全地方看看","X"]]},{"id":"Q10","src":"朋友要辦聚會","q":"朋友要辦聚會","o":[["招呼朋友","H"],["想個好玩遊戲","C"],["準備小食","P"]]}],"events":[{"id":"E01","t":"g","name":"街坊任務","amt":120,"ins":0,"hs":0,"art":"E01","copy":"你幫街坊完成小任務，收到星幣獎勵。"},{"id":"E02","t":"g","name":"舊物新家","amt":180,"ins":0,"hs":0,"art":"E02","copy":"你把不用的舊物賣給需要的人，收到星幣。"},{"id":"E03","t":"g","name":"港島攝影獎","amt":150,"ins":0,"hs":0,"art":"E03","copy":"你的港島照片得獎，收到獎金。"},{"id":"E04","t":"g","name":"找回按金","amt":90,"ins":0,"hs":0,"art":"E04","copy":"你歸還借來的物品，拿回按金。"},{"id":"E05","t":"g","name":"合作獎金","amt":220,"ins":0,"hs":0,"art":"E05","copy":"你和夥伴完成計劃，收到獎金。"},{"id":"E06","t":"g","name":"慳電獎勵","amt":140,"ins":0,"hs":0,"art":"E06","copy":"你參加節約用電活動，收到獎勵。"},{"id":"E07","t":"g","name":"週末工作","amt":200,"ins":0,"hs":0,"art":"E07","copy":"你完成週末的小工作，收到報酬。"},{"id":"E08","t":"g","name":"分享舊書","amt":110,"ins":0,"hs":0,"art":"E08","copy":"你把舊書售給街坊，收到星幣。"},{"id":"E09","t":"g","name":"設計入選","amt":170,"ins":0,"hs":0,"art":"E09","copy":"你的設計被選中，收到設計報酬。"},{"id":"E10","t":"g","name":"退回多收款","amt":130,"ins":0,"hs":0,"art":"E10","copy":"商店發現多收了錢，把星幣退給你。"},{"id":"E11","t":"g","name":"創意得獎","amt":260,"ins":0,"hs":0,"art":"E11","copy":"你的創意作品得獎，收到獎金。"},{"id":"E12","t":"g","name":"工具借用費","amt":180,"ins":0,"hs":0,"art":"E12","copy":"街坊借用你的工具，付了一點借用費。"},{"id":"E13","t":"g","name":"購物回贈","amt":100,"ins":0,"hs":0,"art":"E13","copy":"之前購物有回贈，商店把星幣退回給你。"},{"id":"E14","t":"g","name":"街坊謝禮","amt":240,"ins":0,"hs":0,"art":"E14","copy":"你完成街坊委託，收到一份謝禮。"},{"id":"E15","t":"g","name":"問卷獎勵","amt":150,"ins":0,"hs":0,"art":"E15","copy":"你完成一份問卷，收到參加獎勵。"},{"id":"E16","t":"b","name":"山徑中暑","amt":-320,"ins":1,"hs":0,"art":"nE16","copy":"你在山徑感到不舒服，需要接受中暑治療。"},{"id":"E17","t":"b","name":"球場撞牙","amt":-500,"ins":1,"hs":0,"art":"nE17","copy":"你在球場不小心撞傷牙齒，需要治療。"},{"id":"E18","t":"b","name":"皮膚不適","amt":-280,"ins":1,"hs":0,"art":"nE18","copy":"你突然皮膚不舒服，需要看醫生。"},{"id":"E19","t":"b","name":"熱水燙傷","amt":-620,"ins":1,"hs":0,"art":"nE19","copy":"你不小心被熱水燙傷，需要接受治療。"},{"id":"E20","t":"b","name":"腸胃不適","amt":-420,"ins":1,"hs":0,"art":"nE20","copy":"你突然肚子不舒服，需要看醫生。"},{"id":"E21","t":"b","name":"診所治療","amt":-220,"ins":1,"hs":0,"art":"E21","copy":"你突然生病，需要到診所接受治療。"},{"id":"E22","t":"b","name":"球場扭腳","amt":-320,"ins":1,"hs":0,"art":"E22","copy":"你在球場扭傷腳，需要看醫生。"},{"id":"E23","t":"b","name":"吃壞肚子","amt":-450,"ins":1,"hs":0,"art":"E23","copy":"你吃東西後肚子不舒服，需要看醫生。"},{"id":"E24","t":"b","name":"跌倒擦傷","amt":-280,"ins":1,"hs":0,"art":"E24","copy":"你不小心跌倒擦傷，需要處理傷口。"},{"id":"E25","t":"b","name":"發燒留院","amt":-360,"ins":1,"hs":0,"art":"E25","copy":"你發燒了，醫生安排你留院照顧。"},{"id":"E26","t":"b","name":"單車碰傷","amt":-600,"ins":1,"hs":0,"art":"E26","copy":"你騎單車時不小心碰傷，需要治療。"},{"id":"E27","t":"b","name":"咳嗽治療","amt":-750,"ins":1,"hs":0,"art":"E27","copy":"你一直咳嗽，需要接受醫生治療。"},{"id":"E28","t":"b","name":"住院治療","amt":-900,"ins":1,"hs":0,"art":"E28","copy":"你突然生病，需要較多治療。"},{"id":"E29","t":"b","name":"跌傷覆診","amt":-240,"ins":1,"hs":0,"art":"E29","copy":"你之前跌傷了，需要按醫生安排再檢查。"},{"id":"E30","t":"b","name":"眼睛受傷","amt":-380,"ins":1,"hs":0,"art":"E30","copy":"你的眼睛意外受傷，需要醫生檢查。"},{"id":"E31","t":"b","name":"突然過敏","amt":-500,"ins":1,"hs":0,"art":"E31","copy":"你突然出現過敏不適，需要治療。"},{"id":"E32","t":"b","name":"手腕治療","amt":-300,"ins":1,"hs":0,"art":"E32","copy":"你的手腕受傷，需要接受治療。"},{"id":"E33","t":"b","name":"留院檢查","amt":-420,"ins":1,"hs":0,"art":"E33","copy":"你突然不舒服，需要留院接受檢查。"},{"id":"E34","t":"b","name":"乘車受傷","amt":-680,"ins":1,"hs":0,"art":"E34","copy":"你乘車時意外受傷，需要治療。"},{"id":"E35","t":"b","name":"傷口處理","amt":-260,"ins":1,"hs":0,"art":"E35","copy":"你的傷口需要醫生清理和包紮。"},{"id":"E36","t":"b","name":"多次覆診","amt":-550,"ins":1,"hs":0,"art":"E36","copy":"你需要按醫生安排，分幾次回去覆診。"},{"id":"E37","t":"b","name":"雨傘不見","amt":-90,"ins":0,"hs":0,"art":"E37","copy":"你的雨傘不見了，需要買一把新的。"},{"id":"E38","t":"b","name":"耳機壞了","amt":-120,"ins":0,"hs":0,"art":"E38","copy":"你的耳機壞了，需要維修或更換。"},{"id":"E39","t":"b","name":"書包破了","amt":-160,"ins":0,"hs":0,"art":"E39","copy":"你的書包破了，需要修補或更換。"},{"id":"E40","t":"b","name":"螢幕裂了","amt":-210,"ins":0,"hs":0,"art":"E40","copy":"你的螢幕裂了，需要付維修費。"},{"id":"E41","t":"b","name":"門票不見","amt":-140,"ins":0,"hs":0,"art":"E41","copy":"你的門票不見了，需要重新買票。"},{"id":"E42","t":"b","name":"單車壞了","amt":-180,"ins":0,"hs":0,"art":"E42","copy":"你的單車壞了，需要維修。"},{"id":"E43","t":"b","name":"水管漏水","amt":-260,"ins":0,"hs":0,"art":"E43","copy":"小屋的水管漏水，需要請人維修。"},{"id":"E44","t":"b","name":"遲還工具","amt":-130,"ins":0,"hs":0,"art":"E44","copy":"你遲了歸還工具，需要付額外費用。"},{"id":"E45","t":"b","name":"電器維修","amt":-230,"ins":0,"hs":0,"art":"E45","copy":"小屋的電器壞了，需要付維修費。"},{"id":"E46","t":"b","name":"退貨運費","amt":-100,"ins":0,"hs":0,"art":"E46","copy":"你退回不合用的貨品，需要付運費。"},{"id":"E47","t":"b","name":"手臂受傷","amt":-540,"ins":1,"hs":0,"art":"nE47","copy":"你的手臂意外受傷，需要治療。"},{"id":"E48","t":"b","name":"碰頭檢查","amt":-460,"ins":1,"hs":0,"art":"nE48","copy":"你不小心碰到頭，需要醫生檢查。"},{"id":"E49","t":"b","name":"突然住院","amt":-820,"ins":1,"hs":0,"art":"nE49","copy":"你突然生病，醫生安排你住院治療。"},{"id":"E50","t":"b","name":"跌傷治療","amt":-340,"ins":1,"hs":0,"art":"nE50","copy":"你跌傷了，需要到診所接受治療。"},{"id":"E51","t":"n","name":"海邊散步","amt":0,"ins":0,"hs":1,"art":"E51","copy":"你到海邊散步，心情輕鬆了一點。"},{"id":"E52","t":"b","name":"公園扭腳","amt":-360,"ins":1,"hs":0,"art":"nE52","copy":"你在公園走路時扭傷腳，需要看醫生。"},{"id":"E53","t":"b","name":"喉嚨不適","amt":-300,"ins":1,"hs":0,"art":"nE53","copy":"你突然喉嚨痛，需要到診所看醫生。"},{"id":"E54","t":"n","name":"悠閒一天","amt":0,"ins":0,"hs":1,"art":"E54","copy":"你過了悠閒的一天，好好休息。"},{"id":"E55","t":"b","name":"手指夾傷","amt":-400,"ins":1,"hs":0,"art":"nE55","copy":"你不小心夾傷手指，需要到診所處理。"},{"id":"E56","t":"n","name":"聽街坊故事","amt":0,"ins":0,"hs":1,"art":"E56","copy":"你聽街坊分享故事，度過開心時光。"},{"id":"E57","t":"b","name":"耳朵不適","amt":-480,"ins":1,"hs":0,"art":"nE57","copy":"你突然耳朵痛，需要看醫生和接受治療。"},{"id":"E58","t":"n","name":"公園觀鳥","amt":0,"ins":0,"hs":1,"art":"E58","copy":"你在公園看小鳥，發現生活的小樂趣。"},{"id":"E59","t":"n","name":"整理小屋","amt":0,"ins":0,"hs":1,"art":"E59","copy":"你把小屋整理好，住得更舒服。"},{"id":"E60","t":"b","name":"雨天滑倒","amt":-580,"ins":1,"hs":0,"art":"nE60","copy":"你在雨天不小心滑倒，需要到診所檢查。"}],"market":[{"id":"M01","c":"小食與日常","name":"雞蛋仔","price":35,"rep":true,"st":1},{"id":"M02","c":"小食與日常","name":"菠蘿包","price":30,"rep":true,"st":1},{"id":"M03","c":"小食與日常","name":"豆腐花","price":40,"rep":true,"st":1},{"id":"M04","c":"小食與日常","name":"果汁","price":50,"rep":true,"st":1},{"id":"M05","c":"小食與日常","name":"水果杯","price":45,"rep":true,"st":1},{"id":"M06","c":"小食與日常","name":"手作餅乾","price":60,"rep":true,"st":1},{"id":"M07","c":"小食與日常","name":"甜品拼盤","price":90,"rep":true,"st":2},{"id":"M08","c":"小食與日常","name":"飲品券","price":55,"rep":true,"st":1},{"id":"M09","c":"小食與日常","name":"午間小食盒","price":80,"rep":true,"st":2},{"id":"M10","c":"小食與日常","name":"特色冰品","price":65,"rep":true,"st":1},{"id":"M11","c":"小食與日常","name":"茶點雙人份","price":100,"rep":true,"st":2},{"id":"M12","c":"小食與日常","name":"烘焙麵包","price":70,"rep":true,"st":1},{"id":"M13","c":"小食與日常","name":"點心小籠","price":95,"rep":true,"st":2},{"id":"M14","c":"小食與日常","name":"夜市小吃","price":85,"rep":true,"st":2},{"id":"M15","c":"小食與日常","name":"節日糖果包","price":75,"rep":true,"st":1},{"id":"M16","c":"娛樂與演出","name":"社區電影","price":90,"rep":false,"st":2},{"id":"M17","c":"娛樂與演出","name":"普通電影","price":140,"rep":false,"st":3},{"id":"M18","c":"娛樂與演出","name":"動畫特別場","price":160,"rep":false,"st":3},{"id":"M19","c":"娛樂與演出","name":"博物館特展","price":120,"rep":false,"st":2},{"id":"M20","c":"娛樂與演出","name":"戲劇演出","price":180,"rep":false,"st":3},{"id":"M21","c":"娛樂與演出","name":"現場音樂會","price":240,"rep":false,"st":4},{"id":"M22","c":"娛樂與演出","name":"演唱會普通席","price":360,"rep":false,"st":5},{"id":"M23","c":"娛樂與演出","name":"演唱會前排席","price":450,"rep":false,"st":6},{"id":"M24","c":"娛樂與演出","name":"遊樂場門票","price":170,"rep":false,"st":3},{"id":"M25","c":"娛樂與演出","name":"桌遊館","price":110,"rep":false,"st":2},{"id":"M26","c":"娛樂與演出","name":"電競體驗館","price":150,"rep":false,"st":3},{"id":"M27","c":"娛樂與演出","name":"室內攀石","price":210,"rep":false,"st":4},{"id":"M28","c":"娛樂與演出","name":"街頭藝術導賞","price":130,"rep":false,"st":2},{"id":"M29","c":"娛樂與演出","name":"音樂工作坊","price":190,"rep":false,"st":3},{"id":"M30","c":"娛樂與演出","name":"海上觀光","price":230,"rep":false,"st":4},{"id":"M31","c":"興趣與物品","name":"貼紙套裝","price":45,"rep":false,"st":1},{"id":"M32","c":"興趣與物品","name":"漫畫一本","price":70,"rep":false,"st":1},{"id":"M33","c":"興趣與物品","name":"文具組","price":85,"rep":false,"st":2},{"id":"M34","c":"興趣與物品","name":"拼圖盒","price":110,"rep":false,"st":2},{"id":"M35","c":"興趣與物品","name":"二手小說","price":50,"rep":false,"st":1},{"id":"M36","c":"興趣與物品","name":"畫筆組","price":140,"rep":false,"st":3},{"id":"M37","c":"興趣與物品","name":"植物盆栽","price":120,"rep":false,"st":2},{"id":"M38","c":"興趣與物品","name":"小型模型","price":190,"rep":false,"st":3},{"id":"M39","c":"興趣與物品","name":"手工材料包","price":160,"rep":false,"st":3},{"id":"M40","c":"興趣與物品","name":"運動水樽","price":130,"rep":false,"st":2},{"id":"M41","c":"興趣與物品","name":"背包掛飾","price":75,"rep":false,"st":1},{"id":"M42","c":"興趣與物品","name":"相片相框","price":100,"rep":false,"st":2},{"id":"M43","c":"興趣與物品","name":"桌上遊戲","price":250,"rep":false,"st":4},{"id":"M44","c":"興趣與物品","name":"耳機套","price":95,"rep":false,"st":2},{"id":"M45","c":"興趣與物品","name":"二手單車配件","price":300,"rep":false,"st":4},{"id":"M46","c":"學習與創作","name":"圖書館借閱","price":0,"rep":false,"st":1},{"id":"M47","c":"學習與創作","name":"社區閱讀會","price":0,"rep":false,"st":1},{"id":"M48","c":"學習與創作","name":"網上公開課","price":0,"rep":false,"st":1},{"id":"M49","c":"學習與創作","name":"基礎繪畫班","price":130,"rep":false,"st":2},{"id":"M50","c":"學習與創作","name":"短篇寫作班","price":150,"rep":false,"st":3},{"id":"M51","c":"學習與創作","name":"攝影練習班","price":180,"rep":false,"st":3},{"id":"M52","c":"學習與創作","name":"編程體驗課","price":220,"rep":false,"st":4},{"id":"M53","c":"學習與創作","name":"烘焙體驗課","price":200,"rep":false,"st":3},{"id":"M54","c":"學習與創作","name":"理財桌遊班","price":120,"rep":false,"st":2},{"id":"M55","c":"學習與創作","name":"樂器初體驗","price":230,"rep":false,"st":4},{"id":"M56","c":"學習與創作","name":"城市歷史導賞","price":100,"rep":false,"st":2},{"id":"M57","c":"學習與創作","name":"科學實驗坊","price":190,"rep":false,"st":3},{"id":"M58","c":"學習與創作","name":"動畫製作班","price":260,"rep":false,"st":4},{"id":"M59","c":"學習與創作","name":"游泳進階班","price":280,"rep":false,"st":4},{"id":"M60","c":"學習與創作","name":"語言交流班","price":160,"rep":false,"st":3},{"id":"M61","c":"社交與城市體驗","name":"海濱散步","price":0,"rep":false,"st":1},{"id":"M62","c":"社交與城市體驗","name":"公園野餐","price":60,"rep":false,"st":1},{"id":"M63","c":"社交與城市體驗","name":"朋友生日卡","price":40,"rep":false,"st":1},{"id":"M64","c":"社交與城市體驗","name":"同學小禮物","price":90,"rep":false,"st":2},{"id":"M65","c":"社交與城市體驗","name":"渡輪短途遊","price":80,"rep":false,"st":2},{"id":"M66","c":"社交與城市體驗","name":"單車郊遊","price":100,"rep":false,"st":2},{"id":"M67","c":"社交與城市體驗","name":"街市尋寶任務","price":30,"rep":false,"st":1},{"id":"M68","c":"社交與城市體驗","name":"社區義工日","price":0,"rep":false,"st":1},{"id":"M69","c":"社交與城市體驗","name":"寵物友善活動","price":70,"rep":false,"st":1},{"id":"M70","c":"社交與城市體驗","name":"節日市集逛街","price":50,"rep":false,"st":1},{"id":"M71","c":"社交與城市體驗","name":"手作雙人工作坊","price":260,"rep":false,"st":4},{"id":"M72","c":"社交與城市體驗","name":"朋友聚餐","price":180,"rep":false,"st":3},{"id":"M73","c":"社交與城市體驗","name":"家庭電影夜","price":120,"rep":false,"st":2},{"id":"M74","c":"社交與城市體驗","name":"社區運動日","price":40,"rep":false,"st":1},{"id":"M75","c":"社交與城市體驗","name":"近郊行山","price":0,"rep":false,"st":1}],"dreams":[{"id":"D01","name":"港島尋寶圖","goal":350,"copy":["把你走過的地方畫成地圖。","讓朋友跟着地圖發現港島的小驚喜。"],"once":3,"pre":null,"ok":null,"art":"nD01","icon":null,"mstar":null,"emo":"🗺️","pts":8},{"id":"D02","name":"動物故事書","goal":450,"copy":["寫出你和街坊的冒險故事。","把它做成一本可以分享的書。"],"once":3,"pre":null,"ok":null,"art":"nD02","icon":null,"mstar":null,"emo":"📖","pts":8},{"id":"D03","name":"海邊小展覽","goal":550,"copy":["把自己的作品放在海邊展出。","邀請街坊來看看。"],"once":3,"pre":null,"ok":null,"art":"D20","icon":null,"mstar":null,"pts":10},{"id":"D04","name":"全家看日出","goal":600,"copy":["安排一次清晨的乘船旅程。","和家人一起看海上日出。"],"once":3,"pre":null,"ok":null,"art":"nD04","icon":null,"mstar":null,"pts":10},{"id":"D05","name":"街坊小花園","goal":650,"copy":["和街坊把空地變成花園。","往後每個月都可以一起照顧它。"],"mstar":1,"pre":"由下個月起，每個月快樂星 +1。","ok":"這個夢想會繼續帶來快樂。","art":"nD05","icon":null,"once":3,"emo":"🌱","pts":10},{"id":"D06","name":"動物關愛日","goal":700,"copy":["辦一日活動，教大家照顧動物。","讓更多街坊參與。"],"once":4,"pre":null,"ok":null,"art":"nD06","icon":null,"mstar":null,"emo":"🐾","pts":10},{"id":"D07","name":"港島單車旅程","goal":750,"copy":["計劃一段完整的港島單車旅程。","完成路線後留下自己的紀念地圖。"],"once":4,"pre":null,"ok":null,"art":"D12","icon":null,"mstar":null,"pts":10},{"id":"D08","name":"港島短片","goal":800,"copy":["把港島的故事拍成短片。","完成後播放給街坊看。"],"once":4,"pre":null,"ok":null,"art":"D09","icon":null,"mstar":null,"pts":10},{"id":"D09","name":"露天音樂會","goal":900,"copy":["策劃一場小型音樂會。","邀請街坊一起享受演出。"],"once":4,"pre":null,"ok":null,"art":"nD09","icon":null,"mstar":null,"emo":"🎵","pts":10},{"id":"D10","name":"流動圖書館","goal":950,"copy":["建立一架社區借書車。","把故事書送到不同街區，讓街坊借閱。"],"mstar":1,"pre":"由下個月起，每個月快樂星 +1。","ok":"這個夢想會繼續帶來快樂。","art":"nD10","icon":null,"once":4,"emo":"📚","pts":15},{"id":"D11","name":"家人驚喜旅行","goal":1000,"copy":["為家人安排一段特別旅程。","一起留下新的回憶。"],"once":4,"pre":null,"ok":null,"art":"D15","icon":null,"mstar":null,"pts":15},{"id":"D12","name":"社區小科學館","goal":1100,"copy":["在共用空間設立科學展示角。","讓街坊每個月都可以探索新知識。"],"mstar":1,"pre":"由下個月起，每個月快樂星 +1。","ok":"這個夢想會繼續帶來快樂。","art":"nD12","icon":null,"once":4,"emo":"🔍","pts":15},{"id":"D13","name":"海邊小店","goal":1200,"copy":["租一個小舖位，開海邊小店。","每個月的生意有好有淡。"],"kind":"shop","pre":"由下個月起，每個月領薪後擲一次骰仔：1／2 點 −100，3／4 點 +150，5／6 點 +300 星幣。每一面的機會一樣；每個月只算一次，重新整理也不會改變。","ok":"小店開張！下個月領薪後，擲骰看看生意。","art":"nD13","icon":null,"once":6,"mstar":null,"pts":15},{"id":"D14","name":"國際作品展","goal":1300,"copy":["把自己的作品帶到更遠的地方。","讓更多人看到你的創作。"],"once":6,"pre":null,"ok":null,"art":"nD14","icon":null,"mstar":null,"emo":"🖼️","pts":15},{"id":"D15","name":"博士進修","goal":1600,"copy":["完成一段長時間的學習旅程。","新知識讓你往後每個月賺多一些。"],"kind":"wage","pre":"由下個月起，每個月工作收入 +180 星幣。","ok":"博士進修完成！下一個月開始加薪。","art":"D23","icon":"D23i","once":6,"mstar":null,"pts":15},{"id":"D16","name":"港島小屋","goal":1800,"copy":["擁有一個安穩的小家。","往後每個月要付的生活費少一些。"],"kind":"living","pre":"由下個月起，每個月生活費減少 150 星幣：450 → 300。","ok":"小屋達成！下一個月開始少付生活費。","art":"D29","icon":"D29i","once":6,"mstar":null,"pts":15},{"id":"D17","name":"動物照顧站","goal":1250,"copy":["在共用空間建立小型動物照顧站。","每個月都有人一起幫忙。"],"mstar":1,"pre":"由下個月起，每個月快樂星 +1。","ok":"這個夢想會繼續帶來快樂。","art":"nD17","icon":null,"once":6,"emo":"🏡","pts":17},{"id":"D18","name":"創意工作室","goal":1350,"copy":["租用和布置共用創作空間。","讓街坊每個月一起分享新作品。"],"mstar":1,"pre":"由下個月起，每個月快樂星 +1。","ok":"這個夢想會繼續帶來快樂。","art":"D27","icon":null,"once":7,"pts":17},{"id":"D19","name":"社區助學計劃","goal":1400,"copy":["資助一個小型學習計劃。","幫孩子得到更多學習機會。"],"mstar":1,"pre":"由下個月起，每個月快樂星 +1。","ok":"這個夢想會繼續帶來快樂。","art":"D30","icon":null,"once":7,"pts":17},{"id":"D20","name":"全家環遊世界","goal":1450,"copy":["和家人準備一段遠行。","一起看看世界上不同的地方。"],"once":7,"pre":null,"ok":null,"art":"D26","icon":null,"mstar":null,"pts":17}],"tips":[{"id":"T01","text":"出糧後，先留錢付生活費，再決定買甚麼。"},{"id":"T02","text":"「需要」是生活少不了的事；「想要」是你喜歡，但可以等等的事。"},{"id":"T03","text":"買之前看看星幣餘額，免得下個月不夠用。"},{"id":"T04","text":"儲錢不用一次儲很多，每次儲一點也有用。"},{"id":"T05","text":"應急儲備的錢可以幫你應付突然要用錢的事。"},{"id":"T06","text":"從應急儲備取錢購物，夢想可能要遲一點才達成。"},{"id":"T07","text":"一樣東西有折扣，也要先想想自己是否真的想買。"},{"id":"T08","text":"比較價錢後再買，可能可以留下更多星幣。"},{"id":"T09","text":"免費活動也可以帶來快樂。"},{"id":"T10","text":"為快樂花錢可以，但要留意生活費和夢想。"},{"id":"T11","text":"夢想很大，可以先定一個小目標，慢慢接近。"},{"id":"T12","text":"達成一個夢想後，也要想想手上還剩多少錢。"},{"id":"T13","text":"突發事情不一定會發生，但可以早一點準備。"},{"id":"T14","text":"星盾要先付星幣，之後才可以在符合條件的事件幫忙。"},{"id":"T15","text":"買了星盾，也可能要自己付一部分費用。"},{"id":"T16","text":"星盾只幫忙支付寫明會保障的事情。"},{"id":"T17","text":"遺失物品和生病看醫生，是兩種不同的事；星盾未必都會幫忙。"},{"id":"T18","text":"今次沒有用到星盾，不代表事前準備沒有用。"},{"id":"T19","text":"看每月結算，可以知道星幣花去了哪裏。"},{"id":"T20","text":"星幣最多的人，未必是最接近自己夢想的人。"}],"fq":{"J":{"pre":[{"id":"J-A01","fq":"FQ1","q":"下面哪一項是「需要」？","o":["新貼紙","玩具車","午餐","汽水"],"a":2},{"id":"J-A02","fq":"FQ1","q":"錢是從哪裡來的？","o":["家人工作賺回來的","提款機自己會生錢","電話裡跳出來的","商店免費送的"],"a":0},{"id":"J-A03","fq":"FQ2","q":"大人每天上班，是為了什麼？","o":["為了拿免費午餐","賺取收入，養活家人","因為家裡沒有電視","因為喜歡坐車"],"a":1},{"id":"J-A04","fq":"FQ2","q":"哪一位的收入每個月都差不多？","o":["有時多有時少的小店老闆","看天氣捕魚的漁夫","靠賣畫賺錢的畫家","每月領固定薪水的老師"],"a":3},{"id":"J-A05","fq":"FQ3","q":"你有 20 元。麵包 10 元，貼紙 8 元，玩具車 15 元。你必須先買麵包當早餐，剩下的錢可以買什麼？","o":["玩具車","貼紙","兩樣都可以","兩樣都不可以"],"a":1},{"id":"J-A06","fq":"FQ3","q":"領到零用錢後，應該先付哪一樣？","o":["買午餐","買糖果","買貼紙","買玩具"],"a":0},{"id":"J-A07","fq":"FQ4","q":"小華每星期存 5 元，存 4 個星期，一共有多少元？","o":["9 元","15 元","20 元","25 元"],"a":2},{"id":"J-A08","fq":"FQ4","q":"你很想買一個 30 元的玩具，但現在只有 10 元。最好的做法是？","o":["向朋友借錢馬上買","拿媽媽的錢去買","生氣不吃飯","每星期存一點，存夠再買"],"a":3},{"id":"J-A11","fq":"FQ5","q":"一班小朋友每人放 1 元進「互助箱」。誰跌傷了，就用箱裡的錢幫他看醫生。這個箱最像什麼？","o":["保險","玩具箱","生日禮物","遊戲機"],"a":0},{"id":"J-A12","fq":"FQ5","q":"小明有醫療保障，小強沒有。兩人同時生病，看醫生要 100 元。有保障的小明只需付 10 元。誰自己付的錢比較多？","o":["小明","一樣多","不知道","小強"],"a":3}],"post":[{"id":"J-B01","fq":"FQ1","q":"下面哪一項是「需要」？","o":["校服","雪糕","貼紙","玩具熊"],"a":0},{"id":"J-B02","fq":"FQ1","q":"為什麼提款機會給我們錢？","o":["機器自己印錢送人","銀行喜歡派錢","那是我們之前存進銀行的錢","按按鈕就有免費錢"],"a":2},{"id":"J-B03","fq":"FQ2","q":"「收入」是指什麼？","o":["遊戲裡的分數","撿到的樹葉","老師給的貼紙","工作賺到的錢"],"a":3},{"id":"J-B04","fq":"FQ2","q":"哪一位的收入有時多、有時少？","o":["每月領固定薪水的護士","靠賣魚蛋賺錢的小販","每月領固定薪水的司機","每月領固定薪水的郵差"],"a":1},{"id":"J-B05","fq":"FQ3","q":"你有 20 元。午餐 12 元，漫畫 7 元，模型 10 元。你必須先買午餐，剩下的錢可以買什麼？","o":["漫畫","模型","兩樣都可以","兩樣都不可以"],"a":0},{"id":"J-B06","fq":"FQ3","q":"這個月的零用錢，應該先留給哪一樣？","o":["貼紙","雪糕","扭蛋","車費"],"a":3},{"id":"J-B07","fq":"FQ4","q":"小美每天存 2 元，存 6 天，一共有多少元？","o":["8 元","12 元","10 元","14 元"],"a":1},{"id":"J-B08","fq":"FQ4","q":"你想買一本 25 元的圖書，現在只有 5 元。最好的做法是？","o":["哭著要媽媽馬上買","向同學借錢","慢慢儲蓄，存夠再買","拿哥哥的錢去買"],"a":2},{"id":"J-B11","fq":"FQ5","q":"村裡每家人每月放 2 元進「守望箱」。誰家遇到火警，就用箱裡的錢幫他修理房子。這個箱最像什麼？","o":["儲蓄罐","抽獎箱","保險","玩具箱"],"a":2},{"id":"J-B12","fq":"FQ5","q":"陳伯伯有醫療保障，李伯伯沒有。兩人同時住院，費用是 1,000 元。有保障的陳伯伯只需付 100 元。誰自己付的錢比較多？","o":["陳伯伯","一樣多","不知道","李伯伯"],"a":3}]},"S":{"pre":[{"id":"S-A02","fq":"FQ1","q":"零用錢有限時，下列哪一個決定最能反映「需要優先」？","o":["先買限量球鞋，車費向同學借","全部用來買零食","先預留車費和午餐錢，剩餘才考慮玩具","把錢全部借給朋友"],"a":2},{"id":"S-A03","fq":"FQ1","q":"同一枝水，在超市賣 5 元，在主題樂園賣 20 元。下列哪個說法最合理？","o":["樂園的水比較有營養","超市的水是次貨","價錢一定寫錯了","地點和方便程度會影響價格"],"a":3},{"id":"S-A05","fq":"FQ2","q":"張先生是自由攝影師，收入有時多、有時少。他最應該怎樣安排？","o":["收入多時多存一點，應付收入少的月份","收入多的月份全部花光","不用理會，船到橋頭自然直","每月都借錢消費"],"a":0},{"id":"S-A06","fq":"FQ2","q":"老師每月固定收入 15,000 元；小販老闆有時 8,000 元、有時 22,000 元。誰更需要預留應急錢？","o":["老師，因為收入固定","小販老闆，因為收入不穩定，收入少的月份要靠儲錢罐的錢支撐","兩人都完全不需要","無法比較"],"a":1},{"id":"S-A08","fq":"FQ3","q":"家儀每月零用錢 100 元：午餐加菜 40 元、車費 20 元、儲蓄 20 元、娛樂 20 元。這個月車費加價至 30 元，最合理的調整是？","o":["減少午餐至 30 元","停止儲蓄","先花了再算","減少娛樂至 10 元"],"a":3},{"id":"S-A09","fq":"FQ3","q":"促銷寫著「買二送一」。下列哪個想法最精明？","o":["有便宜一定要買","先想想是否真的需要三件，再決定","買越多越省錢，全部買下","送的東西一定是壞的"],"a":1},{"id":"S-A11","fq":"FQ4","q":"志明想買 360 元的球拍，他每月可儲 60 元。他需要儲多少個月？","o":["4 個月","5 個月","6 個月","7 個月"],"a":2},{"id":"S-A12","fq":"FQ4","q":"下列哪一位最有可能達成儲蓄目標？","o":["月底有剩才儲蓄的同學","從不記錄支出的同學","看到喜歡就買的同學","每月先儲起一部分，剩下才消費的同學"],"a":3},{"id":"S-A14","fq":"FQ5","q":"陳先生每月付 200 元醫療保險，李先生沒有買。兩人同時住院，醫療費各 20,000 元，保險承擔了陳先生的大部分費用。這次誰自己付的錢較多？","o":["李先生","陳先生","一樣","無法判斷"],"a":0},{"id":"S-A15","fq":"FQ5","q":"下列哪一位最需要意外保障？","o":["在辦公室用電腦的文員","在家寫作的作家","每天騎單車送外賣的騎手","圖書館管理員"],"a":2}],"post":[{"id":"S-B02","fq":"FQ1","q":"零用錢不夠用時，下列哪一個做法最能反映「需要優先」？","o":["先預留午餐和車費，盲盒留待下月","先買盲盒，午餐錢之後再想辦法","借錢買齊所有想要的東西","全部用來買零食"],"a":0},{"id":"S-B03","fq":"FQ1","q":"同一款筆記本，開學前賣 8 元，開學後減價至 5 元。下列哪個說法最合理？","o":["減價後的是次貨","需求改變會影響價格","商店計錯了數","5 元買的一定用不到"],"a":1},{"id":"S-B05","fq":"FQ2","q":"吳小姐是自僱設計師，剛接到一筆大訂單，收入比平時多一倍。最合理的安排是？","o":["全部用來旅行","立即辭去所有工作","多存一部分，應付未來接不到訂單的月份","全部借給朋友"],"a":2},{"id":"S-B06","fq":"FQ2","q":"護士每月固定收入 18,000 元；果農收成好時 30,000 元、失收時 5,000 元。關於應急錢，下列哪個說法最合理？","o":["果農更需要，因為收入起伏大","護士更需要，因為收入固定","兩人都不需要","把錢放進儲錢罐只是浪費"],"a":0},{"id":"S-B08","fq":"FQ3","q":"浩然每月零用錢 120 元：午餐加菜 50 元、車費 30 元、儲蓄 25 元、娛樂 15 元。這個月老師要求購買 25 元美勞材料，最合理的調整是？","o":["這個月不吃午餐","減少娛樂，並暫時動用部分儲蓄","不坐車，步行兩小時上學","先花了再算"],"a":1},{"id":"S-B09","fq":"FQ3","q":"廣告寫著「限時搶購，只剩最後 3 件」。最精明的想法是？","o":["快搶，遲了就沒有","限量的東西一定值得買","先冷靜想想是否需要、價錢是否合理","先買回來再算"],"a":2},{"id":"S-B11","fq":"FQ4","q":"詩雅想買 280 元的滑板，她每月可儲 40 元。她需要儲多少個月？","o":["5 個月","6 個月","7 個月","8 個月"],"a":2},{"id":"S-B12","fq":"FQ4","q":"下列哪個習慣最不利於達成儲蓄目標？","o":["發零用錢當天先存起一部分","為目標設定明確金額和期限","定期檢查儲蓄進度","看到喜歡的東西立即買下"],"a":3},{"id":"S-B14","fq":"FQ5","q":"何先生每月付 180 元醫療保險，郭先生沒有買。兩人同時住院，醫療費各 15,000 元，保險承擔了何先生的大部分費用。這次誰自己付的錢較多？","o":["何先生","一樣","無法判斷","郭先生"],"a":3},{"id":"S-B15","fq":"FQ5","q":"下列哪一位最需要為店舖購買財物保障？","o":["沒有店舖的上班族","經營海邊小食店、常受颱風影響的老闆","在家讀書的學生","已退休在家的伯伯"],"a":1}]},"JS":{"pre":[{"id":"JS-A01","fq":"FQ1","q":"你用 200 星幣在市集買了演唱會門票。這個決定的「機會成本」是？","o":["門票的印刷成本","這 200 星幣原本可達成的其他用途（例如存入應急儲備）","演唱會的時長","零，因為星幣已經用了"],"a":1},{"id":"JS-A02","fq":"FQ1","q":"同款單車頭盔：甲店賣 600 星幣；乙店賣 520 星幣，另加運費 60，而且要等七天。下列哪個考慮最全面？","o":["乙店總價 580 較便宜，如果不急用可選乙店","甲店一定較好","乙店一定較好","兩者價錢一樣"],"a":0},{"id":"JS-A03","fq":"FQ2","q":"自由攝影師每月收入不固定（500／1,000／1,500 星幣），老師每月固定 1,050 星幣。如果五個月的總收入相近，誰更需要應急儲備？","o":["老師，因為收入穩定","兩人都不需要","總收入相近，需要一樣","自由攝影師，收入少的月份要靠儲備支撐"],"a":3},{"id":"JS-A04","fq":"FQ2","q":"在現實生活中，為甚麼自己做生意的水管師傅要自己決定買不買保障，而在醫院工作的護士往往不用？","o":["護士比較幸運","水管師傅不需要保障","受僱的人可能由僱主提供保障，自僱的人要自己安排","保障只賣給水管師傅"],"a":2},{"id":"JS-A05","fq":"FQ3","q":"廚師本月可用 150 星幣。他想買 150 星幣的樂園門票，又想存 100 星幣入應急儲備。最合理的取捨是？","o":["先借錢買門票","先存儲備，門票留待下個月，或選較便宜的「想要」","先買門票，儲備下次再算","兩樣都放棄，把錢花在零食"],"a":1},{"id":"JS-A06","fq":"FQ3","q":"市集裡：編程體驗課 220 星幣，有 4 粒快樂星；手作餅乾 60 星幣，有 1 粒快樂星。以「每粒快樂星要多少星幣」比較，哪樣較划算？","o":["編程體驗課，每粒 55 星幣","手作餅乾，每粒 60 星幣","兩者一樣","無法比較"],"a":0},{"id":"JS-A08","fq":"FQ4","q":"下列哪種情況最適合動用「應急儲備」？","o":["想買市集的手辦盲盒","朋友生日，想合資買禮物","想提早完成夢想","手機摔壞了（星盾不保的突發事件）"],"a":3},{"id":"JS-A09","fq":"FQ4","q":"你的夢想是「買一部攝影機」，要 900 星幣。你已儲了 300 星幣，之後每月可儲 150 星幣。還需要多少個月？","o":["3 個月","4 個月","5 個月","6 個月"],"a":1},{"id":"JS-A11","fq":"FQ5","q":"命運卡「咳嗽治療」的醫療費是 750 星幣，有星盾的人自付 80 星幣。星盾為他承擔了多少？","o":["80 星幣","750 星幣","670 星幣","830 星幣"],"a":2},{"id":"JS-A12","fq":"FQ5","q":"在現實生活中，下列哪一位最需要主動為自己安排意外保障？","o":["受僱於醫院的護士（風險較低，僱主有提供保障）","受僱於學校的老師（風險較低，僱主有提供保障）","受僱的救生員（風險較高，僱主有提供保障）","自己接工作的水管師傅（風險較高，沒有僱主提供保障）"],"a":3}],"post":[{"id":"JS-B01","fq":"FQ1","q":"你用 120 星幣在市集買了手辦盲盒。這個決定的「機會成本」是？","o":["盲盒的包裝成本","拆盒的時間","這 120 星幣原本可達成的其他用途（例如存入應急儲備）","零，因為星幣已經用了"],"a":2},{"id":"JS-B02","fq":"FQ1","q":"同款護目鏡：丙店賣 400 星幣；丁店賣 330 星幣，另加運費 90，而且要等五天。下列哪個考慮最全面？","o":["丙店一定較好","丁店一定較好","兩者價錢一樣","丁店總價 420 較貴，除非丙店缺貨，否則選丙店"],"a":3},{"id":"JS-B03","fq":"FQ2","q":"自由攝影師每月收入不固定（600／1,000／1,400 星幣），廚師每月固定 950 星幣。如果五個月的總收入相近，誰更需要應急儲備？","o":["自由攝影師，收入少的月份要靠儲備支撐","廚師，因為收入穩定","兩人都不需要","總收入相近，需要一樣"],"a":0},{"id":"JS-B04","fq":"FQ2","q":"在現實生活中，救生員和電力維修員的工作風險都較高。為甚麼受僱的救生員可能由僱主提供保障，自己接工作的電力維修員卻要自己買？","o":["電力維修員的工作其實不危險","救生員受僱，電力維修員是自僱，保障來源不同","僱主偏心","電力維修員的保障比較便宜"],"a":1},{"id":"JS-B05","fq":"FQ3","q":"自由攝影師這個月只賺到 300 星幣，付完必需開支 500 星幣後，星幣不夠。最合理的做法是？","o":["照常在市集消費","把夢想退掉","假裝沒事發生","先動用應急儲備補足必需開支，暫停所有「想要」的消費"],"a":3},{"id":"JS-B06","fq":"FQ3","q":"市集裡：動畫特別場 160 星幣，有 3 粒快樂星；漫畫一本 70 星幣，有 1 粒快樂星。以「每粒快樂星要多少星幣」比較，哪樣較划算？","o":["動畫特別場，每粒約 53 星幣","漫畫一本，每粒 70 星幣","兩者一樣","無法比較"],"a":0},{"id":"JS-B08","fq":"FQ4","q":"下列哪種情況最適合動用「應急儲備」？","o":["想在市集多買幾樣小食","朋友想去溫泉旅行","家中水管爆裂（星盾不保的突發維修）","想提早完成夢想"],"a":2},{"id":"JS-B09","fq":"FQ4","q":"你的夢想是「買一部手提電腦」，要 1,100 星幣。你已儲了 500 星幣，之後每月可儲 150 星幣。還需要多少個月？","o":["3 個月","5 個月","6 個月","4 個月"],"a":3},{"id":"JS-B11","fq":"FQ5","q":"命運卡「乘車受傷」的醫療費是 680 星幣，有星盾的人自付 80 星幣。星盾為他承擔了多少？","o":["80 星幣","680 星幣","760 星幣","600 星幣"],"a":3},{"id":"JS-B12","fq":"FQ5","q":"小店店長除了自己買星盾，最應該考慮加買哪種保障？為甚麼？","o":["博士學位，因為可以加薪","更多快樂星，因為開心最重要","店舖保障，因為颱風等事件會損壞店舖，這是他獨有的風險","不需要任何保障"],"a":2}]}},"att":{"J":["我覺得儲蓄很重要。","買東西前，我會先想清楚是「需要」還是「想要」。","我知道遇到突發事情時，預留一些錢或者買保障都可以幫忙。"],"S":["我覺得儲蓄很重要。","買東西前，我會先分清「需要」和「想要」。","我知道遇到突發事情時，預留一些錢或者買保障都可以幫忙。","遇到很想買的東西，我可以等一等，先存夠錢。","我有信心管理自己的零用錢。"]},"cfg":{"start":300,"living":450,"premium":110,"deduct":80,"cap":800,"phdPlus":180,"houseCut":150,"rounds":5,"shop":[-100,-100,150,150,300,300],"buffer":450}};
-const T2S={"並": "并", "乾": "干", "亂": "乱", "佈": "布", "佔": "占", "來": "来", "係": "系", "倉": "仓", "個": "个", "們": "们", "側": "侧", "傘": "伞", "備": "备", "傳": "传", "傷": "伤", "傾": "倾", "僱": "雇", "價": "价", "儀": "仪", "優": "优", "儲": "储", "兌": "兑", "兒": "儿", "內": "内", "兩": "两", "冊": "册", "別": "别", "則": "则", "剛": "刚", "創": "创", "劃": "划", "劇": "剧", "動": "动", "務": "务", "勞": "劳", "勵": "励", "匯": "汇", "區": "区", "協": "协", "卻": "却", "參": "参", "吳": "吴", "員": "员", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚨": "咙", "嚮": "向", "國": "国", "圍": "围", "園": "园", "圓": "圆", "圖": "图", "堅": "坚", "報": "报", "場": "场", "塊": "块", "塗": "涂", "壞": "坏", "夠": "够", "夢": "梦", "夥": "伙", "夾": "夹", "娛": "娱", "媽": "妈", "學": "学", "實": "实", "審": "审", "寫": "写", "寵": "宠", "寶": "宝", "將": "将", "專": "专", "尋": "寻", "對": "对", "導": "导", "屜": "屉", "層": "层", "屬": "属", "島": "岛", "師": "师", "帳": "帐", "帶": "带", "幣": "币", "幫": "帮", "幾": "几", "庫": "库", "廚": "厨", "廣": "广", "張": "张", "強": "强", "後": "后", "徑": "径", "從": "从", "復": "复", "愛": "爱", "態": "态", "慣": "惯", "慮": "虑", "慳": "悭", "憶": "忆", "應": "应", "戰": "战", "戲": "戏", "戶": "户", "捨": "舍", "捲": "卷", "掛": "挂", "揀": "拣", "換": "换", "損": "损", "搶": "抢", "摺": "折", "撐": "撑", "撥": "拨", "撿": "捡", "擁": "拥", "擇": "择", "擊": "击", "擋": "挡", "擔": "担", "據": "据", "擬": "拟", "擲": "掷", "擺": "摆", "攝": "摄", "攤": "摊", "數": "数", "斷": "断", "於": "于", "時": "时", "暢": "畅", "暫": "暂", "暱": "昵", "曆": "历", "書": "书", "會": "会", "東": "东", "條": "条", "棄": "弃", "棧": "栈", "業": "业", "構": "构", "樂": "乐", "樓": "楼", "標": "标", "樣": "样", "樹": "树", "橋": "桥", "機": "机", "橫": "横", "檔": "档", "檢": "检", "檻": "槛", "櫚": "榈", "欄": "栏", "歡": "欢", "歷": "历", "歸": "归", "氣": "气", "決": "决", "沒": "没", "況": "况", "淨": "净", "減": "减", "測": "测", "準": "准", "溫": "温", "滿": "满", "漁": "渔", "潤": "润", "濕": "湿", "濟": "济", "濱": "滨", "瀏": "浏", "灣": "湾", "為": "为", "無": "无", "熱": "热", "燈": "灯", "燒": "烧", "燙": "烫", "營": "营", "爐": "炉", "狀": "状", "獎": "奖", "獨": "独", "獲": "获", "獸": "兽", "現": "现", "環": "环", "產": "产", "畫": "画", "當": "当", "疇": "畴", "疊": "叠", "療": "疗", "發": "发", "盤": "盘", "確": "确", "碼": "码", "磚": "砖", "礎": "础", "礙": "碍", "禮": "礼", "稅": "税", "種": "种", "稱": "称", "積": "积", "穩": "稳", "穫": "获", "競": "竞", "筆": "笔", "節": "节", "範": "范", "築": "筑", "簡": "简", "簽": "签", "籌": "筹", "籠": "笼", "籤": "签", "粵": "粤", "糧": "粮", "紀": "纪", "約": "约", "紅": "红", "紋": "纹", "紙": "纸", "級": "级", "紮": "扎", "細": "细", "紹": "绍", "終": "终", "組": "组", "結": "结", "絡": "络", "給": "给", "統": "统", "經": "经", "綜": "综", "綠": "绿", "維": "维", "網": "网", "線": "线", "編": "编", "練": "练", "縮": "缩", "總": "总", "繞": "绕", "繪": "绘", "繹": "绎", "繼": "继", "續": "续", "義": "义", "習": "习", "聞": "闻", "聲": "声", "職": "职", "聽": "听", "腦": "脑", "腳": "脚", "腸": "肠", "膚": "肤", "臉": "脸", "與": "与", "興": "兴", "舉": "举", "舊": "旧", "舖": "铺", "華": "华", "萬": "万", "葉": "叶", "著": "着", "藍": "蓝", "藝": "艺", "蘿": "萝", "處": "处", "號": "号", "虧": "亏", "螢": "萤", "術": "术", "裏": "里", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "褲": "裤", "見": "见", "規": "规", "視": "视", "親": "亲", "覺": "觉", "覽": "览", "觀": "观", "訂": "订", "計": "计", "訊": "讯", "討": "讨", "託": "托", "記": "记", "設": "设", "訴": "诉", "診": "诊", "評": "评", "試": "试", "詩": "诗", "話": "话", "該": "该", "詳": "详", "誌": "志", "認": "认", "語": "语", "說": "说", "誰": "谁", "課": "课", "調": "调", "請": "请", "論": "论", "講": "讲", "謝": "谢", "謹": "谨", "證": "证", "識": "识", "議": "议", "護": "护", "讀": "读", "變": "变", "讓": "让", "負": "负", "財": "财", "貨": "货", "販": "贩", "責": "责", "貴": "贵", "買": "买", "貸": "贷", "費": "费", "貼": "贴", "資": "资", "賞": "赏", "賣": "卖", "賺": "赚", "購": "购", "賽": "赛", "贈": "赠", "跡": "迹", "車": "车", "軟": "软", "軸": "轴", "較": "较", "載": "载", "輔": "辅", "輕": "轻", "輛": "辆", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "辦": "办", "辭": "辞", "農": "农", "這": "这", "連": "连", "週": "周", "進": "进", "遊": "游", "運": "运", "過": "过", "達": "达", "遠": "远", "適": "适", "遲": "迟", "選": "选", "遺": "遗", "還": "还", "邊": "边", "邏": "逻", "郵": "邮", "鄰": "邻", "醫": "医", "釋": "释", "針": "针", "鈕": "钮", "鉛": "铅", "銀": "银", "銷": "销", "錄": "录", "錢": "钱", "錯": "错", "錶": "表", "鍵": "键", "鎖": "锁", "鎮": "镇", "鏈": "链", "鏡": "镜", "鐘": "钟", "長": "长", "門": "门", "閉": "闭", "開": "开", "閒": "闲", "間": "间", "閱": "阅", "闆": "板", "闊": "阔", "關": "关", "闡": "阐", "陳": "陈", "陸": "陆", "陽": "阳", "隊": "队", "階": "阶", "際": "际", "隨": "随", "險": "险", "隱": "隐", "雙": "双", "雞": "鸡", "離": "离", "難": "难", "電": "电", "靜": "静", "響": "响", "頁": "页", "頂": "顶", "項": "项", "順": "顺", "須": "须", "預": "预", "頒": "颁", "領": "领", "頭": "头", "題": "题", "額": "额", "顏": "颜", "願": "愿", "類": "类", "顧": "顾", "顯": "显", "風": "风", "颱": "台", "飯": "饭", "飲": "饮", "飾": "饰", "餅": "饼", "養": "养", "餘": "余", "館": "馆", "饋": "馈", "馬": "马", "駁": "驳", "騎": "骑", "驗": "验", "驚": "惊", "驟": "骤", "體": "体", "鬆": "松", "魚": "鱼", "鳥": "鸟", "麵": "面", "麼": "么", "黃": "黄", "點": "点", "齊": "齐", "齒": "齿"};
+const T2S={"並": "并", "乾": "干", "亂": "乱", "佈": "布", "佔": "占", "併": "并", "來": "来", "係": "系", "倉": "仓", "個": "个", "們": "们", "側": "侧", "傘": "伞", "備": "备", "傳": "传", "傷": "伤", "傾": "倾", "僱": "雇", "價": "价", "儀": "仪", "優": "优", "儲": "储", "兌": "兑", "兒": "儿", "內": "内", "兩": "两", "冊": "册", "別": "别", "則": "则", "剛": "刚", "創": "创", "劃": "划", "劇": "剧", "動": "动", "務": "务", "勞": "劳", "勵": "励", "匯": "汇", "區": "区", "協": "协", "卻": "却", "參": "参", "吳": "吴", "員": "员", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嚨": "咙", "嚮": "向", "國": "国", "圍": "围", "園": "园", "圓": "圆", "圖": "图", "堅": "坚", "報": "报", "場": "场", "塊": "块", "塗": "涂", "壞": "坏", "夠": "够", "夢": "梦", "夥": "伙", "夾": "夹", "娛": "娱", "媽": "妈", "學": "学", "實": "实", "審": "审", "寫": "写", "寵": "宠", "寶": "宝", "將": "将", "專": "专", "尋": "寻", "對": "对", "導": "导", "屜": "屉", "層": "层", "屬": "属", "島": "岛", "師": "师", "帳": "帐", "帶": "带", "幣": "币", "幫": "帮", "幾": "几", "庫": "库", "廚": "厨", "廣": "广", "張": "张", "強": "强", "後": "后", "徑": "径", "從": "从", "復": "复", "愛": "爱", "態": "态", "慣": "惯", "慮": "虑", "慳": "悭", "憶": "忆", "應": "应", "戰": "战", "戲": "戏", "戶": "户", "捨": "舍", "捲": "卷", "掛": "挂", "揀": "拣", "換": "换", "損": "损", "搶": "抢", "摺": "折", "撐": "撑", "撥": "拨", "撿": "捡", "擁": "拥", "擇": "择", "擊": "击", "擋": "挡", "擔": "担", "據": "据", "擬": "拟", "擲": "掷", "擺": "摆", "攝": "摄", "攤": "摊", "數": "数", "斷": "断", "於": "于", "時": "时", "暢": "畅", "暫": "暂", "暱": "昵", "曆": "历", "書": "书", "會": "会", "東": "东", "條": "条", "棄": "弃", "棧": "栈", "業": "业", "構": "构", "樂": "乐", "樑": "梁", "樓": "楼", "標": "标", "樣": "样", "樹": "树", "橋": "桥", "機": "机", "橫": "横", "檔": "档", "檢": "检", "檻": "槛", "櫚": "榈", "欄": "栏", "歡": "欢", "歷": "历", "歸": "归", "氣": "气", "決": "决", "沒": "没", "況": "况", "淨": "净", "減": "减", "測": "测", "準": "准", "溫": "温", "滿": "满", "漁": "渔", "潤": "润", "濕": "湿", "濟": "济", "濱": "滨", "瀏": "浏", "灣": "湾", "為": "为", "無": "无", "熱": "热", "燈": "灯", "燒": "烧", "燙": "烫", "營": "营", "爍": "烁", "爐": "炉", "狀": "状", "獎": "奖", "獨": "独", "獲": "获", "獸": "兽", "現": "现", "環": "环", "產": "产", "畫": "画", "當": "当", "疇": "畴", "疊": "叠", "療": "疗", "發": "发", "盤": "盘", "確": "确", "碼": "码", "磚": "砖", "礎": "础", "礙": "碍", "禮": "礼", "稅": "税", "種": "种", "稱": "称", "積": "积", "穩": "稳", "穫": "获", "競": "竞", "筆": "笔", "節": "节", "範": "范", "築": "筑", "簡": "简", "簽": "签", "籌": "筹", "籠": "笼", "籤": "签", "粵": "粤", "糧": "粮", "紀": "纪", "約": "约", "紅": "红", "紋": "纹", "紙": "纸", "級": "级", "紮": "扎", "細": "细", "紹": "绍", "終": "终", "組": "组", "結": "结", "絡": "络", "給": "给", "統": "统", "經": "经", "綜": "综", "綠": "绿", "維": "维", "網": "网", "線": "线", "編": "编", "練": "练", "縮": "缩", "總": "总", "繞": "绕", "繪": "绘", "繹": "绎", "繼": "继", "續": "续", "義": "义", "習": "习", "聞": "闻", "聲": "声", "職": "职", "聽": "听", "腦": "脑", "腳": "脚", "腸": "肠", "膚": "肤", "臉": "脸", "與": "与", "興": "兴", "舉": "举", "舊": "旧", "舖": "铺", "華": "华", "萬": "万", "葉": "叶", "著": "着", "藍": "蓝", "藝": "艺", "蘿": "萝", "處": "处", "號": "号", "虧": "亏", "螢": "萤", "術": "术", "裏": "里", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "褲": "裤", "見": "见", "規": "规", "視": "视", "親": "亲", "覺": "觉", "覽": "览", "觀": "观", "訂": "订", "計": "计", "訊": "讯", "討": "讨", "託": "托", "記": "记", "設": "设", "訴": "诉", "診": "诊", "評": "评", "試": "试", "詩": "诗", "話": "话", "該": "该", "詳": "详", "誌": "志", "認": "认", "語": "语", "說": "说", "誰": "谁", "課": "课", "調": "调", "請": "请", "論": "论", "講": "讲", "謝": "谢", "謹": "谨", "證": "证", "識": "识", "議": "议", "護": "护", "讀": "读", "變": "变", "讓": "让", "負": "负", "財": "财", "貨": "货", "販": "贩", "責": "责", "貴": "贵", "買": "买", "貸": "贷", "費": "费", "貼": "贴", "資": "资", "賞": "赏", "賣": "卖", "質": "质", "賺": "赚", "購": "购", "賽": "赛", "贈": "赠", "跡": "迹", "車": "车", "軟": "软", "軸": "轴", "較": "较", "載": "载", "輔": "辅", "輕": "轻", "輛": "辆", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "辦": "办", "辭": "辞", "農": "农", "這": "这", "連": "连", "週": "周", "進": "进", "遊": "游", "運": "运", "過": "过", "達": "达", "遠": "远", "適": "适", "遲": "迟", "選": "选", "遺": "遗", "還": "还", "邊": "边", "邏": "逻", "郵": "邮", "鄰": "邻", "醫": "医", "釋": "释", "針": "针", "鈕": "钮", "鉛": "铅", "銀": "银", "銷": "销", "錄": "录", "錢": "钱", "錯": "错", "錶": "表", "鍵": "键", "鎖": "锁", "鎮": "镇", "鏈": "链", "鏡": "镜", "鐘": "钟", "長": "长", "門": "门", "閃": "闪", "閉": "闭", "開": "开", "閒": "闲", "間": "间", "閱": "阅", "闆": "板", "闊": "阔", "關": "关", "闡": "阐", "陰": "阴", "陳": "陈", "陸": "陆", "陽": "阳", "隊": "队", "階": "阶", "際": "际", "隨": "随", "險": "险", "隱": "隐", "雙": "双", "雞": "鸡", "離": "离", "難": "难", "電": "电", "靜": "静", "響": "响", "頁": "页", "頂": "顶", "項": "项", "順": "顺", "須": "须", "預": "预", "頒": "颁", "領": "领", "頭": "头", "頻": "频", "題": "题", "額": "额", "顏": "颜", "願": "愿", "類": "类", "顧": "顾", "顯": "显", "風": "风", "颱": "台", "飛": "飞", "飯": "饭", "飲": "饮", "飾": "饰", "餅": "饼", "養": "养", "餘": "余", "館": "馆", "饋": "馈", "馬": "马", "駁": "驳", "騎": "骑", "驗": "验", "驚": "惊", "驟": "骤", "體": "体", "鬆": "松", "魚": "鱼", "鳥": "鸟", "麵": "面", "麼": "么", "黃": "黄", "點": "点", "齊": "齐", "齒": "齿"};
 // ===== P2-21 總開關：發佈版改為 false，「原型」「測試值」「測試計法」字樣會一次過拿走（v0.9.3：已定名，數學題已審，不再有「暫名」「示範題・待審核」） =====
 const DRAFT_LABELS=false;
-const VER='v2.0-b1';
+const VER='v2.0-b2';
 const DR=(s,alt='')=>DRAFT_LABELS?s:alt;
 const GAME='港生活．講生活';
 const TITLE=()=>DRAFT_LABELS?`${GAME}｜原型 ${VER}`:GAME;
@@ -843,7 +904,7 @@ market(){const r=S.r,cat=mem.cat||CATS[0],tot=cartTotal(),left=S.cash-tot,p=prem
  <div>${budget}${pod}</div></div>
  <div class="foot"><span class="footbal${J?' rdcov':''}" aria-live="polite">${J?'買完剩下':'購後結餘'} <b>${$(left)}</b></span>${B('buy',r.cart.length?`${J?'確認買':'確認購買'}（${$(tot)} 星幣）`:(J?'這個月不買，去夢想燈塔':'本月不購買，前往夢想燈塔'))}</div>`},
 // v1.0-rc9（V1205 第 4 點、V1201 450 提示）：主按鈕固定在底部；選擇、付款、完成三個狀態分開顯示
-dream(){const J=band()==='J',d=mem.dd&&byId(DATA.dreams,mem.dd),last=S.round>=R(),dnow=dreamNow(),PP=8,NP=Math.ceil(DATA.dreams.length/PP),pg=Math.max(0,Math.min(NP-1,mem.dpg||0));
+dream(){const J=band()==='J',d=mem.dd&&byId(DATA.dreams,mem.dd),last=S.round>=R(),dnow=dreamNow(),PP=dreamPP(),NP=Math.ceil(DATA.dreams.length/PP),pg=Math.max(0,Math.min(NP-1,mem.dpg||0));
  const grid=`<div class="dgrid2">${DATA.dreams.slice(pg*PP,pg*PP+PP).map(x=>{const dn=S.done.includes(x.id),on=mem.dd===x.id;return `<button class="item dcard${on?' sel':''}" aria-pressed="${on}" data-act="dd" data-arg="${x.id}">${DART(x,'mi')}<b class="dn2">${x.name}</b><span class="dpr">${dn?'<span class="tag g">已完成</span>':$(DG(x))+' 星幣'}</span></button>`}).join('')}</div>`;
  const pager=`<div class="pgr" role="group" aria-label="換頁">${B('dpg','‹','sm alt',pg===0,String(pg-1)).replace('<button','<button aria-label="上一頁"')}<span>第 ${pg+1}／${NP} 頁</span>${B('dpg','›','sm alt',pg>=NP-1,String(pg+1)).replace('<button','<button aria-label="下一頁"')}</div>`;
  const price=d?DG(d):0,dn=!!(d&&S.done.includes(d.id)),can=!!(d&&!dn&&!dnow&&S.cash>=price),need=price-S.cash,c2=S.cash-price,both=c2+S.pod,conf=!!(mem.dp&&can);
@@ -862,8 +923,8 @@ dream(){const J=band()==='J',d=mem.dd&&byId(DATA.dreams,mem.dd),last=S.round>=R(
  const foot=mem.dleave?`<span class="footinfo rd" role="alert"><b>你尚未完成這個夢想，要先離開嗎？</b></span>${B('dleave','回去完成')}${B('dskip','確認離開','alt','','y')}`
   :dnow?info+B('go','已完成，前往星盾站','','','shield')
   :conf?`<span class="footinfo rd" role="alert"><b>確定用 ${$(price)} 星幣完成「${d.name}」？</b></span>${B('dpay',both<CFG.buffer?'繼續，確定付款':'確定付款','','',d.id)}${B('dpc','再想想','alt','','')}`
-  :info+(!d?B('dpc','先選一個夢想','',true,'1'):dn?B('dpc','這個夢想已完成','',true,'1'):can?B('dpc',`完成夢想 −${$(price)}`,'','','1'):B('dpc',`還差 ${$(need)} 星幣`,'',true,'1'))+B('dskip','本月先不實現','alt','','');
- return `<h2>${I('ui_夢想','ic')}第 ${S.round} 月・夢想燈塔</h2>${J?GUIDE('竹竹-開心','這裡有 20 個夢想。星幣夠了，就可以完成。每個月只可以完成一個夢想。'):'<p class="muted" style="margin:0 0 4px">每回合只可實現一個夢想；每個夢想每局只可以完成一次。</p>'}<div class="two dtwo"><div>${okc}${det}${shopCard()}</div><div><div class="card"><div class="mtop"><h3>揀一個夢想看看</h3>${pager}</div>${grid}</div></div></div><div class="foot">${foot}</div>`},
+  :info+(!d?B('dpc','先選一個夢想','',true,'1'):dn?B('dpc','這個夢想已完成','',true,'1'):can?B('dpc',`完成這個夢想 −${$(price)}`,'','','1'):B('dpc',`還差 ${$(need)} 星幣`,'',true,'1'))+B('dskip','本月先不實現','alt','','');
+ return `<h2>${I('ui_夢想','ic')}第 ${S.round} 月・夢想燈塔</h2>${J?GUIDE('竹竹-開心','這裡有 20 個夢想。星幣夠了，就可以完成。每個月只可以完成一個夢想。'):'<p class="muted" style="margin:0 0 4px">每回合只可實現一個夢想；每個夢想每局只可以完成一次。</p>'}${d&&!(dnow&&d.id===dnow)?`<div class="dsingle">${okc}${conf?"":`<div class="dback">${B("ddback",`‹ 返回揀選（第 ${pg+1} 頁）`,"sm alt")}</div>`}${det}${shopCard()}</div>`:`<div class="dlist">${okc}${shopCard()}<div class="card"><div class="mtop"><h3>揀一個夢想看看</h3>${pager}</div>${grid}</div></div>`}<div class="foot">${foot}</div>`},
 // v1.0-rc9（V1205 第 10 點）：盾牌主視覺配保費；兩個短例子用紅（原損失）、綠（星盾代付）、深藍（你付）
 shield(){const r=S.r,p=premium(),J=band()==='J',e1=(ssOn()&&byId(DATA.events,'E25'))||DATA.events.find(e=>e.t==='b'&&e.ins&&e.amt===-500)||byId(DATA.events,'E23'),e2=byId(DATA.events,'E38'),c1=coverOf(e1,1);
  const hero=`<div class="card"><div class="shh">${I('ui_星盾','shi')}<div><h3>星盾</h3><div class="prm">每月 ${p} 星幣</div>${ssOn()?`<p class="rd"><b>每月 ${p} 星幣，為突發事情做好準備！</b>${SAYB}</p><p class="rd muted">指定看病費在 400 星幣或以下，星盾全部支付。超過 400，星盾支付九成，最多 810 星幣。物品損壞或遺失要自己付。${SAYB}</p><p class="rd">如果突然要付 900 星幣，你有足夠的星幣嗎？${SAYB}</p>`:""}<p class="rd">${J?`你現在有 ${$(S.cash)} 星幣。買不買，你自己決定。`:`你現有 ${$(S.cash)} 星幣。買和不買都是你的選擇；決定後才到命運碼頭揀卡，買不買都不會改變抽到甚麼卡。`}${SAYB}</p>${S.cash<p?`<div class="note">${J?'星幣不夠，這個月買不到。':'星幣不足，本月不能購買。'}</div>`:''}</div></div></div>`;
@@ -1067,7 +1128,7 @@ function payFate(x){const r=S.r,e=r.ev;if(!e||e.t!=='b'||r.fpaid)return;x=Math.m
  tx(`r${S.round}-evt-${e.id}`,-r.due,`命運：${e.name}${r.cover?`（星盾代付 ${$(r.cover)}）`:''}${x?`（其中 ${$(x)} 由${PN()}取出支付）`:''}`);r.fpaid=true;fateHist()}
 function fateHist(){const r=S.r,e=r.ev;S.hist[S.round-1]={open:r.open,salary:r.salary,L:r.L,B:S.pod,C:S.cash,W:S.cash+S.pod,P:r.prep?1:0,H:S.stars-(r.st0||0),spent:r.spent||0,dep:Math.max(0,r.dep),fromPod:r.fromPod||0,cover:r.cover,shield:!!r.shield,insurable:e.t==='b'&&!!e.ins,ev:e.id,neg:S.cash<0};
  S.snap[S.round-1]=scoreCalc(S.hist,S.done,S.round);try{S.goalLog=(S.goalLog||[]).filter(x=>x.r!==S.round);fmClose()}catch(e){}}
-function drawOffers(){const r=S.r;if(r.offers)return;const o=fateDraw(S.seen,S.gameId+'|'+S.round+'|fate');if(!o){r.offers=[];r.poolErr=1;return}r.offers=o;S.seen.push(...o)}
+function drawOffers(){const r=S.r;if(r.offers)return;const o=fateDraw(S.seen,S.gameId+'|'+S.round+'|fate');if(!o){r.offers=[];r.poolErr=1;return}r.offers=o;try{deckFix(r)}catch(e){}S.seen.push(...r.offers)}
 // ===== v1.0-rc9（Chai V1205 39／40）：動畫層、海邊小店骰仔、紅綠藍三欄 =====
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 const WAL='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 22c0-6 4-10 10-10h30v10" fill="#B5672F"/><rect x="6" y="20" width="52" height="34" rx="8" fill="#D08A4A" stroke="#8A4A1E" stroke-width="2.5"/><rect x="40" y="31" width="20" height="13" rx="6" fill="#F6E7C8" stroke="#8A4A1E" stroke-width="2.5"/><circle cx="47" cy="37.5" r="3" fill="#8A4A1E"/></svg>';
@@ -1592,7 +1653,9 @@ function radarV3(rows){const cx=150,cy=120,R0=92,ang=i=>-Math.PI/2+i*2*Math.PI/5
  if(rows.every(x=>x.C!=null))g=`<polygon points="${rows.map((x,i)=>pt(i,R0*x.C/4).join(',')).join(' ')}" fill="rgba(22,135,129,.18)" stroke="none"/>`+g;
  rows.forEach((x,i)=>{if(x.C!=null){const[px,py]=pt(i,R0*x.C/4);g+=`<circle cx="${px}" cy="${py}" r="4.5" fill="#168781"/>`}});
  return `<svg width="300" height="240" viewBox="0 0 300 240" role="img" aria-label="五大範疇雷達">${g}</svg>`}
-function v3Clue(k){const L=FQ4(),A=(S.fq40&&S.fq40.ans)||[],its=L.map((q,i)=>({q,i})).filter(x=>x.q.d===FKD[k]);if(!S.fq40||!S.fq40.done)return'問卷未作答。';
+const CUT=(t,n)=>{t=String(t);return t.length>n?t.slice(0,n-1)+'…':t};
+function v3Clue(k){return CUT(v3Clue0(k),64)}
+function v3Clue0(k){const L=FQ4(),A=(S.fq40&&S.fq40.ans)||[],its=L.map((q,i)=>({q,i})).filter(x=>x.q.d===FKD[k]);if(!S.fq40||!S.fq40.done)return'問卷未作答。';
  const wr=its.find(x=>A[x.i]!=null&&A[x.i]!==3&&A[x.i]!==x.q.a),un=its.find(x=>A[x.i]===3),ok=its.find(x=>A[x.i]===x.q.a);
  if(wr)return `「${NW(wr.q.q)}」你選了「${NW(wr.q.o[A[wr.i]])}」。${NW(wr.q.why)}`;if(un)return `「${NW(un.q.q)}」你選了「不肯定」。`;if(ok)return `「${NW(ok.q.q)}」你選對了：${NW(ok.q.o[ok.q.a])}。`;return'這一範疇的題目未作答。'}
 function v3Act(k,D){const ms=D.fm.input.months,n=ms.length,c=f=>ms.filter(f).length;
@@ -1615,7 +1678,7 @@ function v3Pages(teacher){const D=v3Data(),sc=D.sc,fm=D.fm,j=job(),aw=AWARDS.map
  <div class="sun"><b>下次挑戰</b>　${v3Next(D)}</div><small>${gr}　•　${new Date().toLocaleDateString('zh-HK')}　•　遊戲總分用於頒獎，財商觀察用於學習回饋。</small>${v3Foot(1,N)}</section>`;
  const L0=CFG.living,rows2=D.H.map((h,i)=>{const m=i+1,f=(S.fmm||{})[m]||{},g=(S.goalLog||[]).find(x=>x.r===m),dn=S.done.filter(id=>S.doneR[id]===m).map(id=>byId(DATA.dreams,id).name);const items=S.led.filter(l=>l.r===m&&/^市集：/.test(l.label)).map(l=>l.label.replace(/^市集：/,'').replace('（免費）',''));
   return `<tr><td>${CN(m)}</td><td>${dn.length?dn.join('、')+'達成':g?`${byId(DATA.dreams,g.id).name.slice(0,4)} ${NUM(g.fund)}`:'—'}</td><td>${items.length?items.slice(0,2).join('、')+(items.length>2?'…':''):'沒有消費'}</td><td>${f.limit==null?`— ／ ${NUM(h.spent)}`:`${NUM(f.limit)} ／ ${h.spent>f.limit?`<strong>${NUM(h.spent)}</strong>`:NUM(h.spent)}`}</td><td>${NUM(h.C)}</td><td>${NUM(h.B)}</td><td>${NUM(h.W)}</td></tr>`}).join('');
- const dbox=sel.map(d=>{const m=S.doneR[d.id],gl=(S.goalLog||[]).filter(x=>x.id===d.id&&x.L!=null),shop=d.id==='D13'?S.led.filter(l=>/^海邊小店：/.test(l.label)):[];return `<div class="box"><div class="row">${DART(d,'v3d')}<div><h2 style="margin:0">第 ${m} 月　｜　${d.name}・${NUM(DG(d))} 星幣</h2>${gl.length?`你為它預留了 ${gl.length} 次（${gl.map(x=>`第 ${x.r} 月 ${NUM(x.L)}`).join('、')}）。`:'你一次付清。'}${shop.length?`開店後：${shop.map(l=>`第 ${l.r} 月${l.label.replace('海邊小店：','')}（${sg(l.amt)}）`).join('、')}，合計 ${sg(shop.reduce((a,l)=>a+l.amt,0))}。`:''}</div></div></div>`}).join('');
+ const many=sel.length>2;const dbox=(many?'<div class="v3dg">':'')+sel.map(d=>{const m=S.doneR[d.id],gl=(S.goalLog||[]).filter(x=>x.id===d.id&&x.L!=null),shop=d.id==='D13'?S.led.filter(l=>/^海邊小店：/.test(l.label)):[];return `<div class="box"><div class="row">${DART(d,'v3d')}<div><h2 style="margin:0">第 ${m} 月　｜　${d.name}・${NUM(DG(d))} 星幣</h2>${gl.length?`你為它預留了 ${gl.length} 次（${gl.map(x=>`第 ${x.r} 月 ${NUM(x.L)}`).join('、')}）。`:'你一次付清。'}${shop.length?`開店後：${shop.map(l=>`第 ${l.r} 月${l.label.replace('海邊小店：','')}（${sg(l.amt)}）`).join('、')}，合計 ${sg(shop.reduce((a,l)=>a+l.amt,0))}。`:''}</div></div></div>`}).map(h=>many?h.replace('class="box"','class="box sm2"'):h).join('')+(many?'</div>':'');
  const p2=`<section>${v3Head(2,'每月收支')}<h1>我的星幣去了哪裏？</h1>你帶着 ${NUM(S.open0||CFG.start)} 星幣出發。每月先領薪金，再付 ${NUM(L0)} 星幣生活費，剩下的加上之前的結餘，就可以安排其他需要。
  <table><tr><td>月份</td><td>夢想進度</td><td>市集選擇</td><td>預算／實付</td><td>月底可用</td><td>${PN()}</td><td>合共</td></tr>${rows2}</table><small>單位為星幣。把錢存入${PN()}，只是換了存放位置。合共包括可用星幣和${PN()}。沒有定預算的月份以「—」表示。</small>${dbox}${v3Alt(D)}${v3Foot(2,N)}</section>`;
  const tbl=fm.rows.map(x=>`<tr><td>${FKN[x.k]}<br><span class="lv">${x.level}</span></td><td>${v3Clue(x.k)}</td><td>${v3Act(x.k,D)}</td></tr>`).join('');
@@ -1681,6 +1744,37 @@ const B1ACT={
  gset(a){const d=byId(DATA.dreams,a);if(S.screen!=='dream'||!d||S.done.includes(a))return;S.goal={id:a,D:DG(d),fund:0,P0:0,set:S.round,n0:Math.max(1,R()-S.round+1),done:false};S.goalSets=(S.goalSets||[]).concat([{r:S.round,id:a}])},
  gfund(a){const g=S.goal,f=FM();if(S.screen!=='dream'||!g||g.done||f.L!=null)return;const v=+a||0,fc=freeCash();if(v<=0||v>fc)return;const n=Math.max(1,R()-S.round+1),P=g.fund||0,need=Math.ceil(Math.max(g.D-P,0)/n);f.L=v;f.feasible=need<=v&&v<=fc+0;g.fund=P+v}};
 
+// ===== v2.0-b2：Chai a7 試玩 16 項餘下畫面（領薪／生活費動畫、夢想燈塔、星盾站購買頁、命運碼頭選卡揭卡、HK001 劇本）=====
+// ---------- 領薪：金邊信封打開，一束金光飛入錢包；生活費：由錢包分出住屋、食物、交通 ----------
+const LIVSPLIT=L=>{const food=160,bus=90;return [['住屋',Math.max(0,L-food-bus),'SVH'],['食物',Math.min(food,L),'SVBOWL'],['交通',Math.min(bus,Math.max(0,L-food)),'SVBUS']]};
+function fxSalary(r){const av=I('av_'+AV[S.av||0][0]);fxShow({k:'sal',snd:'coin',title:'努力有收穫！',ms:3000,
+ scene:`<div class="fxs2 sal"><div class="env2"><div class="envb"></div><div class="envf"></div><div class="envc">${$(r.salary)}</div></div><div class="beam2"><i></i><i></i><i></i><i></i><i></i></div><div class="nd pl wal2">${av}<span class="wl">${WAL}</span></div></div><div class="fxamt pos">+${$(r.salary)}</div>`,
+ body:`<p class="rd">本月工作收入 +${$(r.salary)} 星幣${SAYB}</p>${r.phdAdd?`<p class="muted">基本薪金 +${$(S.wage)}　博士進修 +${$(r.phdAdd)}</p>`:''}`})}
+function fxLiving(L){const sp=LIVSPLIT(L),SV={SVH,SVBOWL,SVBUS};fxShow({k:'liv',snd:'pay',title:'先照顧生活需要',ms:3000,
+ scene:`<div class="fxs2 liv"><div class="nd pl wal2">${I('av_'+AV[S.av||0][0])}<span class="wl">${WAL}</span></div><div class="split2">${sp.map((x,i)=>`<div class="sp2" style="--i:${i}"><span class="ic2">${SV[x[2]]}</span><b>${x[0]}</b><em>−${$(x[1])}</em></div>`).join('')}</div></div><div class="fxamt neg">實付 −${$(L)}</div>`,
+ body:`<p class="rd">本月生活費 −${$(L)} 星幣（住屋 ${$(sp[0][1])}・食物 ${$(sp[1][1])}・交通 ${$(sp[2][1])}）${SAYB}</p>${L<CFG.living?`<p class="muted">已擁有港島小屋：住屋開支少了 ${$(CFG.living-L)}。</p>`:''}`})}
+// ---------- 夢想燈塔：每頁張數按畫面闊高（一行 2–4 張，一至兩行）----------
+function dreamPP(){const w=innerWidth,h=innerHeight,side=w>=1000&&document.body.classList.contains('town')?Math.min(560,w*.42):w;const cols=Math.max(2,Math.min(4,Math.floor((side-40)/150))),rows=h<700?1:2;return cols*rows}
+const B2ACT={ddback(){mem.dd=null;mem.dp=false}};
+// ---------- 星盾站購買頁：兩層雙欄（Chai a7 第 9 項）----------
+// 頂列：盾牌、每月 110、可用餘額；儲備操作可展開。下層左：規則三句；右：例子切換「可以分擔／不會分擔」，紅綠藍金額不拆行。買與不買同樣大。
+VIEW.shield=function(){const r=S.r,p=premium(),J=band()==='J',on=ssOn(),tab=mem.shx||'yes';
+ const eA=byId(DATA.events,on?'E21':'E23')||DATA.events.find(e=>e.t==='b'&&e.ins),eB=byId(DATA.events,on?'E25':'E28')||eA,eN=byId(DATA.events,'E38')||DATA.events.find(e=>e.t==='b'&&!e.ins);
+ const row=(e,lab)=>{const L=-e.amt,c=coverOf(e,1);return `<div class="shx1"><p class="muted">${lab}：${e.name}</p>${SHR(L,c,L-c,{sm:1,zero:c?'':'不保'})}</div>`};
+ const top=`<div class="card shtop"><div class="shtl">${I('ui_星盾','shi')}<div><b class="sht">星盾</b><span class="prm">每月 ${p} 星幣</span></div></div><div class="shtr"><span>可動用星幣 <b>${$(S.cash)}</b></span>${S.pod>0?`<details class="shpod"><summary>${PN()} ${$(S.pod)}・展開</summary><p class="muted">${S.cash<p?'可動用星幣不夠買星盾，可以先從'+PN()+'取出；取出前會先問你一次。':'需要時也可以先從'+PN()+'取出。'}</p>${podBtns(0)}</details>`:''}</div>${S.cash<p?`<div class="note">${J?'星幣不夠，這個月買不到。':'星幣不足，本月不能購買。'}</div>`:''}</div>`;
+ const rules=`<div class="card"><h3>${on?'每月 110 星幣，為突發事情做好準備！':'星盾怎樣幫你？'}</h3>${on?`<ul class="shrl rd"><li><b class="kg">看病費 400 或以下</b>：星盾全部支付</li><li><b class="kg">超過 400</b>：星盾支付九成，最多 810</li><li><b class="kr">物品損壞或遺失</b>：要自己付</li></ul><p class="rd">如果突然要付 900 星幣，你有足夠的星幣嗎？${SAYB}</p>`:`<p class="rd">星盾每次最多代付 ${$(CFG.cap)}；出事時你要先付 ${CFG.deduct}。物品損壞、遺失不保。${SAYB}</p>`}
+  <p class="muted">${J?'買不買，你自己決定。':'買和不買都是你的選擇；決定後才揀卡，買不買都不會改變抽到甚麼卡。'}</p></div>`;
+ const ex=`<div class="card"><div class="tabs shtab" role="tablist">${B('shx','可以分擔',tab==='yes'?'sm on':'sm alt','','yes').replace('<button','<button role="tab" aria-selected="'+(tab==='yes')+'"')}${B('shx','不會分擔',tab==='no'?'sm on':'sm alt','','no').replace('<button','<button role="tab" aria-selected="'+(tab==='no')+'"')}</div>
+  ${tab==='yes'?row(eA,'例子一（不是本月已發生的事）')+(eB&&eB!==eA?row(eB,'例子二'):''):row(eN,'例子（不是本月已發生的事）')}<p class="shlg"><span class="kr">■ 原損失</span><span class="kg">■ 星盾代付</span><span class="kb">■ 你付</span></p></div>`;
+ const foot=mem.sc?`<span class="rd" style="align-self:center">確定${mem.sc==='y'?(J?'買':'購買'):(J?'不買':'不購買')}？${J?SAYB:''}</span>${B('shield','確定','','',mem.sc)}${B('shieldc','返回','alt','','')}`
+  :B('shieldc',J?`買星盾 −${p}`:`購買星盾 −${p}`,'shbuy',S.cash<p,'y')+B('shieldc',J?'這個月不買':'本月不購買','shno','','n');
+ return `<h2>${I('ui_星盾','ic')}第 ${S.round} 月・要買星盾嗎？</h2>${top}<div class="two shtwo"><div>${rules}</div><div>${ex}</div></div><div class="foot shfoot">${foot}</div>`};
+Object.assign(B2ACT,{shx(a){mem.shx=a==='no'?'no':'yes'}});
+// ---------- 固定劇本（管理員測試用，例如 HK001）：?admin=1&deck=E45,E38,E29,E07,E57 ----------
+// 每月第一張卡換成劇本指定的卡（其餘兩張照常），方便重播同一局；學生入口不會啟用。
+function deckList(){const m=location.search.match(/[?&]deck=([A-Z0-9,]+)/);return (m&&/[?&]admin=1/.test(location.search))?m[1].split(','):null}
+function deckFix(r){const D=deckList();if(!D)return;const id=D[S.round-1];if(!id||!byId(DATA.events,id))return;if(!r.offers.includes(id))r.offers[0]=id;r.deck=id}
+
 // ===== v2.0-a2：遊戲場景改用 3D 展示版的「維港環島」=====
 // 七站沿環島排列（順時針：百業廣場 → 星幣銀行 → 心願市集 → 夢想燈塔 → 星盾站 → 命運碼頭 → 星光小屋），
 // 角色沿海濱環路走，小地圖改圓形；面板在電腦是右側欄、手機是可收起的底部抽屜，小鎮一直看得到。
@@ -1690,32 +1784,33 @@ const RFN={work:'workplace',bank:'bank',market:'market',dream:'lighthouse',shiel
 const RBR=24,RW0=29.4,RW1=33.4,RWK=31.2,DEG=Math.PI/180;
 function ringOn(){return typeof M3!=='undefined'&&!/[?&]street=1(&|$)/.test(location.search)}
 const wrapA=a=>{while(a>Math.PI)a-=2*Math.PI;while(a<-Math.PI)a+=2*Math.PI;return a};
-function rlod(){return (Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4)?'lo':'hi'}
+function rlod(){const q=location.search.match(/[?&]lod=(hi|lo)/);if(q)return q[1];return (Math.min(innerWidth,innerHeight)<700||(navigator.hardwareConcurrency||8)<=4)?'lo':'hi'}
 function rFix(root){root.traverse(o=>{(Array.isArray(o.material)?o.material:o.material?[o.material]:[]).forEach(m=>{if(m.userData.lf)return;m.userData.lf=1;if(m.map&&m.map.encoding!==THREE.sRGBEncoding){m.map.encoding=THREE.sRGBEncoding;m.needsUpdate=true}if(m.color&&!m.map)m.color.convertSRGBToLinear();if(m.emissive&&m.emissive.getHex())m.emissive.convertSRGBToLinear()})})}
 function rMark(root){root.traverse(o=>{(Array.isArray(o.material)?o.material:o.material?[o.material]:[]).forEach(m=>{m.userData.lf=1})})}
 function rBuild(k,lod){window.M3_LINEAR=0;M3.setSigns(false);let g;try{g=M3[RFN[k]]({lod})}finally{M3.setSigns(true)}const bb=new THREE.Box3().setFromObject(g);g.userData.top=bb.max.y;g.userData.front=bb.max.z;
  const a=RING[k]*DEG;g.position.set(Math.sin(a)*RBR,0,Math.cos(a)*RBR);g.rotation.y=a;rMark(g);(TOWN.m3=TOWN.m3||[]).push(g);return g}
 function rLocal(k,x,y,z){const a=RING[k]*DEG,c=Math.cos(a),s=Math.sin(a);return new THREE.Vector3(Math.sin(a)*RBR+x*c+z*s,y,Math.cos(a)*RBR-x*s+z*c)}
-function rSign(sc,k,L,g,lx,ly,lz,W,leg){W=W||6.2;const pq=M3.plaque({w:W,text:T(L.n),en:M3.EN[k]||'',color:L.r,leg:leg||.9,icon:true}),u=pq.userData.plaque;
+function rSign(sc,k,L,g,lx,ly,lz,W,leg){W=W||6.2;if(leg==null)leg=.9;const pq=M3.plaque({w:W,text:T(L.n),en:M3.EN[k]||'',color:L.r,leg:leg,icon:true}),u=pq.userData.plaque;
  pq.traverse(o=>{(Array.isArray(o.material)?o.material:o.material?[o.material]:[]).forEach(m=>m.userData.lf=1)});
  const ic=mkIcon(k);if(ic){ic.position.set(u.iconX,0,.42);ic.scale.setScalar(.92);ic.userData.y=0;ic.userData.ph=L.x||0;pq.add(ic);TOWN.icons.push(ic)}
  pq.userData={key:k,text:L.n,col:L.r,ic:!!ic,gold:false,draw:u.draw,plaque:u};sc.add(pq);TOWN.signs.push(pq);
  pq.position.copy(rLocal(k,lx,ly,lz));pq.rotation.set(leg?0:.08,RING[k]*DEG,0,'YXZ');rFix(pq);return pq}
 function skyTex(k){TOWN.skyC=TOWN.skyC||{};const n=Math.round(k*10);if(TOWN.skyC[n])return TOWN.skyC[n];const D=['#3B9ADE','#5BADE7','#8CC8EE'],K=['#6F5BC9','#8F6AD6','#B47BD8'],mx=(a,b)=>'#'+new THREE.Color(a).lerp(new THREE.Color(b),n/10).getHexString();
  const c=document.createElement('canvas');c.width=4;c.height=256;const x=c.getContext('2d'),gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,mx(D[0],K[0]));gr.addColorStop(.55,mx(D[1],K[1]));gr.addColorStop(1,mx(D[2],K[2]));x.fillStyle=gr;x.fillRect(0,0,4,256);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return TOWN.skyC[n]=t}
-function initRing(){const cv=document.getElementById('town'),lod=rlod();const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,lod==='lo'?1.5:1.75));
- R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.shadowMap.enabled=lod==='hi';R.shadowMap.type=THREE.PCFSoftShadowMap;
+function initRing(){const cv=document.getElementById('town'),lod=rlod();const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(window.devicePixelRatio||1,lod==='lo'?1.25:1.5));
+ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.shadowMap.enabled=lod==='hi';R.shadowMap.type=THREE.PCFShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
  const sc=new THREE.Scene();sc.fog=new THREE.Fog(0x9CCBEA,150,330);sc.background=skyTex(0);try{sc.environment=M3.envMap(R)}catch(e){}
  const cam=new THREE.PerspectiveCamera(42,1,.5,1000);
  const hemi=new THREE.HemisphereLight(M3.C(0xDCEFFF),M3.C(0xE8D6B8),.34);sc.add(hemi);
- const sun=new THREE.DirectionalLight(M3.C(0xFFF1DC),1.9);sun.castShadow=lod==='hi';sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:200});sc.add(sun,sun.target);
+ const sun=new THREE.DirectionalLight(M3.C(0xFFF1DC),1.9);sun.castShadow=lod==='hi';sun.shadow.bias=-.0004;sun.shadow.normalBias=.02;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-40,right:40,top:40,bottom:-40,near:1,far:200});sc.add(sun,sun.target);
  window.M3_LINEAR=0;const H=M3.harbour({lod,ir:44,game:1});sc.add(H);if(H.userData.bg3d)H.userData.bg3d.visible=!(V2&&V2.sky);
  let art=null;if(V2&&V2.sky){art=M3.artBackdrop(V2.sky.day,V2.sky.dusk);sc.add(art)}
  const ban=(M3.lionRock||M3.banyan)({lod});rMark(ban);sc.add(ban);if(ban.userData.anim&&ban.userData.anim.length)(TOWN.m3=TOWN.m3||[]).push(ban);
  for(const k in LOCS){const L=LOCS[k],a=RING[k]*DEG,g=rBuild(k,lod);sc.add(g);
   L.a=a;L.x=Math.sin(a)*RWK;L.z=Math.cos(a)*RWK;L.top=Math.min(g.userData.top,14);L.bx=Math.sin(a)*RBR;L.bz2=Math.cos(a)*RBR;L.g=g;
   const pad=new THREE.Mesh(new THREE.CircleGeometry(1.7,28),new THREE.MeshBasicMaterial({color:new THREE.Color(L.r).convertSRGBToLinear(),transparent:true,opacity:.85}));pad.rotation.x=-Math.PI/2;pad.position.set(L.x,.05,L.z);pad.material.userData.lf=1;sc.add(pad);
-  if(k==='dream')rSign(sc,k,L,g,6,2.9,3.6,5.2,2.3);else rSign(sc,k,L,g,0,Math.min(g.userData.top,10.5)+.9,g.userData.front+.25)}
+  // b2：夢想燈塔名牌固定在塔身觀景台下方；星盾站名牌置中於屋樑正面（盾徽之下，保留盾牌完整輪廓）
+  if(k==='dream')rSign(sc,k,L,g,0,10.2,1.78,4.2,0);else if(k==='shield')rSign(sc,k,L,g,0,6.15,3.4,5.4,0);else rSign(sc,k,L,g,0,Math.min(g.userData.top,10.5)+.9,g.userData.front+.25)}
  const me=mkChar(null,[0xffffff,0x222222,0xD49C2A]);const a0=RING.home*DEG;me.position.set(Math.sin(a0+.25)*RWK,0,Math.cos(a0+.25)*RWK);sc.add(me);
  const bc=document.createElement('canvas');bc.width=bc.height=160;const badge=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(bc),depthTest:false}));badge.scale.set(1.7,1.7,1);badge.position.y=4.1;me.add(badge);
  const npcs=[];for(let i=0;i<7;i++){const a=i===0?[0,0xffffff,0x222222,0x8DB36B]:AV[(i*2)%9],n=mkChar(i===0?'竹竹':i===1?'浪浪':a[0],[a[1],a[2],a[3]||0xD49C2A]);const th=(i*51+20)*DEG,r=RW0+.6+(i%3)*1.4;n.position.set(Math.sin(th)*r,0,Math.cos(th)*r);Object.assign(n.userData,{tx:n.position.x,tz:n.position.z,w:i});
@@ -1728,7 +1823,9 @@ function initRing(){const cv=document.getElementById('town'),lod=rlod();const R=
  const glow=[],city=[],beams=[],duskS=[];sc.traverse(n=>{if(n.isSprite&&n.userData.duskGlow)duskS.push(n);if(!n.isMesh)return;if(n.userData.beam)beams.push(n);else if(n.material.userData&&n.material.userData.city)city.push(n.material);else if(n.material.userData&&n.material.userData.glow!=null)glow.push(n.material)});
  const dummy=()=>{const o=new THREE.Object3D();o.material={map:{offset:{x:0}}};return o};
  Object.assign(TOWN,{ok:true,ring3:true,R,sc,cam,me,npcs,beacon,ring:mark,badge,bc,last:performance.now(),hemi,sun,art,H,lod,glow:[...new Set(glow)],city:[...new Set(city)],beams,duskS,k:-1,kk:0,ferry:dummy(),tram:dummy(),sea:dummy(),skyMat:{},skyD:null,skyK:null});
- document.body.classList.add('ring');rFix(sc);drawLabels();mmRing();requestAnimationFrame(tick)}
+ document.body.classList.add('ring');rFix(sc);drawLabels();mmRing();
+ if(!/[?&]nobatch=1/.test(location.search)){try{const sk=new Set([...TOWN.signs,...(TOWN.icons||[]),...npcs,me,beacon,mark,LOCS.home.g].filter(Boolean));const an=[];(TOWN.m3||[]).forEach(o=>(o.userData.anim||[]).forEach(f=>an.push(f)));(H.userData.anim||[]).forEach(f=>an.push(f));TOWN.batch=rBatch(sc,an,sk)}catch(e){TOWN.batchErr=String(e)}}
+ requestAnimationFrame(tick)}
 function ringLight(k){const t=TOWN,c=(a,b)=>M3.C(a).lerp(M3.C(b),k);t.sun.color.copy(c(0xFFF1DC,0xFFA56E));t.sun.intensity=1.9-.95*k;t.hemi.color.copy(c(0xDCEFFF,0x9C8FD0));t.hemi.groundColor.copy(c(0xE8D6B8,0xD9A07A));t.hemi.intensity=.34-.14*k;t.R.toneMappingExposure=.9-.05*k;
  t.sc.background=skyTex(k);t.sc.fog.color.copy(new THREE.Color('#9CCBEA').lerp(new THREE.Color('#9D86C9'),k));t.glow.forEach(m=>{const g=m.userData.glow;m.emissiveIntensity=g*.6+(Math.max(.85,g*3)-g*.6)*k});t.city.forEach(m=>{m.emissiveIntensity=1.2*k*k});
  const bk=Math.max(0,(k-.55)/.45);t.beams.forEach(b=>b.material.opacity=.5*bk);t.duskS.forEach(s=>s.material.opacity=.9*k);if(t.art&&t.art.userData.setK)t.art.userData.setK(k)}
@@ -1747,9 +1844,8 @@ function tickRing(now){const t=TOWN,bg=bgTown();const dt=Math.min(.05,(now-t.las
   else{q.x+=ex/d*v*dt;q.z+=ez/d*v*dt;n.rotation.y=Math.atan2(ex,ez);const out=(q.x*ex+q.z*ez)/Math.max(1,Math.hypot(q.x,q.z));faceBody(n,out<-.35*d?'b':'f');q.y=Math.abs(Math.sin(now/130+u.w))*.12}});
  if(nn!==t.nearN){t.nearN=nn;townUI()}
  const kg=S&&S.round>=R()-1&&S.round>0?1:0;t.kk+=(kg-t.kk)*Math.min(1,dt*1.5);const kq=Math.round(t.kk*40)/40;if(kq!==t.k){t.k=kq;ringLight(kq)}
- const ts=now/1000;(t.m3||[]).forEach(o=>(o.userData.anim||[]).forEach(f=>f(ts)));(t.H.userData.anim||[]).forEach(f=>f(ts));
+ const ts=now/1000,calm=!!mem.open&&!bg&&t.camLk&&t.cam.position.distanceTo(cp0(t))<.15;if(!calm){(t.m3||[]).forEach(o=>(o.userData.anim||[]).forEach(f=>f(ts)));(t.H.userData.anim||[]).forEach(f=>f(ts))}
  (t.icons||[]).forEach(o=>{if(o.userData.spinZ)o.rotation.z=now/1400;else o.rotation.y=Math.sin(now/900+o.userData.ph)*.7;o.position.y=o.userData.y+Math.sin(now/520+o.userData.ph)*.07});
- if(t.house){t.house.userData.st.rotation.y=now/600;t.house.userData.gl.material.opacity=.75+.2*Math.sin(now/700)}
  const tk=bg?'home':target(),tg=LOCS[tk];t.beacon.position.set(tg.bx,Math.min(tg.top,10.5)+3.4+Math.sin(now/300)*.4,tg.bz2);t.beacon.rotation.y=now/600;t.ring.position.set(tg.x,.07,tg.z);t.ring.scale.setScalar(1+Math.sin(now/250)*.12);
  const narrow=w<900,n=new THREE.Vector3(Math.sin(th),0,Math.cos(th)),tan=new THREE.Vector3(Math.cos(th),0,-Math.sin(th));let cp,lk;
  if(mem.open&&!bg){const L=LOCS[mem.openLoc||tk]||tg,bn=new THREE.Vector3(Math.sin(L.a),0,Math.cos(L.a)),bt=new THREE.Vector3(Math.cos(L.a),0,-Math.sin(L.a)),C=new THREE.Vector3(L.bx,Math.min(L.top*.45,6),L.bz2);
@@ -1757,20 +1853,65 @@ function tickRing(now){const t=TOWN,bg=bgTown();const dt=Math.min(.05,(now-t.las
   else{cp=C.clone().addScaledVector(bn,27).addScaledVector(bt,4).add(new THREE.Vector3(0,7,0));lk=C.clone().addScaledVector(bt,10.5)}}
  else{const D=narrow?26:21,Hh=narrow?13:10.5;cp=p.clone().setY(0).addScaledVector(n,D).add(new THREE.Vector3(0,Hh,0));lk=p.clone().setY(0).addScaledVector(n,-6.5).add(new THREE.Vector3(0,bg?0:(narrow?2:3.6),0))}
  const lf=t.snap?1:1-Math.exp(-dt*3.2);t.snap=0;t.cam.position.lerp(cp,lf);t.camLk=t.camLk?t.camLk.lerp(lk,Math.min(1,lf*1.3)):lk.clone();t.cam.lookAt(t.camLk);
- t.sun.position.set(p.x-32,52,p.z+40);t.sun.target.position.set(p.x,0,p.z);t.sun.target.updateMatrixWorld();
+ {const sx=Math.round(p.x/6)*6,sz=Math.round(p.z/6)*6;if(sx!==t.sx||sz!==t.sz){t.sx=sx;t.sz=sz;t.sun.position.set(sx-32,52,sz+40);t.sun.target.position.set(sx,0,sz);t.sun.target.updateMatrixWorld();t.R.shadowMap.needsUpdate=true}}
  const dot=document.getElementById('mmdot');if(dot){const [x,y]=mmXY(p.x,p.z);dot.style.left=x+'%';dot.style.top=y+'%'}
  let near=null;for(const key in LOCS){const Lc=LOCS[key];if(Math.hypot(Lc.x-p.x,Lc.z-p.z)<3.6)near=key}if(near!==t.near){t.near=near;townUI()}
  const op=!!mem.open&&inTown();if(op!==t.pop){t.pop=op;document.body.classList.toggle('pop',op)}
  if(!t.planeDone&&S&&inTown()&&!mem.open&&M3.planeFlight){t.planeDone=1;let rm=false;try{rm=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}if(!rm){t.cam.updateMatrixWorld();t.plane=M3.planeFlight(t.sc,t.cam,{dur:4.2,center:new THREE.Vector3(0,13,0),r:22,scale:7,spark:1.3})}}if(t.plane&&!t.plane.update(now/1000))t.plane=null;
- t.R.render(t.sc,t.cam)}
+ t.camCp=cp;perfTick(t,now,calm)}
 function setShopRing(){const on=S&&S.done&&S.done.includes('D13');if(on&&!TOWN.shop){const L={n:'海邊小店',r:0x3FA7C4,x:0};const g=rBuild('shop',TOWN.lod);TOWN.sc.add(g);const sg=rSign(TOWN.sc,'shop',L,g,0,Math.min(g.userData.top,7)+.9,g.userData.front+.25,4.4);g.userData.sign=sg;drawSigns();TOWN.shop=g}
  else if(!on&&TOWN.shop){const g=TOWN.shop,sg=g.userData.sign;TOWN.sc.remove(g);TOWN.m3=(TOWN.m3||[]).filter(o=>o!==g);if(sg){TOWN.sc.remove(sg);TOWN.signs=TOWN.signs.filter(s=>s!==sg)}TOWN.shop=null}}
-function setHouseRing(){const on=!!(S&&S.done&&S.done.includes('D16')),L=LOCS.home,sg=TOWN.signs.find(s=>s.userData.key==='home');if(on===!!TOWN.house)return;
- if(on){const g=new THREE.Group();const cv=document.createElement('canvas');cv.width=cv.height=128;const cx=cv.getContext('2d'),gr=cx.createRadialGradient(64,64,4,64,64,62);gr.addColorStop(0,'rgba(255,226,130,.85)');gr.addColorStop(1,'rgba(255,226,130,0)');cx.fillStyle=gr;cx.fillRect(0,0,128,128);
-  const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));gl.scale.set(16,13,1);gl.position.copy(rLocal('home',0,4.5,3.5));g.add(gl);g.userData.gl=gl;
-  const cols=[0xFFE08A,0xFF9A8A,0x9AE0FF,0xB6F0A0];for(let i=0;i<=14;i++){const u=i/14,b=new THREE.Mesh(new THREE.SphereGeometry(.18,8,6),new THREE.MeshBasicMaterial({color:cols[i%4]}));b.position.copy(rLocal('home',-5.5+11*u,8.6-1.2*Math.sin(u*Math.PI),3.7));g.add(b)}
-  const st=new THREE.Mesh(new THREE.OctahedronGeometry(.7),new THREE.MeshBasicMaterial({color:0xFFE08A}));st.position.copy(rLocal('home',0,L.top+1.4,0));g.add(st);g.userData.st=st;rFix(g);TOWN.sc.add(g);TOWN.house=g}
- else{TOWN.sc.remove(TOWN.house);TOWN.house=null}if(sg){sg.userData.gold=on;drawSigns()}}
+function setHouseRing(){const on=!!(S&&S.done&&S.done.includes('D16')),L=LOCS.home;if(!L||!L.g||on===!!TOWN.houseUp)return;TOWN.houseUp=on;
+ // b2：港島小屋——換成升級版模型（二樓露台、深藍斜瓦頂、金星門楣、花園、窗燈）；名牌跟住新高度
+ const old=L.g,sg=TOWN.signs.find(s=>s.userData.key==='home');TOWN.sc.remove(old);TOWN.m3=(TOWN.m3||[]).filter(o=>o!==old);
+ window.M3_LINEAR=0;M3.setSigns(false);let g;try{g=M3.home({lod:TOWN.lod,up:on})}finally{M3.setSigns(true)}
+ const bb=new THREE.Box3().setFromObject(g);g.userData.top=bb.max.y;g.userData.front=bb.max.z;const a=RING.home*DEG;g.position.set(Math.sin(a)*RBR,0,Math.cos(a)*RBR);g.rotation.y=a;rMark(g);
+ g.traverse(o=>{if(o.isMesh){o.castShadow=TOWN.lod==='hi';o.receiveShadow=true}});TOWN.sc.add(g);TOWN.m3.push(g);L.g=g;L.top=Math.min(g.userData.top,14);
+ if(sg){sg.position.copy(rLocal('home',0,Math.min(g.userData.top,10.5)+.9,g.userData.front+.25));sg.userData.gold=on;drawSigns()}
+ if(TOWN.R)TOWN.R.shadowMap.needsUpdate=true}
+// ===== b2：效能——靜態物件按材質合併（減少繪製次數）=====
+// 先試跑一次所有動畫，找出會郁動或會開關的物件，這些及其子物件不合併；其餘按「材質＋陰影設定＋屬性」合併成一個網格。
+function rBatch(sc,anims,skip){const snap=new Map(),dyn=new Set();
+ const rec=()=>{sc.traverse(o=>{snap.set(o,[o.position.x,o.position.y,o.position.z,o.rotation.x,o.rotation.y,o.rotation.z,o.scale.x,o.scale.y,o.scale.z,o.visible?1:0].join(','))})};
+ const cmp=()=>{sc.traverse(o=>{const s=[o.position.x,o.position.y,o.position.z,o.rotation.x,o.rotation.y,o.rotation.z,o.scale.x,o.scale.y,o.scale.z,o.visible?1:0].join(',');if(snap.get(o)!==s)dyn.add(o)})};
+ const msnap=new Map(),mdyn=new Set(),mk=m=>[m.opacity,m.emissiveIntensity,m.color&&m.color.getHex(),m.emissive&&m.emissive.getHex(),m.visible,m.map&&m.map.offset.x,m.map&&m.map.offset.y].join(',');
+ sc.traverse(o=>{if(o.material&&!Array.isArray(o.material))msnap.set(o.material,mk(o.material))});
+ rec();[1.37,4.91,9.3].forEach(t=>{try{anims.forEach(f=>f(t))}catch(e){}cmp();msnap.forEach((v,m)=>{if(mk(m)!==v)mdyn.add(m)})});
+ // 參數相同的材質合為一個（會變色／閃爍的材質除外）
+ const canon=new Map(),c3=c=>c?c.getHexString():'',sig=m=>[m.type,c3(m.color),c3(m.emissive),m.emissiveIntensity,m.roughness,m.metalness,m.map?m.map.uuid:'',m.transparent,m.opacity,m.side,m.flatShading,m.vertexColors,m.depthWrite,m.depthTest,m.toneMapped,m.envMapIntensity,m.alphaTest,m.blending,m.fog,m.wireframe,m.polygonOffset,m.polygonOffsetFactor,m.polygonOffsetUnits].join('|');
+ sc.traverse(o=>{const m=o.material;if(!o.isMesh||!m||Array.isArray(m)||mdyn.has(m))return;const u=m.userData||{};if(u.glow!=null||u.city||u.noMerge||!/^Mesh(Standard|Lambert|Basic|Phong|Physical)Material$/.test(m.type)||m.onBeforeCompile&&m.onBeforeCompile.toString().length>30)return;
+  const k=sig(m);if(!canon.has(k))canon.set(k,m);else o.material=canon.get(k)});
+ const bad=o=>{for(let q=o;q;q=q.parent){if(dyn.has(q)||skip.has(q))return true;if(q.userData&&(q.userData.beam||q.userData.noBatch||q.userData.plaque||q.userData.duskGlow))return true}return false};
+ sc.updateMatrixWorld(true);const groups=new Map();let n0=0;
+ sc.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||Array.isArray(o.material)||!o.geometry||!o.geometry.attributes.position)return;n0++;
+  let vis=true;for(let q=o;q;q=q.parent)if(!q.visible){vis=false;break}if(!vis||bad(o))return;const g=o.geometry;if(g.morphAttributes&&Object.keys(g.morphAttributes).length)return;
+  const at=Object.keys(g.attributes).filter(a=>['position','normal','uv','color'].includes(a)).sort();if(!at.includes('normal'))return;
+  const key=o.material.uuid+'|'+(o.castShadow?1:0)+(o.receiveShadow?1:0)+'|'+at.join(',')+'|'+o.renderOrder;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(o)});
+ let made=0,removed=0;const v=new THREE.Vector3(),nm=new THREE.Matrix3();
+ groups.forEach((list,key)=>{if(list.length<2)return;const at=key.split('|')[2].split(',');let vc=0,ic=0;list.forEach(o=>{const g=o.geometry;vc+=g.attributes.position.count;ic+=g.index?g.index.count:g.attributes.position.count});
+  const bufs={};at.forEach(a=>{bufs[a]=new Float32Array(vc*list[0].geometry.attributes[a].itemSize)});const idx=vc>65535?new Uint32Array(ic):new Uint16Array(ic);let vo=0,io=0;
+  list.forEach(o=>{const g=o.geometry,m=o.matrixWorld,P=g.attributes.position,cnt=P.count;nm.getNormalMatrix(m);const flip=m.determinant()<0;
+   for(let i=0;i<cnt;i++){v.fromBufferAttribute(P,i).applyMatrix4(m);bufs.position[(vo+i)*3]=v.x;bufs.position[(vo+i)*3+1]=v.y;bufs.position[(vo+i)*3+2]=v.z;
+    v.fromBufferAttribute(g.attributes.normal,i).applyMatrix3(nm).normalize();bufs.normal[(vo+i)*3]=v.x;bufs.normal[(vo+i)*3+1]=v.y;bufs.normal[(vo+i)*3+2]=v.z}
+   at.forEach(a=>{if(a==='position'||a==='normal')return;const A=g.attributes[a],s=A.itemSize;for(let i=0;i<cnt;i++)for(let c=0;c<s;c++)bufs[a][(vo+i)*s+c]=A.getComponent?A.getComponent(i,c):A.array[i*s+c]});
+   if(g.index){const I=g.index.array;for(let i=0;i<I.length;i+=3){if(flip){idx[io++]=I[i]+vo;idx[io++]=I[i+2]+vo;idx[io++]=I[i+1]+vo}else{idx[io++]=I[i]+vo;idx[io++]=I[i+1]+vo;idx[io++]=I[i+2]+vo}}}
+   else{for(let i=0;i<cnt;i+=3){if(flip){idx[io++]=vo+i;idx[io++]=vo+i+2;idx[io++]=vo+i+1}else{idx[io++]=vo+i;idx[io++]=vo+i+1;idx[io++]=vo+i+2}}}
+   vo+=cnt});
+  const G=new THREE.BufferGeometry();at.forEach(a=>G.setAttribute(a,new THREE.BufferAttribute(bufs[a],list[0].geometry.attributes[a].itemSize,a==='color'?list[0].geometry.attributes[a].normalized:false)));G.setIndex(new THREE.BufferAttribute(idx,1));G.computeBoundingSphere();
+  const M=new THREE.Mesh(G,list[0].material);M.castShadow=list[0].castShadow;M.receiveShadow=list[0].receiveShadow;M.renderOrder=list[0].renderOrder;M.matrixAutoUpdate=false;M.userData.batched=list.length;
+  if(list[0].userData.beam)M.userData.beam=1;sc.add(M);made++;list.forEach(o=>{o.parent&&o.parent.remove(o);removed++})});
+ return {meshes:n0,merged:removed,into:made}}
+
+// ===== b2：效能——陰影只在需要時重算；面板打開且鏡頭停定時降頻；持續太慢自動降畫質；?fps=1 顯示量度 =====
+const cp0=t=>t.camCp||t.cam.position;
+function perfTick(t,now,calm){const P=t.perf=t.perf||{fr:[],skip:0,lowered:0,last:now,long:0,n:0};const dt=now-P.last;P.last=now;
+ if(t.npcs&&t.npcs.length&&!calm)t.R.shadowMap.needsUpdate=t.R.shadowMap.needsUpdate||(t.lod==='hi'&&P.n%3===0);
+ if(calm&&!t.plane){P.skip=(P.skip+1)%3;if(P.skip)return}
+ t.R.render(t.sc,t.cam);P.n++;
+ if(dt>0&&dt<2000){P.fr.push(dt);if(dt>100)P.long++;if(P.fr.length>90)P.fr.shift()}
+ if(!P.lowered&&P.fr.length>=90&&!calm&&!t.plane&&!/[?&]hq=1/.test(location.search)){const a=[...P.fr].sort((x,y)=>x-y)[45];if(a>34){P.lowered=1;t.R.setPixelRatio(1);t.R.shadowMap.enabled=false;t.sun.castShadow=false;t.sc.traverse(o=>{if(o.material&&!Array.isArray(o.material))o.material.needsUpdate=true});t.h=-1;P.fr=[]}}
+ if(/[?&]fps=1/.test(location.search)){let el=document.getElementById('fpsbox');if(!el){el=document.createElement('div');el.id='fpsbox';el.style.cssText='position:fixed;left:6px;bottom:6px;z-index:99;background:#000b;color:#7CFC9A;font:12px/1.4 monospace;padding:4px 7px;border-radius:6px;pointer-events:none;white-space:pre';document.body.appendChild(el)}
+  if(P.n%15===0){const f=[...P.fr].sort((x,y)=>x-y),med=f[f.length>>1]||0,p95=f[Math.floor(f.length*.95)]||0,i=t.R.info.render;el.textContent=`fps ${med?Math.round(1000/med):0}  p95 ${Math.round(p95)}ms  >100ms ${P.long}\ndraws ${i.calls}  tris ${i.triangles}  pr ${t.R.getPixelRatio()}  ${t.lod}${P.lowered?' 已自動降畫質':''}`}}}
 
 // ===== 動作 =====
 const ACT={
@@ -1839,7 +1980,7 @@ adms(){if(!ADMIN)return;const v=id=>{const e=document.getElementById(id);return 
  S.alog.push(`第 ${S.round} 月 ${sc} 星幣 ${S.cash} ${PN()} ${S.pod} 快樂星 ${S.stars} 夢想 ${S.done.join(',')}`);mem.open=true;mem.openLoc=target()}
 };
 Object.assign(ACT,{goto(){if(!TOWN.ring3||mem.open)return;const L=LOCS[target()];TOWN.dest={th:L.a,r:RWK}},sheet(){document.body.classList.toggle('sheetmin')},deck(){deckOpen()},wgo(){if(S.screen!=='work'||!S.r)return;const r=wState();if(r.wdl)return;r.wdl=Date.now()+WSEC*1000;wSync()},
- ...B1ACT,ansrefl(a){S.refl=S.refl||{ans:[]};S.refl.ans[S.qi||0]=+a;auto()},repjson(){exportV3()},oldrep(){mem.oldrep=!mem.oldrep},ansfq4(a){S.fq40=S.fq40||{ans:[]};S.fq40.ans[S.qi||0]=+a;auto()},fqskip(){if(S.screen!=='summary')return;S.fq40=S.fq40||{ans:[]};S.fq40.skip=1;S.screen='report'}});
+ ...B1ACT,...B2ACT,ansrefl(a){S.refl=S.refl||{ans:[]};S.refl.ans[S.qi||0]=+a;auto()},repjson(){exportV3()},oldrep(){mem.oldrep=!mem.oldrep},ansfq4(a){S.fq40=S.fq40||{ans:[]};S.fq40.ans[S.qi||0]=+a;auto()},fqskip(){if(S.screen!=='summary')return;S.fq40=S.fq40||{ans:[]};S.fq40.skip=1;S.screen='report'}});
 function adminUI(){const el=document.getElementById('adm');if(!el)return;if(!ADMIN){el.remove();return}if(!mem.adm){el.innerHTML=T(`<button class="btn sm" data-act="adm">管理員</button>`);return}
  const sn=S.snap[S.round-1]||scoreCalc(S.hist,S.done,Math.max(1,S.round));
  el.innerHTML=T(`<div class="admp" role="region" aria-label="管理員測試"><div style="display:flex;gap:6px;align-items:center"><b style="flex:1">管理員測試（不是學生紀錄）</b>${B('adm','收起','sm alt')}</div><p class="muted">設定只存在這部裝置的測試位置（${KEY}），不會改動學生的遊戲紀錄或學習摘要。</p>
@@ -2510,30 +2651,55 @@ function potTree(p,L,x,z,s){ s=s||1; cyl(p,L,.42*s,.32*s,.6*s,mat('pot',0xD8875E
 function goldStar(p,L,ro,ri,x,y,z,depth){ const g=new THREE.ExtrudeGeometry(starShape(ro,ri),{depth:depth||.25,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:L.seg,curveSegments:2}); g.center(); return mesh(g,mat('gold',PAL.gold,{m:1,r:.3,env:1.1}),x,y,z,p); }
 
 // 家：橙色唐樓風，地下拱廊、二樓露台、深灰平頂
-M3.home = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(opts.lod||'hi')==='hi';
+M3.home = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(opts.lod||'hi')==='hi', up=!!opts.up;
+  // b2：原屋＝單層暖橙拱廊屋（Chai a7 第 15 項）；up＝港島小屋升級：加二樓露台、深藍斜瓦頂、金星門楣、花園、窗燈。
+  // 修正兩側閃爍：內牆比外牆縮入，不再與外牆側面／拱牆背面同一平面。
   const G=new THREE.Group(); G.name='home'; G.userData.anim=[];
   const orange=mat('homeO',0xE27E4A,{r:.7}), cream=mat('cream',PAL.cream), slate=mat('slate',0x4A5868,{r:.6}), white=mat('winF',PAL.white,{r:.5});
-  const glass=mat('glassH',0x8EC6E0,{r:.15,e:0xFFD08A,ei:0});
+  const glass=mat(up?'glassHup':'glassH',0x8EC6E0,{r:.15,e:0xFFD08A,ei:up?.55:0});
   box(G,L,12.4,.5,8.6,.12,mat('stone',PAL.stone),0,.25,0);
-  // 地下：拱廊外牆（三個拱）＋內牆
-  const fw=archPathShape(11,4,0); const wall=new THREE.Shape(); wall.moveTo(-5.5,0); wall.lineTo(5.5,0); wall.lineTo(5.5,4); wall.lineTo(-5.5,4); wall.lineTo(-5.5,0);
+  const wall=new THREE.Shape(); wall.moveTo(-5.5,0); wall.lineTo(5.5,0); wall.lineTo(5.5,4); wall.lineTo(-5.5,4); wall.lineTo(-5.5,0);
   [-3.4,0,3.4].forEach(cx=>{ const h=new THREE.Path(); h.moveTo(cx-1.3,0); h.lineTo(cx+1.3,0); h.lineTo(cx+1.3,2.4); h.absarc(cx,2.4,1.3,0,Math.PI,false); h.lineTo(cx-1.3,0); wall.holes.push(h); });
   mesh(new THREE.ExtrudeGeometry(wall,{depth:.6,bevelEnabled:true,bevelThickness:.06,bevelSize:.06,bevelSegments:L.seg,curveSegments:L.curve}),orange,0,.5,2.4,G);
-  box(G,L,11,4,5.6,.1,mat('homeIn',0xF4E4CC),0,2.5,-.4);
-  box(G,L,.6,4,6.4,.08,orange,-5.2,2.5,-.2); box(G,L,.6,4,6.4,.08,orange,5.2,2.5,-.2);
-  box(G,L,1.4,2.4,.12,.03,mat('door',PAL.woodD),0,1.7,2.35);
-  // 露台
-  box(G,L,12,.35,2.2,.08,cream,0,4.65,2.6);
-  const bal=mat('baluster',PAL.white,{r:.5});
-  for(let x=-5.6;x<=5.6;x+=hi?.55:1.1) cyl(G,L,.07,.07,.8,bal,x,5.2,3.55,6);
-  box(G,L,11.6,.14,.22,.04,bal,0,5.62,3.55);
-  [-3.6,3.6].forEach(x=>potTree(G,L,x,2.7,.75));
-  // 二樓
-  box(G,L,11,3.4,6,.12,orange,0,6.5,-.2);
-  [-2.9,2.9].forEach(x=>windowUnit(G,L,2,1.8,x,6.6,2.85,white,glass,null));
-  // 平頂連簷口
-  box(G,L,12.2,.45,7.2,.12,slate,0,8.4,-.2); box(G,L,11.4,.5,6.4,.1,slate,0,8.85,-.2);
-  sign(G,L,M3.NAMES.home,3.4,.8,0,7.6,2.95,{bg:'#FFF1E2',fg:'#8A3B12'});
+  box(G,L,10.6,3.9,5.3,.1,mat('homeIn',0xF4E4CC),0,2.45,-.45);
+  box(G,L,.62,4,6.4,.08,orange,-5.21,2.5,-.2); box(G,L,.62,4,6.4,.08,orange,5.21,2.5,-.2);
+  box(G,L,11.0,4,.5,.06,orange,0,2.5,-3.15);
+  box(G,L,1.4,2.4,.12,.03,mat('door',PAL.woodD),0,1.7,2.3);
+  // 屋內暖燈（升級後亮起）
+  if(up){const lamp=mat('homeLamp',0xFFE2A0,{e:0xFFC060,ei:.9});[-3.4,0,3.4].forEach(x=>sph(G,L,.28,lamp,x,3.5,1.6).castShadow=false)}
+  if(!up){
+    // 單層：平頂女兒牆
+    box(G,L,12.0,.4,7.0,.1,slate,0,4.7,-.2); box(G,L,12.0,.5,.2,.04,cream,0,5.1,3.2);
+    box(G,L,.2,.5,6.8,.04,cream,-5.9,5.1,-.2); box(G,L,.2,.5,6.8,.04,cream,5.9,5.1,-.2);
+    [-3.6,3.6].forEach(x=>potTree(G,L,x,3.6,.6));
+  } else {
+    // 露台
+    box(G,L,12,.35,2.2,.08,cream,0,4.65,2.6);
+    const bal=mat('baluster',PAL.white,{r:.5});
+    for(let x=-5.6;x<=5.6;x+=hi?.55:1.1) cyl(G,L,.07,.07,.8,bal,x,5.2,3.55,6);
+    box(G,L,11.6,.14,.22,.04,bal,0,5.62,3.55);
+    [-3.6,3.6].forEach(x=>potTree(G,L,x,2.7,.75));
+    // 二樓
+    box(G,L,11,3.4,6,.12,orange,0,6.5,-.2);
+    [-2.9,2.9].forEach(x=>windowUnit(G,L,2,1.8,x,6.6,2.85,white,glass,null));
+    // 深藍斜瓦頂（雙坡）＋瓦行
+    const roofM=mat('roofNavy',0x1F3B6E,{r:.55}),ridgeM=mat('roofRidge',0x16294D,{r:.5});
+    const rs=new THREE.Shape();rs.moveTo(-6.4,0);rs.lineTo(6.4,0);rs.lineTo(0,3.1);rs.lineTo(-6.4,0);
+    const rg=new THREE.ExtrudeGeometry(rs,{depth:7.6,bevelEnabled:false});rg.translate(0,0,-3.8);mesh(rg,roofM,0,8.2,-.2,G);
+    for(let k=1;k<=(hi?5:3);k++){const y=8.2+k*3.1/((hi?5:3)+1);const w=6.4*(1-k/((hi?5:3)+1));box(G,L,w*2+.1,.08,.12,.02,ridgeM,0,y,3.48)}
+    box(G,L,.3,.3,7.8,.04,ridgeM,0,11.32,-.2);
+    // 金星門楣
+    const gold=mat('goldStar',PAL.gold,{m:.7,r:.3,e:0x8a6a10,ei:.25});
+    box(G,L,2.4,.32,.3,.04,gold,0,3.12,3.12);
+    const ss=new THREE.Shape();for(let k=0;k<10;k++){const a=Math.PI/2+k*Math.PI/5,r=k%2?.26:.62;k?ss.lineTo(Math.cos(a)*r,Math.sin(a)*r):ss.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+    const star=mesh(new THREE.ExtrudeGeometry(ss,{depth:.14,bevelEnabled:true,bevelThickness:.04,bevelSize:.04,bevelSegments:1}),gold,0,3.75,3.12,G);
+    G.userData.anim.push(t=>{star.rotation.y=Math.sin(t*1.2)*.35});
+    // 花園：矮樹籬、花叢、踏腳石
+    const hedge=mat('hedge',0x4E9A52,{r:.9});
+    [[-4.6,4.6],[4.6,4.6]].forEach(([x,z])=>{box(G,L,2.6,.7,.8,.2,hedge,x,.85,z);for(let k=0;k<(hi?6:3);k++)sph(G,L,.17,mat('gflower'+k%4,[PAL.pink,0xFFFFFF,PAL.yellow,PAL.lilac][k%4],{r:.8}),x-1.1+k*.45,1.3,z+.25*(k%2?1:-1))});
+    for(let k=0;k<3;k++)cyl(G,L,.5,.5,.06,mat('stepS',0xE8DCC8),0,.53,3.4+k*.9,L.cyl);
+  }
+  sign(G,L,M3.NAMES.home,3.4,.8,0,up?7.6:5.2,up?2.95:3.35,{bg:'#FFF1E2',fg:'#8A3B12'});
   G.userData.glowMats=[glass];
   return G; };
 
@@ -2611,6 +2777,42 @@ M3.fateBooth = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(o
   const cardM=mat('fateCard',0x2E5FA8,{r:.4,e:0x6FA8FF,ei:.15}); const cards=[];
   [-.55,0,.55].forEach((x,i)=>{ const c=box(G,L,.5,.75,.05,.02,cardM,x,2.65,.1); c.rotation.set(-.2,(i-1)*.35,0); cards.push(c); });
   G.userData.anim.push(t=>cards.forEach((c,i)=>{ c.position.y=2.65+Math.sin(t*2+i)*.06; }));
+  // b2（Chai a7 第 10 項）：維港渡輪碼頭元素——木棧橋、纜柱、候船鐘、靠岸渡輪、三張背面大卡（不預示好壞）。
+  // 碼頭向內側（近獅子山）開一個小海灣，渡輪泊在灣內，航道留空。
+  const waterM=mat('pierWater',0x3D9AD1,{r:.15,m:.1,e:0x1C5D8A,ei:.25});
+  const basin=mesh(new THREE.BoxGeometry(5.0,.1,10.2),waterM,-8.3,.08,-.3,G);basin.receiveShadow=true;
+  box(G,L,.4,.5,10.6,.06,stone,-11.0,.25,-.3);box(G,L,5.4,.5,.4,.06,stone,-8.3,.25,-5.5);box(G,L,5.4,.5,.4,.06,stone,-8.3,.25,4.9);
+  // 木棧橋（由木台伸入海灣）＋纜柱
+  box(G,L,3.6,.25,2.0,.04,deckW,-7.0,.55,2.6);
+  if(hi)for(let k=0;k<5;k++)box(G,L,.05,.02,2.0,.01,mat('wood2',PAL.woodD),-5.6-k*.7,.69,2.6);
+  const bolM=mat('bollard',0x2B2F38,{r:.5,m:.4});
+  [[-6.0,1.75],[-8.6,1.75],[-8.6,3.45],[-6.0,3.45]].forEach(([x,z])=>{cyl(G,L,.18,.22,.55,bolM,x,.95,z,10);cyl(G,L,.28,.28,.1,bolM,x,1.25,z,10)});
+  // 靠岸渡輪（綠白兩色、雙層、圓窗）
+  const ferry=new THREE.Group();ferry.position.set(-8.6,.1,-1.6);ferry.rotation.y=Math.PI/2;G.add(ferry);
+  const hullG=new THREE.CylinderGeometry(1.25,1.0,6.6,hi?16:8,1);hullG.rotateZ(Math.PI/2);const hull=mesh(hullG,mat('ferryG',0x2E7D4F,{r:.5}),0,.5,0,ferry);hull.scale.set(1,.55,1);
+  box(ferry,L,6.2,.12,2.3,.04,mat('ferryDeck',0xF4EFE3),0,1.05,0);
+  box(ferry,L,4.6,1.1,1.9,.12,mat('ferryW',0xFFFFFF,{r:.5}),0,1.65,0);
+  box(ferry,L,4.9,.14,2.2,.05,mat('ferryG',0x2E7D4F,{r:.5}),0,2.26,0);
+  box(ferry,L,2.6,.7,1.6,.1,mat('ferryW',0xFFFFFF,{r:.5}),-.3,2.65,0);
+  box(ferry,L,2.8,.12,1.8,.04,mat('ferryG',0x2E7D4F,{r:.5}),-.3,3.05,0);
+  const fwin=mat('ferryWin',0x8EC6E0,{r:.15,e:0xFFD08A,ei:.15});
+  for(let k=0;k<(hi?6:3);k++){const x=-2+k*(4/((hi?6:3)-1));[.97,-.97].forEach(z=>{const w=mesh(new THREE.CircleGeometry(.2,10),fwin,x,1.7,z,ferry);w.rotation.y=z>0?0:Math.PI})}
+  cyl(ferry,L,.05,.05,1.4,mat('metal',0x9AA3AD,{m:.6,r:.35}),1.9,2.9,0,6);
+  G.userData.anim.push(t=>{ferry.position.y=.1+Math.sin(t*1.1)*.05;ferry.rotation.x=Math.sin(t*.9)*.015});
+  // 候船鐘（小亭＋金鐘）
+  const bellP=new THREE.Group();bellP.position.set(-4.4,.4,4.1);G.add(bellP);
+  [-.5,.5].forEach(x=>cyl(bellP,L,.07,.07,2.4,mat('wood2',PAL.woodD),x,1.2,0,6));
+  box(bellP,L,1.5,.16,.5,.04,mat('wood2',PAL.woodD),0,2.45,0);
+  const roofB=mesh(new THREE.ConeGeometry(1.0,.6,4),lilac,0,2.85,0,bellP);roofB.rotation.y=Math.PI/4;
+  const bell=mesh(new THREE.CylinderGeometry(.16,.36,.5,hi?14:8,1,true),mat('goldBell',PAL.gold,{m:.7,r:.3,side:THREE.DoubleSide}),0,2.05,0,bellP);
+  sph(bellP,L,.08,mat('goldBell2',PAL.gold,{m:.7,r:.3}),0,1.8,0);
+  G.userData.anim.push(t=>{bell.rotation.z=Math.sin(t*2.4)*.12});
+  // 三張背面大卡（同款背面，不洩露類型）
+  const backM=mat('cardBack',0x4B2E83,{r:.4,e:0x2A1650,ei:.2}),rimM=mat('cardRim',PAL.gold,{m:.6,r:.35});
+  [-1,0,1].forEach(i=>{const c=new THREE.Group();c.position.set(3.2+i*1.25,.4,3.9);c.rotation.y=i*-.18;G.add(c);
+    box(c,L,1.1,1.6,.12,.04,rimM,0,1.3,0);box(c,L,.96,1.46,.14,.03,backM,0,1.3,0);
+    const st2=new THREE.Shape();for(let k=0;k<10;k++){const a=Math.PI/2+k*Math.PI/5,r=k%2?.12:.3;k?st2.lineTo(Math.cos(a)*r,Math.sin(a)*r):st2.moveTo(Math.cos(a)*r,Math.sin(a)*r)}
+    mesh(new THREE.ShapeGeometry(st2),rimM,0,1.3,.085,c);cyl(c,L,.04,.04,.5,mat('wood2',PAL.woodD),0,.25,0,6)});
   sign(G,L,M3.NAMES.fate,3.0,.6,0,5.2,4.2,{bg:'#F4EEFF',fg:'#4B2E83'});
   G.userData.glowMats=[cardM];
   return G; };
@@ -2646,33 +2848,63 @@ M3.lighthouse = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(
 
 // 海邊小店：尖頂小屋、橙白條紋雨篷、拱門拱窗
 M3.seaShop = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(opts.lod||'hi')==='hi';
-  const G=new THREE.Group(); G.name='shop'; G.userData.anim=[];
-  const wall=mat('shopW',0xF7F2EA,{r:.6}), slate=mat('slate',0x4A5868,{r:.6}), blue=mat('shopDoor',0x3E6E94,{r:.5});
+  // b2（Chai a7 第 12 項）：照夢想卡——木框小舖、海藍白條紋遮篷、暖燈、貝殼展示櫃、海邊小物、店主及顧客。
+  // 只在完成「海邊小店」後才建；建成時燈由暗漸亮（開張）。低畫質顧客靜止。
+  const G=new THREE.Group(); G.name='shop'; G.userData.anim=[]; const t0={v:null};
+  const wood=mat('shopWood',0xC8925A,{r:.8}), woodD=mat('shopWoodD',0x9A6A3E,{r:.85}), wall=mat('shopW',0xF7F2EA,{r:.6}), deckM=mat('shopDeck',0xD9B27C,{r:.9});
   const sand=mesh(new THREE.CylinderGeometry(6.4,6.8,.3,L.cyl*2),mat('sand',0xEED9B0,{r:.95}),0,.15,0,G); sand.scale.z=.8;
-  box(G,L,8.4,.4,6.4,.1,mat('stone',PAL.stone),0,.45,0);
-  box(G,L,7.6,4.6,5.2,.12,wall,0,2.95,-.3);
-  const roofG=new THREE.CylinderGeometry(3.6,3.6,6,3,1,false,Math.PI); roofG.rotateX(Math.PI/2);
-  const roof=mesh(roofG,slate,0,6.33,-.3,G); roof.scale.set(1.25,.6,1);
-  const gab=new THREE.Shape(); gab.moveTo(-3.7,0); gab.lineTo(3.7,0); gab.lineTo(0,2.9); gab.lineTo(-3.7,0);
-  mesh(new THREE.ShapeGeometry(gab),wall,0,5.25,2.31,G);
-  // 山牆圓窗
-  const rw=mesh(new THREE.CircleGeometry(.5,L.cyl),mat('glassS2',0x8EC6E0,{r:.15,e:0xFFD08A,ei:0}),0,6.3,2.37,G);
-  // 拱門、拱窗
-  const ad=new THREE.ExtrudeGeometry(archPathShape(1.4,2.6,.7),{depth:.15,bevelEnabled:false,curveSegments:L.curve}); mesh(ad,blue,-1.9,.65,2.3,G);
-  const awin=new THREE.ExtrudeGeometry(archPathShape(2,2.2,1),{depth:.12,bevelEnabled:false,curveSegments:L.curve});
-  const shopGlass=mat('shopGlass',0xCFE8F2,{r:.1,e:0xFFD58A,ei:0});
-  mesh(awin,shopGlass,1.5,1.6,2.3,G);
-  if(hi) for(let i=0;i<5;i++) box(G,L,.3,.35,.3,.04,mat('goods',[PAL.red,PAL.yellow,PAL.teal,PAL.pink,PAL.sea][i]),.8+i*.35,2.3,2.3);
-  // 條紋雨篷
-  const awn=new THREE.Group(); awn.position.set(0,4.1,2.6); awn.rotation.x=.45; G.add(awn);
-  for(let i=0;i<8;i++) box(awn,L,.82,.1,1.6,.03,mat('awnS'+(i%2),i%2?PAL.white:0xF29A4A,{r:.85}),-2.87+i*.82,0,0);
-  sign(G,L,'海邊小店',3.4,.7,0,4.9,2.45,{bg:'#FFF6E2',fg:'#8A3B12'});
-  // 燈籠、花盆、A 字牌
-  const lm=mat('lamp',0xFFF4D6,{r:.3,e:0xFFC86B,ei:.2}); sph(G,L,.22,lm,-3.2,3.3,2.5).castShadow=false;
-  [[-3.3,3.1],[3.3,3.1]].forEach(([x,z])=>{ cyl(G,L,.35,.28,.45,mat('pot',0xD8875E),x,.85,z); for(let k=0;k<4;k++) sph(G,L,.16,mat('flower',[PAL.pink,0xFFFFFF,PAL.yellow,PAL.lilac][k],{r:.8}),x-.2+(k%2)*.4,1.2,z-.15+(k>>1)*.3); });
-  const ab=new THREE.Group(); ab.position.set(3.4,.65,4.2); ab.rotation.y=-.4; G.add(ab);
+  box(G,L,8.6,.35,6.2,.06,deckM,0,.48,0);
+  for(let k=0;k<(hi?8:4);k++) box(G,L,.04,.02,6.1,.01,woodD,-4+k*(8/((hi?8:4)-1)),.66,0);
+  // 後牆＋層架＋貨品（貝殼、小瓶、明信片）
+  box(G,L,7.4,4.2,.35,.06,wall,0,2.75,-2.4);
+  const shelfY=[1.6,2.55,3.5];shelfY.forEach(y=>box(G,L,6.6,.12,.7,.03,wood,0,y,-1.95));
+  const goodsC=[0xF5B8C8,0x8FD3E8,0xFFE08A,0xFFFFFF,0xF29A7A,0xB8E0B0];
+  shelfY.forEach((y,si)=>{for(let k=0;k<(hi?9:5);k++){const x=-2.9+k*(5.8/((hi?9:5)-1)),c=goodsC[(k+si)%6];
+    if((k+si)%3===0){const sh=mesh(new THREE.ConeGeometry(.17,.34,hi?8:5),mat('shell'+c,c,{r:.6}),x,y+.24,-1.9,G);sh.rotation.z=.4}
+    else if((k+si)%3===1)cyl(G,L,.1,.12,.36,mat('jar'+c,c,{r:.2,e:c,ei:.08}),x,y+.24,-1.9,8);
+    else box(G,L,.34,.42,.06,.02,mat('card'+c,c,{r:.8}),x,y+.27,-2.1)}});
+  // 木框：四柱＋頂樑＋招牌板
+  [[-3.9,2.6],[3.9,2.6],[-3.9,-2.2],[3.9,-2.2]].forEach(([x,z])=>box(G,L,.32,5.4,.32,.04,wood,x,3.1,z));
+  box(G,L,8.6,.36,.4,.04,wood,0,5.7,2.6); box(G,L,8.6,.36,.4,.04,wood,0,5.7,-2.2);
+  box(G,L,.36,.36,5.2,.04,wood,-3.9,5.7,.2); box(G,L,.36,.36,5.2,.04,wood,3.9,5.7,.2);
+  box(G,L,5.2,1.1,.16,.06,mat('shopBoard',0xFFF8EC,{r:.7}),0,6.55,2.62); box(G,L,5.5,1.3,.1,.05,woodD,0,6.55,2.53);
+  // 海藍白條紋遮篷（向前斜）＋波浪邊
+  const awn=new THREE.Group(); awn.position.set(0,5.25,2.75); awn.rotation.x=.5; G.add(awn);
+  const n=hi?10:6,aw=8.4/n;
+  for(let k=0;k<n;k++){box(awn,L,aw+.01,.1,1.9,.03,mat('awnB'+(k%2),k%2?0xFFFFFF:0x2F7FB8,{r:.8}),-4.2+aw*(k+.5),0,.95);
+    const sc=mesh(new THREE.CylinderGeometry(aw/2,aw/2,.1,hi?12:6,1,false,0,Math.PI),mat('awnB'+(k%2),k%2?0xFFFFFF:0x2F7FB8,{r:.8}),-4.2+aw*(k+.5),0,1.9,awn);sc.rotation.x=Math.PI/2;sc.rotation.z=Math.PI/2}
+  // 展示櫃（木座＋玻璃面＋貝殼）
+  box(G,L,5.6,1.4,1.3,.06,wood,0,1.35,1.5);
+  box(G,L,5.7,.1,1.4,.02,woodD,0,2.08,1.5);
+  const glassM=mat('shopGlassC',0xCFEAF4,{r:.05}); glassM.transparent=true; glassM.opacity=.45;
+  box(G,L,5.4,.5,1.1,.03,glassM,0,2.38,1.5);
+  for(let k=0;k<(hi?7:4);k++){const x=-2.2+k*(4.4/((hi?7:4)-1));sph(G,L,.15,mat('pearl'+k%3,[0xFFF4F8,0xF7D9E6,0xFFE9C8][k%3],{r:.3}),x,2.28,1.5)}
+  // 暖燈（開張時由暗漸亮）
+  const lampM=mat('shopLamp',0xFFF1CC,{r:.3,e:0xFFB64A,ei:0}),glow=[lampM];
+  [-2,2].forEach(x=>{cyl(G,L,.02,.02,.7,woodD,x,4.9,1.6,4);const b=sph(G,L,.26,lampM,x,4.45,1.6);b.castShadow=false});
+  const shopGlass=mat('shopGlass',0xCFE8F2,{r:.1,e:0xFFD58A,ei:0});glow.push(shopGlass);
+  // 海邊小物：救生圈、木桶、花、A 字牌
+  const ring=mesh(new THREE.TorusGeometry(.55,.16,8,hi?20:10),mat('buoy',0xF05A4A,{r:.6}),-4.3,2.4,1.2,G);ring.rotation.y=Math.PI/2;
+  for(let k=0;k<4;k++){const sg=mesh(new THREE.TorusGeometry(.55,.165,4,hi?20:10,Math.PI/8),mat('buoyW',0xFFFFFF),-4.3,2.4,1.2,G);sg.rotation.set(0,Math.PI/2,k*Math.PI/2)}
+  cyl(G,L,.45,.4,.9,woodD,4.6,1.1,1.8);
+  [[-3.2,3.2],[3.1,3.3]].forEach(([x,z])=>{cyl(G,L,.35,.28,.45,mat('pot',0xD8875E),x,.88,z);for(let k=0;k<4;k++)sph(G,L,.16,mat('flower',[PAL.pink,0xFFFFFF,PAL.yellow,PAL.lilac][k],{r:.8}),x-.2+(k%2)*.4,1.23,z-.15+(k>>1)*.3)});
+  const ab=new THREE.Group(); ab.position.set(4.0,.65,4.0); ab.rotation.y=-.4; G.add(ab);
   [-1,1].forEach(sd=>{ const b=box(ab,L,.9,1.2,.06,.02,mat('board',0x2F4A3E,{r:.9}),0,.6,sd*.22); b.rotation.x=sd*.18; });
-  G.userData.glowMats=[shopGlass, lm, matCache['glassS2|'+0x8EC6E0]];
+  // 店主（水獺）＋顧客（兔、鴨）：簡化公仔
+  const fig=(x,z,body,head,ear,ry,s)=>{const f=new THREE.Group();f.position.set(x,.66,z);f.rotation.y=ry||0;f.scale.setScalar(s||1);G.add(f);
+    const bm=mat('fig'+body,body,{r:.8}),hm=mat('fig'+head,head,{r:.8});
+    const b=mesh(new THREE.CylinderGeometry(.4,.48,1.05,10),bm,0,.75,0,f);
+    sph(f,L,.5,hm,0,1.65,0);sph(f,L,.07,mat('eye',0x2A2A2A),-.17,1.72,.44);sph(f,L,.07,mat('eye',0x2A2A2A),.17,1.72,.44);
+    if(ear==='rabbit'){[-.18,.18].forEach(ex=>{const e=mesh(new THREE.CylinderGeometry(.09,.12,.6,8),hm,ex,2.25,0,f);e.rotation.z=ex*.6})}
+    else if(ear==='duck'){const bk=mesh(new THREE.ConeGeometry(.14,.32,8),mat('beak',0xF2A43A),0,1.6,.52,f);bk.rotation.x=Math.PI/2;const hat=cyl(f,L,.55,.55,.06,mat('hat',0xF2D59A),0,2.08,0);cyl(f,L,.3,.32,.25,mat('hat',0xF2D59A),0,2.22,0)}
+    else{[-.32,.32].forEach(ex=>sph(f,L,.13,hm,ex,2.05,0))}
+    return f};
+  const keeper=fig(0,-.9,0xF4F0E6,0x9C6B45,'otter',0,1);
+  const c1=fig(-2.4,3.1,0x8FD3C1,0xFFFFFF,'rabbit',Math.PI*.85,.95), c2=fig(2.3,3.2,0x7FB3E0,0xFFFFFF,'duck',-Math.PI*.8,.95);
+  G.userData.anim.push(t=>{if(t0.v==null)t0.v=t;const k=Math.min(1,Math.max(0,(t-t0.v)/2.2));lampM.emissiveIntensity=.15+1.05*k;
+    if(hi){c1.position.y=.66+Math.abs(Math.sin(t*2.2))*.08;c2.position.y=.66+Math.abs(Math.sin(t*2.2+1.3))*.08;keeper.rotation.y=Math.sin(t*.8)*.35}});
+  sign(G,L,'海邊小店',3.4,.7,0,6.55,2.72,{bg:'#FFF6E2',fg:'#1F5F8B'});
+  G.userData.glowMats=glow;
   return G; };
 
 /* 中央榕樹 */
@@ -2698,18 +2930,37 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
     for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),k=vx.toFixed(3)+','+vy.toFixed(3)+','+vz.toFixed(3);
       if(!key[k])key[k]=1+(R()-.5)*(amp==null?.22:amp);const f=key[k];p.setXYZ(i,vx*f*sx,Math.max(vy*f*sy,-sy*.15),vz*f*sz)}
     g.computeVertexNormals();const o=mesh(g,m,x,y,z,G);if(ry)o.rotation.y=ry;return o}
-  // 山體：由山腳到獅背、獅頭（獅頭在西面 −x：高聳石頭、前額突出、鼻、下巴、胸前石壁）
-  blob(grass,13,3,9,0.8,0,0,null,.14);
-  blob(grassD,10,6,6.5,2,.5,0,null,.16);
-  blob(scrub,7.6,5,4,4,3.4,0,null,.12).rotation.z=.08;
-  blob(grassD,4.5,3.5,3.5,9.5,1.2,.2,null,.16);
-  blob(scrub,3.2,4,3.2,-2.4,5.8,0,null,.14);
-  blob(rockD,3,3.6,3,-6.6,4.6,0,null,.12);
-  blob(rock,5,4.1,3.6,-5.2,9,0,null,.08).rotation.z=-.16;
-  blob(rockL,2.6,1.9,2.4,-8.9,8.6,0,null,.08).rotation.z=-.12;
-  blob(rockD,2,1.2,2.1,-8.4,6.9,0,null,.1);
-  blob(rockD,3,3.2,3.4,-1.6,7.4,0,null,.12).rotation.z=.25;
-  if(hi){ for(let i=0;i<6;i++){const a=R()*6.28,d=2+R()*5;blob(rockD,.6+R()*.5,.45+R()*.3,.6+R()*.4,Math.cos(a)*d+3,3+R()*3,Math.sin(a)*d*.5,1,.3)} }
+  // 山體 v2（Chai a7 第 1 項）：由九龍望過去的側影——西面 −x 是獅頭（高聳石崖、前額、突出鼻端、下巴），
+  // 頭後頸部凹位，再接長長伏地山脊（獅背）向東 +x 漸低至尾。主體用高度場網格，鼻端另加一塊突出石。
+  const PRO=[[-11.8,0],[-11.1,1.2],[-10.8,4.6],[-10.45,7.4],[-9.7,9.6],[-8.5,10.6],[-7.1,10.3],[-6.0,9.0],[-5.0,6.6],[-4.1,5.4],[-3.0,6.2],[-1.2,6.8],[1.6,6.6],[4.8,5.6],[8.0,4.0],[10.6,2.1],[12.4,.4],[12.9,0]];
+  const HS=1.15,hAt=x=>HS*hAt0(x),hAt0=x=>{if(x<=PRO[0][0])return 0;for(let i=1;i<PRO.length;i++)if(x<=PRO[i][0]){const[a,b]=PRO[i-1],[c,d]=PRO[i],u=(x-a)/(c-a),sm=u*u*(3-2*u);return b+(d-b)*(i<4?u:sm)}return 0};
+  const wAt=x=>{const head=Math.max(0,Math.min(1,(-x-4.0)/1.6)),neck=Math.exp(-Math.pow((x+4.2)/1.3,2)),tail=Math.max(0,Math.min(1,(x-6)/6.5));return (6.4-2.9*head-1.4*neck)*(1-.62*tail)};
+  const nsr=(x,z,f)=>Math.sin(x*1.7*f+z*.9)*Math.cos(z*1.3*f-x*.6)+.5*Math.sin(x*3.1*f-z*2.7*f+1.3);
+  const NX=hi?84:46,NZ=hi?26:14,X0=-11.8,X1=13.0,pos=[],col=[],cl=new THREE.Color();
+  const P=(ix,iz)=>{const x=X0+(X1-X0)*ix/NX,W=wAt(x),zu=iz/NZ*2-1,z=zu*(W+1.6);const u=Math.min(1,Math.abs(z)/W),head=x<-4.4&&x>-11;
+    let y=hAt(x)*(head?Math.pow(Math.max(0,1-Math.pow(u,3.2)),.42):Math.pow(Math.max(0,1-Math.pow(u,2.1)),.6));
+    y+=(head?.32:.22)*nsr(x,z,head?1.6:1)*Math.min(1,y/2);if(Math.abs(z)>W)y=0;return [x,Math.max(0,y),z]};
+  const grid=[];for(let ix=0;ix<=NX;ix++){grid[ix]=[];for(let iz=0;iz<=NZ;iz++)grid[ix][iz]=P(ix,iz)}
+  const colAt=(a,b,c)=>{const cx=(a[0]+b[0]+c[0])/3,cy=(a[1]+b[1]+c[1])/3,cz=(a[2]+b[2]+c[2])/3;const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]],ln=Math.hypot(...n)||1,ny=Math.abs(n[1]/ln),nx=n[0]/ln*(n[1]<0?-1:1);
+    const r=nsr(cx*2.3,cz*2.1,1.3),head=cx<-4.6&&cx>-11.2;let h;
+    if(head&&cy>3.6)h=(nx<-.45&&cy>9.3&&cy<11.2)?0x5A5248:(ny<.55?(r>.35?0x645C51:(r<-.4?0x8A8173:0x766D61)):(r>.4?0xA0968A:0x8C8276));
+    else if(cy>6.2&&ny<.5&&cx<3)h=r>.2?0x857A6C:0x7A7062;
+    else if(cy>6&&cx<6)h=r>.3?0x7FA05C:0x6E9A52;
+    else h=r>.45?0x56924B:(r<-.6?0x77B062:0x6AA757);
+    if(cy<.12)h=0x5E9E50;cl.copy(C(h));return cl};
+  for(let ix=0;ix<NX;ix++)for(let iz=0;iz<NZ;iz++){const a=grid[ix][iz],b=grid[ix+1][iz],c=grid[ix+1][iz+1],d=grid[ix][iz+1];
+    [[a,c,b],[a,d,c]].forEach(t=>{if(t.every(v=>v[1]<=0))return;const k=colAt(...t);t.forEach(v=>{pos.push(...v);col.push(k.r,k.g,k.b)})})}
+  const mg0=new THREE.BufferGeometry();mg0.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));mg0.setAttribute('color',new THREE.Float32BufferAttribute(col,3));mg0.computeVertexNormals();
+  const vmat=Object.assign(new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.95,metalness:0,flatShading:true,emissive:C(0x4C5A44),emissiveIntensity:.45}),{envMapIntensity:.55});
+  const body=new THREE.Mesh(mg0,vmat);body.castShadow=true;body.receiveShadow=true;G.add(body);
+  // 鼻端：突出的石塊（獅子嘴鼻），連下巴
+  const snout=(m,sx,sy,sz,x,y,z,rz,det)=>{const g=new THREE.IcosahedronGeometry(1,det==null?1:det),p=g.attributes.position,key={};for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),k=vx.toFixed(3)+','+vy.toFixed(3)+','+vz.toFixed(3);if(!key[k])key[k]=1+(R()-.5)*.16;const f=key[k];p.setXYZ(i,vx*f*sx,vy*f*sy,vz*f*sz)}g.computeVertexNormals();const o=mesh(g,m,x,y,z,G);o.rotation.z=rz||0;o.castShadow=true;return o};
+  snout(rock,2.0,1.45,1.6,-11.0,7.55*HS,0,-.1);
+  snout(rockL,1.25,.9,1.1,-12.35,7.3*HS,0,-.18);
+  snout(rockD,.55,.5,.55,-13.1,7.05*HS,0,-.3,0);
+  snout(rockD,1.4,.95,1.3,-11.1,6.0*HS,0,.22);
+  snout(rockD,1.3,.7,1.85,-9.4,9.15*HS,0,.05);
+  if(hi){for(let i=0;i<7;i++){const x=-2+i*2.1+R()*.8,y=hAt(x);snout(R()>.5?rockD:rock,.5+R()*.5,.35+R()*.25,.6+R()*.5,x,y-.15,(R()-.5)*1.6,R()-.5,0)}}
   // 合併幾何：樹、花叢、洋紫荊花瓣各合成一個網格（減少繪製次數）
   const ACC={},MT={};const dmy=new THREE.Object3D(),tmp=new THREE.Matrix4();
   const addG=(key,m,geo,mtx)=>{MT[key]=m;(ACC[key]=ACC[key]||[]).push(geo.clone().applyMatrix4(mtx))};
@@ -2733,7 +2984,7 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
     L2.forEach(g=>{pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);o+=g.attributes.position.count});
     const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.BufferAttribute(pos,3));mg.setAttribute('normal',new THREE.BufferAttribute(nor,3));mg.computeBoundingSphere();mesh(mg,MT[k],0,0,0,G)}
   // 紀念台：石座＋金色洋紫荊轉盤＋名牌
-  function monument(z,face,title,en){const m=new THREE.Group();m.position.set(0,0,z);m.rotation.y=face;G.add(m);
+  function monument(z,face,title,en,mx){const m=new THREE.Group();m.position.set(mx||0,0,z);m.rotation.y=face;G.add(m);
     box(m,L,6,.5,2.8,.1,mat('stone',PAL.stone),0,.25,0);box(m,L,4.6,2.2,1.6,.12,mat('plinth',0xEDE4D3),0,1.6,0);
     box(m,L,4.8,.2,1.8,.06,mat('goldTrim',PAL.gold,{m:.6,r:.35}),0,2.8,0);
     const bf=bauhinia(2.5,true);bf.position.set(0,6,0);m.add(bf);const bf2=bauhinia(1.6);bf2.position.set(0,6,.08);m.add(bf2);
@@ -2741,9 +2992,9 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
     cyl(m,L,.11,.11,2.6,mat('goldR',PAL.gold,{m:.7,r:.3}),0,4.1,-.05,8);
     if(M3.plaque){const pq=M3.plaque({w:5.2,text:title,en,icon:false,leg:0});pq.position.set(0,1.65,.82);m.add(pq)}
     G.userData.anim.push(t=>{bf.rotation.z=t*.35;bf2.rotation.z=-t*.5;ring.rotation.y=Math.sin(t*.6)*.25});return m}
-  monument(11.2,0,'回歸30周年','1997 – 2027');
-  monument(-11.2,Math.PI,'回歸30周年','1997 – 2027');
-  if(M3.plaque){[[1,'獅子山','LION ROCK'],[-1,'獅子山','LION ROCK']].forEach(([sx,t,en])=>{const pq=M3.plaque({w:3.8,text:t,en,icon:false,leg:1.1});pq.position.set(sx*14.2,1.5,0);pq.rotation.y=sx*Math.PI/2;G.add(pq)})}
+  monument(11.2,0,'回歸30周年','1997 – 2027',8.6);
+  monument(-11.2,Math.PI,'回歸30周年','1997 – 2027',-8.6);
+  if(M3.plaque){[[1,'獅子山','LION ROCK'],[-1,'獅子山','LION ROCK']].forEach(([sx,t,en])=>{const pq=M3.plaque({w:3.8,text:t,en,icon:false,leg:1.1});pq.position.set(sx*14.6,1.5,sx*2.2);pq.rotation.y=sx*Math.PI/2;G.add(pq)})}
   return G; };
 
 
