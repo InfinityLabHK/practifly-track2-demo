@@ -506,7 +506,7 @@ body[data-scr=market] .pbar>.btn{order:2}
 body[data-scr=market] .pgr .btn{min-height:44px;min-width:44px}
 body[data-scr=market] .pgr .btn.nx:not(:disabled){background:#183A55;color:#fff;border-color:#183A55}
 body[data-scr=market] .pgr .pgn{font-weight:800;min-width:3em;text-align:center}
-@media(max-width:700px){body[data-scr=market] .pgr .lg{display:none}body[data-scr=market] .pbar h2{min-width:0;flex-basis:100%}}
+@media(max-width:700px){body[data-scr=market] .pgr .lg{display:none}body[data-scr=market] .pbar{flex-wrap:wrap!important}body[data-scr=market] .pbar h1,body[data-scr=market] .pbar h2{min-width:0!important;flex:1 1 100%!important}body[data-scr=market] .pbar .pgr{margin-left:auto}}
 </style></head><body>
 <canvas id="town" aria-hidden="true"></canvas><div id="hud" role="banner"></div><main id="app"></main><div id="townui" role="region" aria-label="小鎮操作"></div><button id="sheetT" class="btn sm alt" data-act="sheet" aria-label="收起或展開面板">收起／展開</button><div id="mm" aria-hidden="true"><img data-art="minimap" alt=""><i id="mmdot"></i></div><div id="adm"></div><div id="fx" aria-live="polite"></div>
 <script>
@@ -1560,8 +1560,8 @@ function cmpItems(){return DATA.market.filter(m=>m.c===(mem.cat||CATS[0])&&(m.re
 function cmpView(){const c=mem.cmp;if(!c)return'';const J=band()==='J',f=FM(),its=cmpItems(),a=c.a&&byId(DATA.market,c.a),b=c.b&&byId(DATA.market,c.b);let body='';
  if(c.step===1)body=`<h3>${J?'你最想得到甚麼？':'先想清楚：這次你需要甚麼？'}</h3><div class="tabs pick">${[1,2,3].map(n=>B('cmpn',`至少 ${n} 粒快樂星`,'alt','',String(n))).join('')}</div>`;
  else if(c.step===2)body=`<h3>揀兩件「${mem.cat||CATS[0]}」來比較（已揀 ${[a,b].filter(Boolean).length}／2）</h3><div class="cmpl">${its.map(m=>`<button class="cmpi${c.a===m.id||c.b===m.id?' on':''}" data-act="cmpp" data-arg="${m.id}">${I(m.id,'ci2')}<span><b>${m.name}</b><br>${m.price===0?'免費':$(m.price)+' 星幣'}・★×${m.st}</span></button>`).join('')}</div>`;
- else if(c.step===3){const d=Math.abs(a.price-b.price),opts=[d,d+(d>=50?50:20),a.price+b.price].map(String),sh=rng(S.gameId+'|cmp|'+S.round)();const o=sh<.33?opts:sh<.66?[opts[1],opts[0],opts[2]]:[opts[2],opts[1],opts[0]];
-  body=`<h3>${a.name}（${$(a.price)}）和 ${b.name}（${$(b.price)}）相差多少星幣？</h3><div class="tabs pick">${o.map(v=>B('cmpq',$(+v)+' 星幣','alt','',v)).join('')}</div>`}
+ else if(c.step===3){const d=Math.abs(a.price-b.price),cand=[d,a.price+b.price,d+50,d+20,Math.max(0,d-20),d+100],u=[];cand.forEach(v=>{if(u.length<3&&!u.includes(v))u.push(v)});const opts=u.map(String),sh=rng(S.gameId+'|cmp|'+S.round)();const o=sh<.33?opts:sh<.66?[opts[1],opts[0],opts[2]]:[opts[2],opts[1],opts[0]];
+  body=`<h3>${a.name}（${a.price?$(a.price)+' 星幣':'免費'}）和 ${b.name}（${b.price?$(b.price)+' 星幣':'免費'}）相差多少星幣？</h3><div class="tabs pick">${o.map(v=>B('cmpq',$(+v)+' 星幣','alt','',v)).join('')}</div>`}
  else if(c.step===4){const left=Math.max(0,f.limit-cartTotal());body=`<h3>你會揀哪一件？</h3><p class="muted">需要：至少 ${c.need} 粒快樂星　｜　預算還剩 ${$(left)}</p><div class="tabs pick">${[a,b].map(m=>B('cmpk',`${m.name}（${m.price===0?'免費':$(m.price)}・★×${m.st}）`,'alt','',m.id)).join('')}${B('cmpk','兩件都不揀','alt','','none')}</div>`}
  return `<div id="cmpov" role="dialog" aria-modal="true" aria-label="比一比"><div class="cmpb">${body}<div class="foot">${B('cmpx','關閉','alt')}</div></div></div>`}
 function saveCard(){const f=FM(),J=band()==='J';const opts=[50,100,150,200].filter(v=>v<=Math.max(0,S.cash));
