@@ -29,7 +29,7 @@ body.tour .bar{height:7vh}
 .brand small{font-weight:600;opacity:.6;font-size:12px}
 body.tour .brand{opacity:0}
 </style>
-<div class="brand"><i></i>港生活．講生活 <small>v2.0 3D 小鎮 · 12/15 版</small></div>
+<div class="brand"><i></i>港生活．講生活 <small>v2.0 3D 小鎮 · 12/16 版</small></div>
 
 <style>
 .title{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;transition:opacity 1.2s}
@@ -1182,33 +1182,61 @@ M3.paperPlane = function(opts){ opts=opts||{}; const S=opts.scale||1;
   const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tx,transparent:true,toneMapped:false,depthWrite:false}));
   sp.userData.base=S; sp.scale.set(S*640/479,S,1); sp.name='practiflyPlane'; return sp; };
 /* 開場飛行：由鏡頭附近飛入，掠過海港，繞獅子山一圈，然後俯衝入小島中心化成幻彩光點 */
-M3.planeFlight = function(scene, camera, opts){ opts=opts||{}; const dur=opts.dur||7, ctr=opts.center||new THREE.Vector3(0,9,0), R=opts.r||20, S=opts.scale||2.2;
+M3.planeFlight = function(scene, camera, opts){ opts=opts||{}; const dur=opts.dur||4.2, ctr=opts.center||new THREE.Vector3(0,9,0), R=opts.r||20, S=opts.scale||2.2;
+  // v2：衝入→爬升急轉→傾側繞一圈→俯衝落地，加幻彩尾跡、落地光環；圖案仍用權威 Logo 原圖
   const pl=M3.paperPlane({scale:S}); scene.add(pl);
   const cp=camera.position.clone(), dir=new THREE.Vector3().subVectors(ctr,cp).normalize(), side=new THREE.Vector3().crossVectors(dir,new THREE.Vector3(0,1,0)).normalize();
   const a0=Math.atan2(cp.x-ctr.x,cp.z-ctr.z), pts=[];
-  pts.push(cp.clone().addScaledVector(dir,9).addScaledVector(side,-3).add(new THREE.Vector3(0,-1.5,0)));
-  pts.push(cp.clone().lerp(ctr,.45).addScaledVector(side,8).add(new THREE.Vector3(0,4,0)));
-  for(let i=0;i<=6;i++){const a=a0+.9+i*(Math.PI*2/6)*.95;pts.push(new THREE.Vector3(ctr.x+Math.sin(a)*R*(1-i*.06),ctr.y+6-i*.6,ctr.z+Math.cos(a)*R*(1-i*.06)))}
-  pts.push(new THREE.Vector3(ctr.x,ctr.y+4,ctr.z));
+  pts.push(cp.clone().addScaledVector(dir,6).addScaledVector(side,-6).add(new THREE.Vector3(0,-3,0)));   // 由鏡頭左下近處衝入
+  pts.push(cp.clone().addScaledVector(dir,8).addScaledVector(side,1.5).add(new THREE.Vector3(0,-.5,0)));
+  pts.push(cp.clone().lerp(ctr,.5).addScaledVector(side,9).add(new THREE.Vector3(0,7,0)));                // 爬升急轉
+  for(let i=0;i<=5;i++){const a=a0+1.2+i*(Math.PI*2/6)*.92,rr=R*(1-i*.07);pts.push(new THREE.Vector3(ctr.x+Math.sin(a)*rr,ctr.y+10-i*.7+Math.sin(i*1.7)*1.2,ctr.z+Math.cos(a)*rr))}
+  pts.push(new THREE.Vector3(ctr.x+(cp.x-ctr.x)*.12,ctr.y+5.5,ctr.z+(cp.z-ctr.z)*.12)); pts.push(new THREE.Vector3(ctr.x,ctr.y+1.2,ctr.z)); // 俯衝
   const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');
-  // 幻彩光點（加色混合）
-  const N=90,sg=new THREE.BufferGeometry(),sp=new Float32Array(N*3),sc=new Float32Array(N*3),life=new Float32Array(N);for(let i=0;i<N;i++){sp[i*3+1]=-999}
+  // 速度曲線：開頭快、繞圈稍慢、俯衝加速
+  const warp=u=>{const k=[[0,0],[.22,.30],[.72,.80],[1,1]];for(let i=1;i<k.length;i++)if(u<=k[i][0]){const[a,b]=k[i-1],[c,d]=k[i],x=(u-a)/(c-a),sm=i===1?1-Math.pow(1-x,2):i===3?x*x:x*x*(3-2*x);return b+(d-b)*sm}return 1};
+  const HUE=[0xFF3FA4,0x8B4CF0,0x19E6F5,0x2563EB,0x8FF3FA,0xFF7AC8].map(h=>new THREE.Color(h));
+  // 光點
+  const N=160,sg=new THREE.BufferGeometry(),sp=new Float32Array(N*3),sc=new Float32Array(N*3),sv=new Float32Array(N*3),life=new Float32Array(N);for(let i=0;i<N;i++){sp[i*3+1]=-999}
   sg.setAttribute('position',new THREE.BufferAttribute(sp,3));sg.setAttribute('color',new THREE.BufferAttribute(sc,3));
   const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.9)');gr.addColorStop(.6,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);
-  const smat=new THREE.PointsMaterial({size:opts.spark||1.1,map:new THREE.CanvasTexture(cv),vertexColors:true,transparent:true,depthWrite:false,toneMapped:false,opacity:.9});
+  const smat=new THREE.PointsMaterial({size:opts.spark||1.1,map:new THREE.CanvasTexture(cv),vertexColors:true,transparent:true,depthWrite:false,toneMapped:false});
   const spark=new THREE.Points(sg,smat);spark.frustumCulled=false;scene.add(spark);
-  const HUE=[0xFF3FA4,0x8B4CF0,0x19E6F5,0x2563EB,0x8FF3FA,0xFF7AC8].map(h=>new THREE.Color(h));let k=0,t0=null,last=0,done=false;
-  const emit=(p,n,spd)=>{for(let j=0;j<n;j++){const i=k++%N;sp[i*3]=p.x+(Math.random()-.5)*spd;sp[i*3+1]=p.y+(Math.random()-.5)*spd;sp[i*3+2]=p.z+(Math.random()-.5)*spd;const c=HUE[(Math.random()*HUE.length)|0];sc[i*3]=c.r;sc[i*3+1]=c.g;sc[i*3+2]=c.b;life[i]=1}};
-  const tan=new THREE.Vector3(),pp=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
-  return {obj:pl, update(now){ if(done) return false; if(t0==null)t0=now; const t=now-t0, dt=Math.min(.05,Math.max(0,t-last)); last=t; const u=Math.min(1,t/dur), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-      if(u<1){ curve.getPointAt(e,pp); const ah=curve.getPointAt(Math.min(1,e+.01)); pl.position.copy(pp);
-        const a1=pp.clone().project(camera),a2=ah.clone().project(camera),asp=(camera.aspect||1.6); if(a2.distanceTo(a1)>1e-5) pl.material.rotation=Math.atan2(a2.y-a1.y,(a2.x-a1.x)*asp)-M3.PLANE_NOSE+Math.sin(t*5)*.05; emit(pp,1,.5);
-        const fade=u>.88?1-(u-.88)/.12:1,k2=S*Math.max(.05,fade); pl.scale.set(k2*640/479,k2,1); if(u>.9&&Math.random()<.6) emit(pp,6,2.4); }
-      else if(pl.visible){ pl.visible=false; for(let i=0;i<4;i++) emit(pl.position,12,4); }
-      let alive=0; for(let i=0;i<N;i++){ if(life[i]>0){ life[i]-=dt*.9; sp[i*3+1]+=dt*.8; if(life[i]<=0)sp[i*3+1]=-999; else alive++; const f=Math.max(0,life[i]);  } }
-      sg.attributes.position.needsUpdate=true; sg.attributes.color.needsUpdate=true; smat.opacity=1;
-      if(u>=1 && alive===0){ scene.remove(pl); scene.remove(spark); sg.dispose(); done=true; return false; } return true; },
-    skip(){ scene.remove(pl); scene.remove(spark); done=true; } }; };
+  let k=0; const emit=(p,n,spd,up)=>{for(let j=0;j<n;j++){const i=k++%N;sp[i*3]=p.x;sp[i*3+1]=p.y;sp[i*3+2]=p.z;const th=Math.random()*6.283,ph=Math.acos(2*Math.random()-1),v=spd*(.4+Math.random()*.6);sv[i*3]=Math.sin(ph)*Math.cos(th)*v;sv[i*3+1]=Math.cos(ph)*v+(up||0);sv[i*3+2]=Math.sin(ph)*Math.sin(th)*v;const c=HUE[(Math.random()*HUE.length)|0];sc[i*3]=c.r;sc[i*3+1]=c.g;sc[i*3+2]=c.b;life[i]=1}};
+  // 幻彩尾跡（面向鏡頭的漸細彩帶，加色混合，尾端漸暗即透明）
+  const M=46,tg=new THREE.BufferGeometry(),tp=new Float32Array(M*2*3),tc=new Float32Array(M*2*4),idx=[];for(let i=0;i<M-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+  tg.setIndex(idx);tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setAttribute('color',new THREE.BufferAttribute(tc,4));
+  const tmat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false});
+  const trail=new THREE.Mesh(tg,tmat);trail.frustumCulled=false;scene.add(trail);const hist=[];
+  const TC=[new THREE.Color(0xFF3FA4),new THREE.Color(0x8B4CF0),new THREE.Color(0x19E6F5)],col=new THREE.Color();
+  const W0=S*.075,cam=new THREE.Vector3(),seg=new THREE.Vector3(),nrm=new THREE.Vector3(),tmp=new THREE.Vector3();
+  const drawTrail=()=>{camera.getWorldPosition(cam);for(let i=0;i<M;i++){const h=hist[Math.min(i,hist.length-1)];if(!h){for(let q=0;q<6;q++)tp[i*6+q]=0;continue}const h2=hist[Math.min(i+1,hist.length-1)]||h;seg.subVectors(h,h2);if(seg.lengthSq()<1e-8)seg.set(1,0,0);tmp.subVectors(cam,h);nrm.crossVectors(seg,tmp).normalize();const f=1-i/(M-1),w=W0*(.15+f*.85)*fadeT;
+    tp[i*6]=h.x+nrm.x*w;tp[i*6+1]=h.y+nrm.y*w;tp[i*6+2]=h.z+nrm.z*w;tp[i*6+3]=h.x-nrm.x*w;tp[i*6+4]=h.y-nrm.y*w;tp[i*6+5]=h.z-nrm.z*w;
+    const g=f*2;g<1?col.copy(TC[0]).lerp(TC[1],1-g):col.copy(TC[1]).lerp(TC[2],2-g);const al=Math.pow(f,1.2)*.85*fadeT;for(let q=0;q<2;q++){tc[i*8+q*4]=col.r;tc[i*8+q*4+1]=col.g;tc[i*8+q*4+2]=col.b;tc[i*8+q*4+3]=al}}
+    tg.attributes.position.needsUpdate=true;tg.attributes.color.needsUpdate=true};
+  // 落地光環
+  const ring=new THREE.Mesh(new THREE.RingGeometry(.82,1,64),new THREE.MeshBasicMaterial({color:0xFFC94A,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,toneMapped:false}));
+  ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:smat.map,color:0xFFE6A0,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));glow.visible=false;scene.add(glow);
+  const ring2=ring.clone();ring2.material=ring.material.clone();ring2.material.color.set(0xFF3FA4);scene.add(ring2);
+  let t0=null,last=0,done=false,landT=null,prevAng=null,bank=0,fadeT=1;const pp=new THREE.Vector3(),ah=new THREE.Vector3();
+  const cleanup=()=>{[pl,spark,trail,ring,ring2,glow].forEach(o=>scene.remove(o));sg.dispose();tg.dispose();ring.geometry.dispose();done=true};
+  return {obj:pl, update(now){ if(done) return false; if(t0==null)t0=now; const t=now-t0, dt=Math.min(.05,Math.max(0,t-last)); last=t; const u=Math.min(1,t/dur), e=warp(u);
+      if(u<1){ curve.getPointAt(e,pp); curve.getPointAt(Math.min(1,e+.006),ah); pl.position.copy(pp); hist.unshift(pp.clone()); if(hist.length>M)hist.pop();
+        const a1=pp.clone().project(camera),a2=ah.clone().project(camera),asp=(camera.aspect||1.6);
+        if(a2.distanceTo(a1)>1e-5){const ang=Math.atan2(a2.y-a1.y,(a2.x-a1.x)*asp);if(prevAng!=null){let d=ang-prevAng;d=Math.atan2(Math.sin(d),Math.cos(d));bank+=(Math.max(-1,Math.min(1,d/Math.max(dt,1e-3)*.22))-bank)*Math.min(1,dt*7)}prevAng=ang;pl.material.rotation=ang-M3.PLANE_NOSE+bank*.35}
+        // 傾側：橫向壓扁扮機翼側轉；爬升／俯衝時縱向微伸縮
+        const roll=Math.abs(bank),pitch=(ah.y-pp.y)/Math.max(1e-3,ah.distanceTo(pp)),land=u>.9?Math.max(0,1-(u-.9)/.1):1,k2=S*(1+.12*Math.sin(t*9)*(1-roll))*Math.max(.06,land);
+        pl.scale.set(k2*640/479*(1-.42*roll),k2*(1-.12*roll+.1*pitch),1);
+        if(Math.random()<.7) emit(pp,1,.6,.4);
+        if(u<.06&&!M3._swoosh){M3._swoosh=1;emit(pp,10,3,0)}
+      } else if(pl.visible){ pl.visible=false; landT=t; smat.size*=2.2; emit(pp,90,8,3); glow.visible=true; glow.position.copy(pp); ring.visible=ring2.visible=true; ring.position.copy(pp); ring2.position.copy(pp); ring.position.y=ring2.position.y=ctr.y+.3; M3._swoosh=0 }
+      if(landT!=null){const q=(t-landT); fadeT=Math.max(0,1-q/.5); const r1=1+q*16,r2=1+Math.max(0,q-.15)*12; ring.scale.set(r1,r1,1); ring2.scale.set(r2,r2,1); ring.material.opacity=Math.max(0,.95-q*.9); ring2.material.opacity=Math.max(0,.85-(q-.15)*.9)*(q>.15?1:0); if(hist.length)hist.pop(); const gs=S*(.6+Math.min(1,q/.18)*1.6); glow.scale.set(gs,gs,1); glow.material.opacity=Math.max(0,q<.18?q/.18:1-(q-.18)/.5)}
+      drawTrail();
+      let alive=0; for(let i=0;i<N;i++){ if(life[i]>0){ life[i]-=dt*1.05; sp[i*3]+=sv[i*3]*dt; sp[i*3+1]+=sv[i*3+1]*dt; sp[i*3+2]+=sv[i*3+2]*dt; sv[i*3+1]-=dt*3.2; sv[i*3]*=.985; sv[i*3+2]*=.985; if(life[i]<=0)sp[i*3+1]=-999; else {alive++; const f=Math.max(0,life[i]); const c=HUE[i%HUE.length]; sc[i*3]=c.r+(1-c.r)*(1-f)*.6; sc[i*3+1]=c.g+(1-c.g)*(1-f)*.6; sc[i*3+2]=c.b+(1-c.b)*(1-f)*.6} } }
+      sg.attributes.position.needsUpdate=true; sg.attributes.color.needsUpdate=true;
+      if(landT!=null && t-landT>1.3 && alive===0){ cleanup(); return false; } if(landT!=null && t-landT>2.5){cleanup();return false} return true; },
+    skip(){ cleanup(); } }; };
 
 /* 統計三角形數，用來比較高清／手機版 */
 M3.stats = function(obj){ let tri=0, n=0; obj.traverse(o=>{ if(o.isMesh){ n++; const g=o.geometry; tri += g.index? g.index.count/3 : g.attributes.position.count/3; } }); return {meshes:n, tris:Math.round(tri)}; };
@@ -1746,7 +1774,7 @@ function frame(now){
   cam.position.set(S.tgt.x + Math.sin(S.yaw)*Math.cos(pE)*d, S.tgt.y + Math.sin(pE)*d, S.tgt.z + Math.cos(S.yaw)*Math.cos(pE)*d);
   if(cam.position.y < 1.5) cam.position.y = 1.5;
   cam.lookAt(S.tgt);
-  if(planePending){ planePending=false; cam.updateMatrixWorld(); planeFx = M3.planeFlight(sc, cam, {dur:7.5, center:new THREE.Vector3(0,9,0), r:24, scale:10, spark:1.5}); }
+  if(planePending){ planePending=false; cam.updateMatrixWorld(); planeFx = M3.planeFlight(sc, cam, {dur:4.6, center:new THREE.Vector3(0,9,0), r:24, scale:10, spark:1.6}); }
   if(planeFx && !planeFx.update(now/1000)) planeFx=null;
   if(!reduce || q.get('still')){ (harbour.userData.anim||[]).forEach(f=>f(t)); town.children.forEach(o=>(o.userData.anim||[]).forEach(f=>f(t))); }
   if(cardsG) cardsG.children.forEach(c=>{ const [x,y,z,r,i,ry]=c.userData.base; c.position.y = y+Math.sin(t*1.2+i)*.18; c.rotation.set(0, ry+Math.sin(t*.7+i)*.12, r); });
