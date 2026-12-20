@@ -1085,13 +1085,39 @@ M3.fateBooth = function(opts){ opts=opts||{}; const L=LOD[opts.lod||'hi'], hi=(o
   cyl(ferry,L,.05,.05,1.4,mat('metal',0x9AA3AD,{m:.6,r:.35}),1.9,2.9,0,6);
   G.userData.anim.push(t=>{ferry.position.y=.1+Math.sin(t*1.1)*.05;ferry.rotation.x=Math.sin(t*.9)*.015});
   // 候船鐘（小亭＋金鐘）
-  const bellP=new THREE.Group();bellP.position.set(-4.4,.4,4.1);G.add(bellP);
+  const bellP=new THREE.Group();bellP.position.set(4.6,.4,-3.9);G.add(bellP);
   [-.5,.5].forEach(x=>cyl(bellP,L,.07,.07,2.4,mat('wood2',PAL.woodD),x,1.2,0,6));
   box(bellP,L,1.5,.16,.5,.04,mat('wood2',PAL.woodD),0,2.45,0);
   const roofB=mesh(new THREE.ConeGeometry(1.0,.6,4),lilac,0,2.85,0,bellP);roofB.rotation.y=Math.PI/4;
   const bell=mesh(new THREE.CylinderGeometry(.16,.36,.5,hi?14:8,1,true),mat('goldBell',PAL.gold,{m:.7,r:.3,side:THREE.DoubleSide}),0,2.05,0,bellP);
   sph(bellP,L,.08,mat('goldBell2',PAL.gold,{m:.7,r:.3}),0,1.8,0);
   G.userData.anim.push(t=>{bell.rotation.z=Math.sin(t*2.4)*.12});
+  // b3（Chai A02）：香港渡輪碼頭拱門、綠白候船亭、復古時鐘、清楚登船位
+  const pierG=mat('pierGreen',0x2E7D4F,{r:.55}),pierW=mat('pierWhite',0xF6F4EE,{r:.6}),yel=mat('boardYel',0xF5C400,{r:.6});
+  const archG=new THREE.Group();archG.position.set(-5.9,.55,2.6);G.add(archG);
+  [-1.15,1.15].forEach(z=>{box(archG,L,.36,2.9,.36,.05,pierW,0,1.45,z);box(archG,L,.5,.25,.5,.04,pierG,0,.12,z);box(archG,L,.48,.2,.48,.04,pierG,0,2.95,z)});
+  box(archG,L,.44,.5,2.9,.06,pierG,0,3.25,0);
+  {const ar=new THREE.Shape();ar.moveTo(-1.45,0);ar.lineTo(1.45,0);ar.absarc(0,0,1.45,0,Math.PI,false);const hole=new THREE.Path();hole.moveTo(-1.15,0);hole.lineTo(1.15,0);hole.absarc(0,0,1.15,0,Math.PI,false);ar.holes.push(hole);
+   const ag=new THREE.ExtrudeGeometry(ar,{depth:.3,bevelEnabled:false,curveSegments:L.curve});const am=mesh(ag,pierG,-.15,3.5,0,archG);am.rotation.y=Math.PI/2}
+  box(archG,L,.12,.6,1.9,.03,pierW,.24,3.75,0);
+  // 候船亭：白柱、綠色四坡頂、長椅
+  const shG=new THREE.Group();shG.position.set(-3.4,.55,-3.4);G.add(shG);
+  [[-1.1,-.8],[1.1,-.8],[-1.1,.8],[1.1,.8]].forEach(([x,z])=>cyl(shG,L,.09,.09,2.3,pierW,x,1.15,z,8));
+  const sr=mesh(new THREE.ConeGeometry(1.95,.9,4),pierG,0,2.75,0,shG);sr.rotation.y=Math.PI/4;sr.scale.set(1,1,.78);
+  box(shG,L,2.5,.12,2,.03,pierW,0,2.3,0);
+  box(shG,L,1.8,.1,.45,.02,mat('wood',PAL.wood),0,.5,-.4);box(shG,L,1.8,.4,.08,.02,mat('wood',PAL.wood),0,.75,-.62);
+  // 復古時鐘：深綠鐘柱，白鐘面、金邊、黑指針
+  const ck=new THREE.Group();ck.position.set(-4.7,.55,4.3);G.add(ck);
+  cyl(ck,L,.1,.14,2.8,pierG,0,1.4,0,8);box(ck,L,.5,.2,.5,.04,pierG,0,.1,0);
+  const face=mesh(new THREE.CylinderGeometry(.55,.55,.16,hi?24:12),pierW,0,3.15,0,ck);face.rotation.x=Math.PI/2;
+  const rimC=mesh(new THREE.TorusGeometry(.56,.06,6,hi?24:12),mat('clockGold',PAL.gold,{m:.6,r:.35}),0,3.15,.08,ck);
+  const hm=mat('clockHand',0x1E2430);const hg=new THREE.BoxGeometry(.06,.32,.03);hg.translate(0,.13,0);const mg=new THREE.BoxGeometry(.04,.44,.03);mg.translate(0,.19,0);const hh=mesh(hg,hm,0,3.15,.1,ck),mh=mesh(mg,hm,0,3.15,.11,ck);
+  G.userData.anim.push(t=>{mh.rotation.z=-t*.4;hh.rotation.z=-t*.033});
+  sph(ck,L,.12,mat('clockGold',PAL.gold,{m:.6,r:.35}),0,3.78,0);
+  // 登船位：棧橋盡頭黃框＋跳板
+  box(G,L,1.6,.03,1.6,.01,yel,-8.15,.69,2.6);box(G,L,1.3,.035,1.3,.01,mat('deckW2',PAL.wood),-8.15,.695,2.6);
+  const gp=box(G,L,.7,.08,1.2,.02,mat('gangway',0xB9C2CA,{m:.4,r:.4}),-8.6,.78,1.55);gp.rotation.x=-.12;
+  [-.3,.3].forEach(dx=>box(G,L,.05,.35,1.2,.01,yel,-8.6+dx,.98,1.55));
   // 三張背面大卡（同款背面，不洩露類型）
   const backM=mat('cardBack',0x4B2E83,{r:.4,e:0x2A1650,ei:.2}),rimM=mat('cardRim',PAL.gold,{m:.6,r:.35});
   [-1,0,1].forEach(i=>{const c=new THREE.Group();c.position.set(3.2+i*1.25,.4,3.9);c.rotation.y=i*-.18;G.add(c);
@@ -1221,9 +1247,9 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
   const HS=1.15,hAt=x=>HS*hAt0(x),hAt0=x=>{if(x<=PRO[0][0])return 0;for(let i=1;i<PRO.length;i++)if(x<=PRO[i][0]){const[a,b]=PRO[i-1],[c,d]=PRO[i],u=(x-a)/(c-a),sm=u*u*(3-2*u);return b+(d-b)*(i<4?u:sm)}return 0};
   const wAt=x=>{const head=Math.max(0,Math.min(1,(-x-4.0)/1.6)),neck=Math.exp(-Math.pow((x+4.2)/1.3,2)),tail=Math.max(0,Math.min(1,(x-6)/6.5));return (6.4-2.9*head-1.4*neck)*(1-.62*tail)};
   const nsr=(x,z,f)=>Math.sin(x*1.7*f+z*.9)*Math.cos(z*1.3*f-x*.6)+.5*Math.sin(x*3.1*f-z*2.7*f+1.3);
-  const NX=hi?84:46,NZ=hi?26:14,X0=-11.8,X1=13.0,pos=[],col=[],cl=new THREE.Color();
+  const NX=hi?110:52,NZ=hi?30:16,X0=-11.8,X1=13.0,pos=[],col=[],cl=new THREE.Color();
   const P=(ix,iz)=>{const x=X0+(X1-X0)*ix/NX,W=wAt(x),zu=iz/NZ*2-1,z=zu*(W+1.6);const u=Math.min(1,Math.abs(z)/W),head=x<-4.4&&x>-11;
-    let y=hAt(x)*(head?Math.pow(Math.max(0,1-Math.pow(u,3.2)),.42):Math.pow(Math.max(0,1-Math.pow(u,2.1)),.6));
+    let y=hAt(x)*(head?Math.pow(Math.max(0,1-Math.pow(u,2.4)),.55):Math.pow(Math.max(0,1-Math.pow(u,2.1)),.6));
     y+=(head?.32:.22)*nsr(x,z,head?1.6:1)*Math.min(1,y/2);if(Math.abs(z)>W)y=0;return [x,Math.max(0,y),z]};
   const grid=[];for(let ix=0;ix<=NX;ix++){grid[ix]=[];for(let iz=0;iz<=NZ;iz++)grid[ix][iz]=P(ix,iz)}
   const colAt=(a,b,c)=>{const cx=(a[0]+b[0]+c[0])/3,cy=(a[1]+b[1]+c[1])/3,cz=(a[2]+b[2]+c[2])/3;const e1=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],e2=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[e1[1]*e2[2]-e1[2]*e2[1],e1[2]*e2[0]-e1[0]*e2[2],e1[0]*e2[1]-e1[1]*e2[0]],ln=Math.hypot(...n)||1,ny=Math.abs(n[1]/ln),nx=n[0]/ln*(n[1]<0?-1:1);
@@ -1233,10 +1259,12 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
     else if(cy>6&&cx<6)h=r>.3?0x7FA05C:0x6E9A52;
     else h=r>.45?0x56924B:(r<-.6?0x77B062:0x6AA757);
     if(cy<.12)h=0x5E9E50;cl.copy(C(h));return cl};
-  for(let ix=0;ix<NX;ix++)for(let iz=0;iz<NZ;iz++){const a=grid[ix][iz],b=grid[ix+1][iz],c=grid[ix+1][iz+1],d=grid[ix][iz+1];
-    [[a,c,b],[a,d,c]].forEach(t=>{if(t.every(v=>v[1]<=0))return;const k=colAt(...t);t.forEach(v=>{pos.push(...v);col.push(k.r,k.g,k.b)})})}
-  const mg0=new THREE.BufferGeometry();mg0.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));mg0.setAttribute('color',new THREE.Float32BufferAttribute(col,3));mg0.computeVertexNormals();
-  const vmat=Object.assign(new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.95,metalness:0,flatShading:true,emissive:C(0x4C5A44),emissiveIntensity:.45}),{envMapIntensity:.55});
+  // b3：網格共用頂點，令草坡平滑（減少垂直條紋）；顏色按頂點取樣，石頭部分仍是分面
+  const vid=[],idx=[];let nv=0;for(let ix=0;ix<=NX;ix++){vid[ix]=[];for(let iz=0;iz<=NZ;iz++){const v=grid[ix][iz];vid[ix][iz]=nv++;pos.push(...v)}}
+  for(let ix=0;ix<NX;ix++)for(let iz=0;iz<NZ;iz++){const a=grid[ix][iz],b=grid[ix+1][iz],c=grid[ix+1][iz+1],d=grid[ix][iz+1];if([a,b,c,d].every(v=>v[1]<=0))continue;idx.push(vid[ix][iz],vid[ix+1][iz+1],vid[ix+1][iz],vid[ix][iz],vid[ix][iz+1],vid[ix+1][iz+1])}
+  for(let ix=0;ix<=NX;ix++)for(let iz=0;iz<=NZ;iz++){const p0=grid[ix][iz],p1=grid[Math.min(NX,ix+1)][iz],p2=grid[ix][Math.min(NZ,iz+1)];const k=colAt(p0,p1[0]===p0[0]?grid[Math.max(0,ix-1)][iz]:p1,p2[2]===p0[2]?grid[ix][Math.max(0,iz-1)]:p2);col.push(k.r,k.g,k.b)}
+  const mg0=new THREE.BufferGeometry();mg0.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));mg0.setAttribute('color',new THREE.Float32BufferAttribute(col,3));mg0.setIndex(idx);mg0.computeVertexNormals();
+  const vmat=Object.assign(new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.95,metalness:0,flatShading:false,emissive:C(0x4C5A44),emissiveIntensity:.45}),{envMapIntensity:.55});
   const body=new THREE.Mesh(mg0,vmat);body.castShadow=true;body.receiveShadow=true;G.add(body);
   // 鼻端：突出的石塊（獅子嘴鼻），連下巴
   const snout=(m,sx,sy,sz,x,y,z,rz,det)=>{const g=new THREE.IcosahedronGeometry(1,det==null?1:det),p=g.attributes.position,key={};for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),k=vx.toFixed(3)+','+vy.toFixed(3)+','+vz.toFixed(3);if(!key[k])key[k]=1+(R()-.5)*.16;const f=key[k];p.setXYZ(i,vx*f*sx,vy*f*sy,vz*f*sz)}g.computeVertexNormals();const o=mesh(g,m,x,y,z,G);o.rotation.z=rz||0;o.castShadow=true;return o};
@@ -1246,6 +1274,11 @@ M3.lionRock = function(opts){ opts=opts||{}; const lod=opts.lod||'hi', L=LOD[lod
   snout(rockD,1.4,.95,1.3,-11.1,6.0*HS,0,.22);
   snout(rockD,1.3,.7,1.85,-9.4,9.15*HS,0,.05);
   if(hi){for(let i=0;i<7;i++){const x=-2+i*2.1+R()*.8,y=hAt(x);snout(R()>.5?rockD:rock,.5+R()*.5,.35+R()*.25,.6+R()*.5,x,y-.15,(R()-.5)*1.6,R()-.5,0)}}
+  // b3（Chai A01）：獅頭石面加幾塊凸出岩石，減少垂直拉伸感；山腳一圈自然灌木（一次繪製）
+  [[-9.0,0.9,1.7],[-9.6,-0.8,1.5],[-7.6,1.2,1.9],[-7.4,-1.3,1.6],[-10.4,0.2,1.2]].forEach(([x,z,sz],k)=>snout(k%2?rockD:rock,.9*sz,.55*sz,.8*sz,x,hAt(x)*.86,z*1.2,(R()-.5)*.4,0));
+  {const nB=hi?90:40,ig=new THREE.IcosahedronGeometry(1,0),im=new THREE.InstancedMesh(ig,mat('lrShrub',0x5C9A4C,{r:.95}),nB),m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e3=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();
+   for(let i=0;i<nB;i++){const x=X0+1.2+R()*(X1-X0-2.4),W=wAt(x),side=R()<.5?-1:1,z=side*(W+.3+R()*.9);const sz=.35+R()*.4;e3.set(R()*.4,R()*6.3,R()*.4);q.setFromEuler(e3);v.set(x,sz*.45,z);sc.set(sz*1.3,sz*.75,sz*1.2);m4.compose(v,q,sc);im.setMatrixAt(i,m4)}
+   im.castShadow=hi;im.receiveShadow=true;G.add(im)}
   // 合併幾何：樹、花叢、洋紫荊花瓣各合成一個網格（減少繪製次數）
   const ACC={},MT={};const dmy=new THREE.Object3D(),tmp=new THREE.Matrix4();
   const addG=(key,m,geo,mtx)=>{MT[key]=m;(ACC[key]=ACC[key]||[]).push(geo.clone().applyMatrix4(mtx))};
