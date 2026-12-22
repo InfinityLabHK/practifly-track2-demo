@@ -588,6 +588,55 @@ body.town .shtwo{display:flex!important;flex-direction:column;gap:8px}
 /* b3：小地圖卡通星盾；定位點在圖示之下 */
 body.ring #mm .mmi{z-index:3}body.ring #mmdot{z-index:1!important}
 .mmi[data-k=shield]{background:#fff;padding:1px}.mmi[data-k=shield] svg{width:100%!important;height:100%!important}
+/* ===== v2.0-b4 ===== */
+.item.mk .btn.cmpa{margin-top:4px;font-size:14px;min-height:36px;padding:4px 6px}
+.item.mk .btn.cmpa.on{background:#e6f5f1;border-color:#168781;color:#0B5B57}
+.cmp1bar{background:#fff6dc;border:1px solid #f0d58a;border-radius:10px;padding:8px 10px;margin:6px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#cmpov .cmpb.c21{width:min(96vw,640px);max-height:100%;overflow:auto}
+@media(max-width:700px){#cmpov{padding:8px}#cmpov .cmpc .ci4{max-width:104px}#cmpov .cmpb.c21{padding:10px}.cmpn{min-height:2.4em}}
+@media(max-height:760px){#cmpov .cmpc .ci4{max-width:120px}}
+body.town #cmpov,body.bg #cmpov{padding-top:calc(var(--hudh,60px) + 6px);align-items:flex-start}
+.cmp21{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.cmpc{display:flex;flex-direction:column;gap:4px;border:2px solid var(--line);border-radius:14px;padding:8px;background:#fff;min-width:0}
+.cmpc.on{border-color:#168781;background:#f2faf8}
+.cmpim{display:flex;justify-content:center}.cmpc .ci4{width:100%;max-width:170px;aspect-ratio:1/1;height:auto;object-fit:contain}
+.cmpn{text-align:center;min-height:2.6em;line-height:1.3;display:flex;align-items:center;justify-content:center}
+.cmprow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;border-top:1px dashed #dfe7e4;padding-top:3px;font-size:15px;min-height:1.9em}.cmprow b{white-space:nowrap;color:#0B5B57}.cmprow b.neg{color:var(--coral)}
+.cmpc .btn{width:100%;min-height:44px;white-space:normal;margin-top:auto}
+.cmpw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.chip{font:inherit;border:2px solid #d5e2e7;background:#fff;border-radius:999px;padding:6px 12px;min-height:40px;cursor:pointer;color:var(--ink)}.chip.on{border-color:#168781;background:#e6f5f1;font-weight:700}
+.cmpq{background:#f6f3ea;border-radius:12px;padding:8px 10px;margin:6px 0}.cmpq.res{background:#e6f5f1}.cmpq .pos{color:#0b6b63}.cmpq .neg{color:var(--coral)}.cmpq p{margin:4px 0}
+#cmpov .two2{display:grid;grid-template-columns:1fr 1fr}
+#cmpov .cmpf{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;position:static;background:none;box-shadow:none;padding:6px 0 0}
+.hs21{height:214px}
+.hs21 .hsw{position:relative;display:inline-block;height:184px;line-height:0;animation:h21up 1.1s 1.1s both;transform-origin:50% 100%}
+.hs21 .hsw .hsi{height:184px;width:auto;position:relative;animation:h21old 2.2s both}
+@keyframes h21old{0%,45%{filter:grayscale(.75) brightness(.78)}60%{filter:brightness(1.45)}100%{filter:none}}
+@keyframes h21up{0%{transform:scale(.86)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+.hs21 .win{position:absolute;top:28%;height:16.8%;width:17.6%;border-radius:3px;background:radial-gradient(circle,#FFF6C4 0,#FFD24A 75%);mix-blend-mode:screen;opacity:0;box-shadow:0 0 14px 6px #FFD24Aaa;animation:h21win .6s forwards}
+.hs21 .w1{left:20.8%;animation-delay:2.1s}.hs21 .w2{left:61.5%;height:8.6%;animation-delay:2.5s}
+@keyframes h21win{to{opacity:.9}}
+.hs21 .arcl{position:absolute;top:66%;height:27%;width:15.5%;border-radius:45% 45% 0 0;background:linear-gradient(#FFE9A8,#FFC963);opacity:0;animation:h21win .7s 2.3s forwards}
+.hs21 .a1{left:15.5%}.hs21 .a2{left:41.5%}.hs21 .a3{left:67%}
+.hs21 .gst{position:absolute;color:#F5C542;font-size:22px;line-height:1;text-shadow:0 0 8px #FFE9A0;opacity:0;animation:h21st 2.2s both}
+@keyframes h21st{0%{opacity:0;transform:translateY(14px) scale(.2) rotate(0)}30%{opacity:1;transform:translateY(0) scale(1.25) rotate(40deg)}70%{opacity:1;transform:translateY(-8px) scale(1)}100%{opacity:.85;transform:translateY(-14px) scale(.9) rotate(90deg)}}
+.hs21 .glow{animation-delay:1.6s}.hs21 .key{display:none}
+@media(prefers-reduced-motion:reduce){.hs21 *{animation-duration:.01s!important;animation-delay:0s!important}}
+.v3w.v21 .lk{font-size:12.5px;color:#8a5a1a}
+.v3w .self21 p{margin:3px 0}
+.v3w .cards5{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.v3w .c5{background:#eef6f5;border-radius:12px;padding:8px 10px;font-size:13.5px;line-height:1.5}.v3w .c5 b{display:block}.v3w .c5.na{background:#f5f2ea}
+.v3w.v21 .t2 td{padding:10px 9px}
+.v3w.v21 .t3 td:first-child{width:15%}.v3w.v21 .t3 td:nth-child(2){width:39%}
+.v3w.v21 .t5b td:first-child{width:9%}.v3w.v21 .t5b td:nth-child(2){width:43%}
+.v3w.v21 .t5 td:first-child{white-space:nowrap}
+.v3w .wbox{background:#fff;border:1px solid #cfe1e3}
+.v3w .r3{align-items:flex-start}.v3w .r3 svg{display:block}
+.tgate{max-width:210mm;margin:8px auto;background:#f3f1fa;border:1px solid #d9d2ea;border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.tgate.ok{background:#e6f5f1;border-color:#bfe0d8}
+.tgate input{font:inherit;padding:8px 10px;border:2px solid #b9b0d6;border-radius:10px;width:11em;letter-spacing:1px;text-transform:uppercase}.tgr{display:flex;gap:6px;align-items:center}
+@media print{.tgate{display:none!important}}
+@media(max-width:700px){.item.mk{display:grid;grid-template-columns:2fr 3fr;column-gap:4px}.item.mk>*{grid-column:1/-1}.item.mk>.btn{grid-column:auto;margin-top:2px;min-height:40px;padding:4px 2px}.item.mk>.btn:first-of-type:last-child{grid-column:1/-1}.item.mk>.btn.cmpa{font-size:13px;margin-top:2px}.card.mk3 p{margin:2px 0}.card.mk3 .muted{font-size:13px}}
+@media(max-width:700px){.cmp1bar{padding:4px 8px;flex-wrap:nowrap;font-size:14px;margin:2px 0}.cmp1bar .btn{min-height:36px;padding:2px 10px;flex:0 0 auto;margin-left:auto}.card.mk3{padding:8px 10px;margin:6px 0}}
+@keyframes c21pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}.cmpq.res .pos{display:inline-block;animation:c21pop .45s both}@media(prefers-reduced-motion:reduce){.cmpq.res .pos{animation:none}}
 </style></head><body>
 <canvas id="town" aria-hidden="true"></canvas><div id="hud" role="banner"></div><main id="app"></main><div id="townui" role="region" aria-label="小鎮操作"></div><button id="sheetT" class="btn sm alt" data-act="sheet" aria-label="收起或展開面板">收起／展開</button><div id="mm" aria-hidden="true"><img data-art="minimap" alt=""><i id="mmdot"></i></div><div id="adm"></div><div id="fx" aria-live="polite"></div>
 <script>
@@ -600,7 +649,7 @@ const DATA={"rules":"V1205-RC8-UI-DICE","jobs":[{"id":"J01","p":"A","s":"O","nam
 const T2S={"並": "并", "乾": "干", "亂": "乱", "佈": "布", "佔": "占", "併": "并", "來": "来", "係": "系", "倉": "仓", "個": "个", "們": "们", "側": "侧", "傘": "伞", "備": "备", "傳": "传", "傷": "伤", "傾": "倾", "僱": "雇", "價": "价", "儀": "仪", "優": "优", "儲": "储", "兌": "兑", "兒": "儿", "內": "内", "兩": "两", "冊": "册", "別": "别", "刪": "删", "則": "则", "剛": "刚", "創": "创", "劃": "划", "劇": "剧", "動": "动", "務": "务", "勞": "劳", "勵": "励", "匯": "汇", "區": "区", "協": "协", "卻": "却", "參": "参", "吳": "吴", "員": "员", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嘗": "尝", "嚨": "咙", "嚮": "向", "嚴": "严", "國": "国", "圍": "围", "園": "园", "圓": "圆", "圖": "图", "堅": "坚", "報": "报", "場": "场", "塊": "块", "塗": "涂", "壞": "坏", "夠": "够", "夢": "梦", "夥": "伙", "夾": "夹", "娛": "娱", "媽": "妈", "學": "学", "實": "实", "審": "审", "寫": "写", "寵": "宠", "寶": "宝", "將": "将", "專": "专", "尋": "寻", "對": "对", "導": "导", "屜": "屉", "層": "层", "屬": "属", "島": "岛", "師": "师", "帳": "帐", "帶": "带", "幣": "币", "幫": "帮", "幾": "几", "庫": "库", "廚": "厨", "廣": "广", "張": "张", "強": "强", "後": "后", "徑": "径", "從": "从", "復": "复", "愛": "爱", "態": "态", "慣": "惯", "慮": "虑", "慳": "悭", "憶": "忆", "應": "应", "戰": "战", "戲": "戏", "戶": "户", "捨": "舍", "捲": "卷", "掛": "挂", "揀": "拣", "換": "换", "損": "损", "搶": "抢", "摺": "折", "撐": "撑", "撥": "拨", "撿": "捡", "擁": "拥", "擇": "择", "擊": "击", "擋": "挡", "擔": "担", "據": "据", "擬": "拟", "擲": "掷", "擺": "摆", "攝": "摄", "攤": "摊", "數": "数", "斷": "断", "於": "于", "時": "时", "暢": "畅", "暫": "暂", "暱": "昵", "曆": "历", "書": "书", "會": "会", "東": "东", "條": "条", "棄": "弃", "棧": "栈", "業": "业", "構": "构", "樂": "乐", "樑": "梁", "樓": "楼", "標": "标", "樣": "样", "樹": "树", "橋": "桥", "機": "机", "橫": "横", "檔": "档", "檢": "检", "檻": "槛", "櫚": "榈", "欄": "栏", "權": "权", "歡": "欢", "歷": "历", "歸": "归", "氣": "气", "決": "决", "沒": "没", "況": "况", "淨": "净", "減": "减", "測": "测", "準": "准", "溫": "温", "滿": "满", "漁": "渔", "潤": "润", "濕": "湿", "濟": "济", "濱": "滨", "瀏": "浏", "灣": "湾", "為": "为", "無": "无", "熱": "热", "燈": "灯", "燒": "烧", "燙": "烫", "營": "营", "爍": "烁", "爐": "炉", "狀": "状", "獎": "奖", "獨": "独", "獲": "获", "獸": "兽", "現": "现", "環": "环", "產": "产", "畫": "画", "當": "当", "疇": "畴", "疊": "叠", "療": "疗", "發": "发", "盤": "盘", "確": "确", "碼": "码", "磚": "砖", "礎": "础", "礙": "碍", "禮": "礼", "稅": "税", "種": "种", "稱": "称", "積": "积", "穩": "稳", "穫": "获", "競": "竞", "筆": "笔", "節": "节", "範": "范", "築": "筑", "簡": "简", "簽": "签", "籌": "筹", "籠": "笼", "籤": "签", "粵": "粤", "糧": "粮", "紀": "纪", "約": "约", "紅": "红", "紋": "纹", "紙": "纸", "級": "级", "紮": "扎", "細": "细", "紹": "绍", "終": "终", "組": "组", "結": "结", "絡": "络", "給": "给", "統": "统", "經": "经", "綜": "综", "綠": "绿", "維": "维", "網": "网", "線": "线", "編": "编", "練": "练", "縮": "缩", "總": "总", "繞": "绕", "繪": "绘", "繹": "绎", "繼": "继", "續": "续", "義": "义", "習": "习", "聞": "闻", "聲": "声", "職": "职", "聽": "听", "腦": "脑", "腳": "脚", "腸": "肠", "膚": "肤", "臉": "脸", "與": "与", "興": "兴", "舉": "举", "舊": "旧", "舖": "铺", "華": "华", "萬": "万", "葉": "叶", "著": "着", "藍": "蓝", "藝": "艺", "蘿": "萝", "處": "处", "號": "号", "虧": "亏", "螢": "萤", "術": "术", "裏": "里", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "褲": "裤", "見": "见", "規": "规", "視": "视", "親": "亲", "覺": "觉", "覽": "览", "觀": "观", "訂": "订", "計": "计", "訊": "讯", "討": "讨", "託": "托", "記": "记", "設": "设", "訴": "诉", "診": "诊", "評": "评", "試": "试", "詩": "诗", "話": "话", "該": "该", "詳": "详", "誌": "志", "認": "认", "語": "语", "說": "说", "誰": "谁", "課": "课", "調": "调", "請": "请", "論": "论", "講": "讲", "謝": "谢", "謹": "谨", "證": "证", "識": "识", "議": "议", "護": "护", "讀": "读", "變": "变", "讓": "让", "負": "负", "財": "财", "貨": "货", "販": "贩", "責": "责", "貴": "贵", "買": "买", "貸": "贷", "費": "费", "貼": "贴", "資": "资", "賞": "赏", "賣": "卖", "質": "质", "賺": "赚", "購": "购", "賽": "赛", "贈": "赠", "跡": "迹", "車": "车", "軟": "软", "軸": "轴", "較": "较", "載": "载", "輔": "辅", "輕": "轻", "輛": "辆", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "辦": "办", "辭": "辞", "農": "农", "這": "这", "連": "连", "週": "周", "進": "进", "遊": "游", "運": "运", "過": "过", "達": "达", "遠": "远", "適": "适", "遲": "迟", "選": "选", "遺": "遗", "還": "还", "邊": "边", "邏": "逻", "郵": "邮", "鄰": "邻", "醫": "医", "釋": "释", "針": "针", "鈕": "钮", "鉛": "铅", "銀": "银", "銷": "销", "錄": "录", "錢": "钱", "錯": "错", "錶": "表", "鍵": "键", "鎖": "锁", "鎮": "镇", "鏈": "链", "鏡": "镜", "鐘": "钟", "長": "长", "門": "门", "閃": "闪", "閉": "闭", "開": "开", "閒": "闲", "間": "间", "閱": "阅", "闆": "板", "闊": "阔", "關": "关", "闡": "阐", "陰": "阴", "陳": "陈", "陸": "陆", "陽": "阳", "隊": "队", "階": "阶", "際": "际", "隨": "随", "險": "险", "隱": "隐", "雙": "双", "雞": "鸡", "離": "离", "難": "难", "電": "电", "靜": "静", "響": "响", "頁": "页", "頂": "顶", "項": "项", "順": "顺", "須": "须", "預": "预", "頒": "颁", "領": "领", "頭": "头", "頻": "频", "題": "题", "額": "额", "顏": "颜", "願": "愿", "類": "类", "顧": "顾", "顯": "显", "風": "风", "颱": "台", "飛": "飞", "飯": "饭", "飲": "饮", "飾": "饰", "餅": "饼", "養": "养", "餘": "余", "館": "馆", "饋": "馈", "馬": "马", "駁": "驳", "騎": "骑", "驗": "验", "驚": "惊", "驟": "骤", "體": "体", "鬆": "松", "魚": "鱼", "鳥": "鸟", "麵": "面", "麼": "么", "黃": "黄", "點": "点", "齊": "齐", "齒": "齿"};
 // ===== P2-21 總開關：發佈版改為 false，「原型」「測試值」「測試計法」字樣會一次過拿走（v0.9.3：已定名，數學題已審，不再有「暫名」「示範題・待審核」） =====
 const DRAFT_LABELS=false;
-const VER='v2.0-b3';
+const VER='v2.0-b4';
 const DR=(s,alt='')=>DRAFT_LABELS?s:alt;
 const GAME='港生活．講生活';
 const TITLE=()=>DRAFT_LABELS?`${GAME}｜原型 ${VER}`:GAME;
@@ -912,7 +961,7 @@ market(){const r=S.r,cat=mem.cat||CATS[0],tot=cartTotal(),left=S.cash-tot,p=prem
  // v1.0-rc9（V1205 第 1 點）：每格固定次序——圖片、兩行名稱、同一行「價錢｜快樂星」、底部按鈕；每頁 6 格
  const items=all.slice(pg*PP,pg*PP+PP).map(m=>{const inC=r.cart.includes(m.id),own=S.owned[m.id]&&!m.rep,cant=!inC&&(left<m.price||own);
   return `<div class="item mk ${inC?'sel':''}${J?' rd':''}">${I(m.id,'mi')}<div class="mkn"><b>${m.name}</b>${J?SAYT(`${m.name}，${m.price===0?'免費':m.price+' 星幣'}，快樂星 ${m.st} 粒`):''}</div><div class="mkr"><span class="mkp">${m.price===0?'<span class="tag g">免費</span>':$(m.price)+' 星幣'}</span><span class="mks" aria-label="快樂星 ${m.st} 粒">★×${m.st}</span></div>
-  <button class="btn sm ${inC?'alt':''}" aria-pressed="${inC}" data-act="cart" data-arg="${m.id}" ${cant?'disabled':''}>${own?'已擁有':inC?'取消':'選擇'}</button></div>`}).join('');
+  <button class="btn sm ${inC?'alt':''}" aria-pressed="${inC}" data-act="cart" data-arg="${m.id}" ${cant?'disabled':''}>${own?'已擁有':inC?'取消':'選擇'}</button>${cmpBtn(m)}</div>`}).join('');
  const pager=NP>1?`<div class="pgr" role="group" aria-label="換頁">${B('mpg','‹<span class="lg"> 上一頁</span>','sm alt',pg===0,String(pg-1)).replace('<button','<button aria-label="上一頁"')}<span class="pgn" aria-label="第 ${pg+1} 頁，共 ${NP} 頁">${pg+1}／${NP}</span>${B('mpg','<span class="lg">下一頁 </span>›','sm nx',pg>=NP-1,String(pg+1)).replace('<button','<button aria-label="下一頁"')}</div>`:'';
  const mb=mktBreak(r.cart),fu=mb.some(x=>x.m.price===0);const capN=`<p class="muted${J?' rd':''}">${mb.length?`這次會得到快樂星：${mb.map(x=>`${x.m.name} ${x.n?'+'+x.n:'0'}`).join('、')}；合共 <b>${ms}</b> 粒。`:'還沒有選貨品。'}免費活動每月最多計一項快樂星（本月${fu?'已用':'未用'}免費選擇）。${J?SAYB:''}</p>`;
  const budget=J?`<div class="card"><h3>我的錢</h3>${RDS(`我有 ${$(S.cash)} 星幣。${r.cart.length?`選了 ${r.cart.length} 樣，要 ${$(tot)} 星幣。買完剩下 ${$(left)} 星幣。`:'還沒有選東西。'}`)}<table class="rdcov"><tr><td>我有</td><td class="n">${$(S.cash)}</td></tr><tr><td>選了 ${r.cart.length} 樣</td><td class="n">${sg(-tot)}</td></tr><tr><th>買完剩下</th><th class="n">${$(left)}</th></tr></table>${capN}</div>`
@@ -1360,7 +1409,7 @@ function mktGeo(){const W=innerWidth,H=innerHeight,ring=document.body.classList.
  if(ring&&W>=900){pw=Math.max(600,Math.min(780,W*.54));avail=H-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hudh'))||58)-20-28}
  else if(ring){pw=W;const hh=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hudh'))||140;avail=Math.min(H*.84,H-hh-6)-28}
  else{pw=Math.min(W,1100)*(W>=1100?.6:1);avail=H-(window.__hudh||76)-40}
- const cw=Math.min(200,Math.floor((pw-36)/cols-10)),hdr=J?230:160,rows=Math.max(1,Math.min(2,Math.floor((avail-hdr)/(cw+132))));
+ let cw=Math.min(200,Math.floor((pw-36)/cols-10));const mkh=mob?142:204,hdr=(J?230:160)+(mob?235:96),rows=Math.max(1,Math.min(2,Math.floor((avail-hdr)/(cw+mkh-30))));cw=Math.max(88,Math.min(cw,Math.floor((avail-hdr)/rows)-mkh));
  return {cols,rows,pp:cols*rows,cw}}
 function mktPP(){const g=mktGeo();mem.mgeo=g;return g.pp}
 function mkZoom(img){const old=document.getElementById('mkzoom');if(old)old.remove();const src=img.currentSrc||img.src;if(!src)return;const it=img.closest('.item'),nm=it&&it.querySelector('.mkn b'),pr=it&&it.querySelector('.mkr');
@@ -1408,12 +1457,12 @@ const REL={kb:['知行合一','想得到，也做得到。'],k:['知道未做到
 const REFLO=['買東西前，看看買完還剩多少錢。','比較兩樣東西，再選適合自己的。','每月留一點錢，準備應急。','為想實現的夢想，每月留一點錢。','先看看星盾能幫甚麼，再決定買不買。'],REFLK=['B','S','E','G','R'];
 const REFLQ=[{q:'這次遊戲中，哪一件事你做得最好？',o:[...REFLO,'我還不確定']},
  {q:'下次再玩，你最想試試哪個做法？',o:[...REFLO]},
- {q:'你有多少信心分清「需要」和「想要」？',o:['未有信心','有少少','幾有信心','好有信心']}];
+ {q:'你有多少信心分清「需要」和「想要」？',o:['還沒有信心','有一點信心','頗有信心','很有信心']}];
 // 舊版題目（v2.0-b2 或之前的存檔按此解讀，不按新順序錯讀）
 const REFLQ_OLD=[{q:'這次遊戲中，你覺得自己最做得好的是？',o:['先付生活費','每月儲錢','買星盾做準備','完成夢想','用免費活動找快樂']},
  {q:'下次再玩，你最想改進哪一樣？',o:['先付生活費','每月儲錢','買星盾做準備','完成夢想','看清楚命運卡再決定']},
  {q:'你有多少信心分清「需要」和「想要」？',o:['未有信心','有少少','幾有信心','好有信心']}];
-const reflQ=()=>(S.refl&&S.refl.qv==='R2')?REFLQ:REFLQ_OLD;
+const reflQ=()=>(S.refl&&(S.refl.qv==='R2'||S.refl.qv==='R3'))?REFLQ:REFLQ_OLD;
 const c01=v=>Math.max(0,Math.min(1,v)),avg=a=>a.reduce((x,y)=>x+y,0)/a.length,cut=(t,n=28)=>{t=String(t||'');return t.length>n?t.slice(0,n)+'…':t};
 function fmbEval(){const F=finalize(),sc=F.sc,n=Math.max(1,sc.n||R()),H=S.hist.slice(0,n).filter(Boolean),N=Math.max(1,H.length),o=S.obs||{};
  const L=FQ4(),A=(S.fq40&&S.fq40.done&&S.fq40.ans)||[],answered=L.filter((q,i)=>A[i]!=null).length;
@@ -1527,7 +1576,7 @@ function learnSum(e){const H=e.H,o=S.obs||{},J=band()==='J',inc=H.map(h=>h.salar
 function D_TIE(e){return e.D.tie?'第二、三個範疇同樣突出，按遊戲決策較好的一項排先。':''}
 function refEcho(e,RF){const Q=reflQ(),map={'先付生活費':'B','每月儲錢':'E','買星盾做準備':'R','完成夢想':'G','用免費活動找快樂':'S'};REFLO.forEach((o,i)=>map[o]=REFLK[i]);const k=map[Q[0].o[RF[0]]],x=k&&e.D.find(d=>d.k===k);if(!x)return '';const l=flv(x.B);
  return l[2]>=3?`你覺得自己「${Q[0].o[RF[0]]}」做得好，遊戲紀錄也顯示「${x.d}」的行動達到「${l[1]}」。`:`你覺得自己「${Q[0].o[RF[0]]}」做得好；遊戲紀錄中「${x.d}」的行動是「${l[1]}」，下一局可以再留意。`}
-function reflView(){S.refl=S.refl||{ans:[],qv:'R2'};if(!S.refl.ans.length)S.refl.qv='R2';return mcq('體驗回饋','3 題，只用來寫你的報告，沒有對錯，不計分',reflQ(),S.refl.ans,S.qi||0,'ansrefl','')}
+function reflView(){S.refl=S.refl||{ans:[],qv:'R3'};if(!S.refl.ans.length)S.refl.qv='R3';return mcq('體驗回饋','3 題，只用來寫你的報告，沒有對錯，不計分',reflQ(),S.refl.ans,S.qi||0,'ansrefl','')}
 function reportView(){if(mem.oldrep)return null;const tools=mem.rs?`<div class="prtool"><span>清除後不能恢復。老師看過了嗎？</span>${B('reset2','確定清除，再玩一局')}${B('noreset','返回','alt')}</div>`:`<div class="prtool">${B('print','列印／存成 PDF')}${B('repjson','下載報告資料（平台連接用）','alt')}${B('oldrep','教師附錄：計分與課程連結','alt')}${B('reset','再玩一局','alt')}</div>`;
  return `${ADMIN?'<div class="note">管理員測試紀錄：這不是學生紀錄，只存在這部裝置的測試位置。</div>':''}${tools}${reportPages()}${tools}`}
 function exportReport(){try{const d=JSON.stringify(reportData(),null,1),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));a.download=`港生活講生活_報告資料_${String(S.sid||S.gameId||'').slice(-10)}.json`;document.body.appendChild(a);a.click();a.remove()}catch(e){}}
@@ -1603,7 +1652,7 @@ function score(input){
 return{keys,names,level,cost,maxClaim,observe,score}})();
 // ===== v2.0-b1：星盾 V2.2 × FMB 2.0 × 我的財商足跡 V3（Chai 20261216 交接包）=====
 // 規則來源：04_StarShield_V2.2、01_FMB2/fmb2.mjs（照搬運算）、05_財商足跡_V3、00_必須跟進_八項技術修正
-const SSV='SS-2.2',QBV='FQ40-SS2.2-20261216',FMBV='FMB-2.0-pilot',RPV='財商足跡V3-SS2.2';
+const SSV='SS-2.2',QBV='FQ40-SS2.2-20261216',FMBV='FMB-2.1-pilot',RPV='財商足跡V3-FMB2.1';
 const SS22={E16:-400,E17:-600,E18:-350,E19:-700,E20:-500,E21:-300,E22:-400,E23:-550,E24:-300,E25:-600,E26:-700,E27:-750,E28:-900,E29:-350,E30:-500,E31:-600,E32:-400,E33:-650,E34:-800,E35:-300,E36:-650,E47:-650,E48:-550,E49:-880,E50:-450,E52:-450,E53:-350,E55:-500,E57:-550,E60:-700};
 let AMT0=null;
 // 新局用 V2.2 卡價；舊存檔（沒有 ssv）照舊規則完成，不混用
@@ -1619,7 +1668,7 @@ function mvLog(x,force){const r=S.r;S.mv=S.mv||[];const kind=x>0?'d':'w',amt=Mat
  S.mv.push({id:S.gameId+'-mv'+(S.mv.length+1),r:S.round,kind,purpose:mvPurpose(x,force),amount:amt,pod:S.pod})}
 // ---------- FMB 2.0：直接使用 Chai 的 fmb2.mjs（原檔嵌入為 FMB2，算式一字不改）----------
 const FK=FMB2.keys,FNAMES=FMB2.names,flevel=FMB2.level,fscore=FMB2.score,fmaxClaim=FMB2.maxClaim;
-const FKN={B:'預算安排',S:'消費取捨',E:'應急儲備',G:'目標規劃',R:'風險準備'},FKD={B:'收支安排',S:'精明消費',E:'儲蓄應急',G:'夢想規劃',R:'風險保障'};
+const FKN={B:'收支安排',S:'消費取捨',E:'應急儲備',G:'目標規劃',R:'風險準備'},FKD={B:'收支安排',S:'精明消費',E:'儲蓄應急',G:'夢想規劃',R:'風險保障'};
 const FAVG=a=>a.length?a.reduce((s,t)=>s+t,0)/a.length:null;
 // ---------- 由本局紀錄組成 FMB 輸入（缺資料一律 null，不以 0 代替）----------
 function fmbAnswers(){const L=FQ4(),A=(S.fq40&&S.fq40.ans)||[],out={};const dk={'收支安排':'B','精明消費':'S','儲蓄應急':'E','夢想規劃':'G','風險保障':'R'};FK.forEach(k=>out[k]=[]);
@@ -1815,7 +1864,7 @@ function deckList(){const m=location.search.match(/[?&]deck=([A-Z0-9,]+)/);retur
 function deckFix(r){const D=deckList();if(!D)return;const id=D[S.round-1];if(!id||!byId(DATA.events,id))return;if(!r.offers.includes(id))r.offers[0]=id;r.deck=id}
 
 // ===== v2.0-b3：恢復 V3 報告設計（Chai「逐頁找不同」第 1–6 頁），保留 b2 教師核算；夢想流水；問卷／行為不足；反思對照 =====
-const V3OPV='C2';
+const V3OPV='C3';
 // ---------- 共用資料 ----------
 const ledR=(m,re)=>S.led.filter(l=>l.r===m&&re.test(l.key||'')).reduce((a,l)=>a+l.amt,0);
 const salM=m=>ledR(m,/-sal$/),livM=m=>-ledR(m,/-liv$/);
@@ -2170,9 +2219,416 @@ function adminUI(){const el=document.getElementById('adm');if(!el)return;if(!ADM
 
 // v1.0-rc6.1（H6-P1-1）：快速連按兩下時，第二下（0.45 秒內）不處理，免得落在新畫面同一位置的按鈕上，跳過星幣銀行、夢想燈塔或確認步驟
 let TAP0=0;
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.disabled)return;const a=b.dataset.act;if(!ACT[a]&&a!=='say')return;if(ev.isTrusted){const n=performance.now();if(n-TAP0<450)return;TAP0=n}if(a==='say'){speak(b.dataset.t||readEl(b.closest('.rd')));return}if(a!=='reset')mem.rs=0;ACT[a](b.dataset.arg);render();if(!['cart','dep','wd','wdc','cat','att','dd','dpc','fsel','shieldc','lang','enter','leave','av','flat','chat','jump','mode','ar','print','rounds','grade','vh','adm','noanim','mpg','dpg','stab','bz','hinfo','fxok','tipx','dleave','dskip','dice','toastx','sfx','ctlok','deck','repjson','cmpp','cmpn','cmpq','cmpk','cmpx','cmpo'].includes(a))window.scrollTo(0,0)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.disabled)return;const a=b.dataset.act;if(!ACT[a]&&a!=='say')return;if(ev.isTrusted){const n=performance.now();if(n-TAP0<450)return;TAP0=n}if(a==='say'){speak(b.dataset.t||readEl(b.closest('.rd')));return}if(a!=='reset')mem.rs=0;ACT[a](b.dataset.arg);render();if(!['cart','dep','wd','wdc','cat','att','dd','dpc','fsel','shieldc','lang','enter','leave','av','flat','chat','jump','mode','ar','print','rounds','grade','vh','adm','noanim','mpg','dpg','stab','bz','hinfo','fxok','tipx','dleave','dskip','dice','toastx','sfx','ctlok','deck','repjson','cmpp','cmpn','cmpq','cmpk','cmpx','cmpo','cmpadd','cmpgo','cmpw','tcode','tlock'].includes(a))window.scrollTo(0,0)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&FX.q.length){fxNext()}});
 document.addEventListener('input',ev=>{const t=ev.target;if(!S||(t.id!=='nick'&&t.id!=='sid'))return;const v=clIn(t.value);if(t.id==='nick')S.nick=v;else S.sid=v;save()});
+
+// ===== v2.0-b4：Chai 20261221「b3 驗收補充／FMB 2.1」=====
+// 規格來源：00_給Scarlett_先讀、02_實作/01_操作與報告要求（A01–A10）、02_實作/FMB2.1_CHAI.html、01_正式版式樣本。
+// 不變：四星計法、四級薪金、夢想價目、星盾 V2.2。
+// ---------- FMB 2.1：五域十指標（缺值一律 null，不補零）----------
+const FMB21=(()=>{
+ const keys=['B','S','E','G','R'];
+ const names={BS:'精打細算家',BE:'穩健管家',BG:'目標規劃師',BR:'謹慎領航員',SE:'精明儲蓄家',SG:'精明圓夢家',SR:'精明守護者',EG:'夢想儲蓄家',ER:'安心守護者',GR:'穩步追夢人',BA:'均衡理財家',XX:'探索中'};
+ const avg=a=>a.length?a.reduce((s,t)=>s+t,0)/a.length:null;
+ const valid=x=>Number.isFinite(x)&&x>=0,unit=x=>Math.max(0,Math.min(1,x)),eq=(a,b)=>Math.abs(a-b)<1e-9,ge=(x,t)=>x>t||eq(x,t);
+ const level=x=>x==null?null:ge(x,3.4)?'突出':ge(x,2.5)?'穩定':ge(x,1.5)?'發展中':'起步';
+ const cost=FMB2.cost;
+ const ratio=(v,g)=>valid(v)&&valid(g)&&g>0?unit(v/g):null;
+ const b01=x=>x===0||x===1?x:(typeof x==='boolean'?Number(x):null);
+ function observe(m){const liq=valid(m.liquid)&&typeof m.shield==='boolean';return{
+  B:[b01(m.b1),b01(m.b2)],
+  S:[b01(m.s1),b01(m.s2)],
+  E:[ratio(m.saved,m.savePlan),ratio(m.buffer,450)],
+  G:[b01(m.feasible),ratio(m.funded,m.target)],
+  R:[liq?Number(m.liquid>=cost(500,m.shield,true).self):null,liq?Number(m.liquid>=230):null]}}
+ function evaluate(input){const {months,answers,complete,rounds}=input;
+  if(!Number.isInteger(rounds)||rounds<1||!Array.isArray(months)||months.some(m=>!Number.isInteger(m.m)||m.m<1||m.m>rounds)||new Set(months.map(x=>x.m)).size!==months.length)throw Error('month key');
+  const obs=months.map(observe);let total=0;
+  const rows=keys.map(k=>{const q=answers?.[k]??['M','M'];
+   if(!Array.isArray(q)||q.length!==2||!q.every(t=>['Y','N','U','M'].includes(t)))throw Error(k+' answer');
+   const n=q.filter(t=>t==='Y'||t==='N').length;total+=n;
+   const ok=q.filter(t=>t==='Y').length,K=n?4*ok/n:null;
+   const samples=[0,1].map(i=>obs.map(x=>x[k][i]).filter(x=>x!==null));
+   const rates=samples.map(avg),counts=samples.map(t=>t.length);
+   const A=counts.every(x=>x>=2)?2*(rates[0]+rates[1]):null;
+   const C=n===2&&A!=null?(K+A)/2:null;
+   const eligible=C!=null&&ok>=1&&ge(A,2.5)&&ge(C,2.5);
+   const relation=(A==null||n<2)?null:ok===2?(ge(A,2.5)?'明白也做到':'明白方法，還可實踐'):(ge(A,2.5)?'已有行動，可再了解原因':'一起試一小步');
+   return {k,q,n,ok,K,A,C,counts,rates,eligible,relation,level:level(C)}});
+  const rank=rows.filter(x=>x.eligible).sort((a,b)=>b.C-a.C||keys.indexOf(a.k)-keys.indexOf(b.k));
+  let code='XX',reason='支持範疇不足',tie=[],single=null;
+  if(!complete||rounds!==months.length)reason='本局未完成';
+  else if(total<8||rows.some(x=>x.n===0))reason='明確答案不足';
+  else if(rank.length===5&&rank[0].C-rank[4].C<.8-1e-9){code='BA';reason='五域均有支持且接近'}
+  else if(rank.length>2&&eq(rank[1].C,rank[2].C)){tie=rank.filter(x=>eq(x.C,rank[1].C)).map(x=>x.k);reason='分界並列'}
+  else if(rank.length>=2){code=keys.filter(k=>rank.slice(0,2).some(x=>x.k===k)).join('');reason='兩域有支持'}
+  else if(rank.length===1){single=rank[0].k;reason='只有一域有支持'}
+  return {version:'FMB-2.1-pilot',rows,total,code,reason,tie,single,top:rank.map(x=>x.k)}}
+ function score(input){const out=evaluate(input),changes=[];
+  for(const k of keys)for(let i=0;i<2;i++){const t=input.answers?.[k]?.[i];if(t!=='Y'&&t!=='N')continue;
+   const q=input.answers[k].slice();q[i]=t==='Y'?'N':'Y';
+   const alt=evaluate({...input,answers:{...input.answers,[k]:q}});
+   if(alt.code!==out.code||alt.single!==out.single||alt.tie.join()!==out.tie.join())changes.push(k+(i+1))}
+  return {...out,changes,display:out.code==='XX'?'本局觀察':changes.length?'本局傾向':names[out.code]}}
+ return {keys,names,level,cost,observe,evaluate,score,ge}})();
+
+// ---------- 決策當刻紀錄（A07、A08）：B1／B2／S1／S2／G1／G2 ----------
+const EAR21=()=>S.goal&&!S.goal.done?Math.max(0,Math.min(S.goal.fund||0,S.goal.D)):0;
+function b2Sample(kind,commit,cash0,ref){const f=FM(),n=(f.b2s||[]).length+1,ok=S.cash>=commit?1:0;
+ f.b2s=(f.b2s||[]).concat([{id:`${S.gameId}-r${S.round}-b2-${n}`,kind,commit,cashBefore:cash0,cashAfter:S.cash,ok,ref:ref||null}]);f.b2=f.b2s.every(x=>x.ok)?1:0}
+// G1：總缺口 ≤ 當月自由餘款＋未來各月（固定薪金−固定生活費）；不假設小店賺錢或抽好卡
+function g1Snap(){const g=S.goal,f=FM();if(!g||g.done||f.g1!=null||S.done.includes(g.id))return;
+ const n=Math.max(1,R()-S.round+1),owe=Math.max(0,g.D-EAR21()),fc=freeCash();
+ const pay=(S.wage||0)+(S.done.includes('D15')?CFG.phdPlus:0),liv=S.done.includes('D16')?Math.max(CFG.livingMin,CFG.living-CFG.houseCut):CFG.living;
+ const future=(n-1)*Math.max(0,pay-liv);f.g1=owe<=fc+future?1:0;f.g1rec={goal:g.id,owe,free:fc,future,monthsLeft:n}}
+function cmpS2(e){if(!e.purpose||e.purpose==='other'||!e.pick||e.pick==='none'||!e.bought)return null;
+ if(e.purpose==='save'){if(e.pa===e.pb)return null;return e.pick===(e.pa<e.pb?e.a:e.b)?1:0}
+ if(e.purpose==='star'){if(e.sa===e.sb)return null;return e.pick===(e.sa>e.sb?e.a:e.b)?1:0}return null}
+function cmpSettle(pre){const f=FM();(S.cmpLog||[]).filter(e=>e.r===S.round).forEach(e=>{e.bought=!!(e.pick&&e.pick!=='none'&&pre.cart.includes(e.pick));e.cashAfter=S.cash;e.commitBefore=pre.ear;e.commitAfter=goalFund();e.goal=pre.goal;
+  const v=cmpS2(e);e.s2=v;if(v!=null&&f.s2==null){f.s2=v;f.s2rec={id:e.id,purpose:e.purpose,pick:e.pick}}})}
+(function(){const _buy=ACT.buy,_shield=ACT.shield,_dpay=ACT.dpay,_gset=ACT.gset;
+ ACT.buy=function(a){const r=S.r;if(S.screen!=='market'||!r||r.bought)return _buy.call(this,a);
+  const pre={cash:S.cash,ear:EAR21(),goal:S.goal&&!S.goal.done?S.goal.id:null,cart:r.cart.slice()};
+  _buy.call(this,a);if(!r.bought)return;mem.cmp=null;mem.cmp1=null;
+  const f=FM();f.b1=S.cash-pre.ear>=0?1:0;f.b1rec={cashBefore:pre.cash,spent:r.spent||0,cashAfter:S.cash,commit:pre.ear,goal:pre.goal};
+  cmpSettle(pre);g1Snap()};
+ ACT.shield=function(a){const r=S.r;if(S.screen!=='shield'||!r||r.shield!=null)return _shield.call(this,a);
+  const c=EAR21(),c0=S.cash;_shield.call(this,a);if(r.shield===true&&c>0)b2Sample('shield',c,c0,null)};
+ ACT.dpay=function(a){const d=byId(DATA.dreams,a||mem.dd),was=!!(d&&S.done.includes(d.id)),g=S.goal,same=!!(g&&!g.done&&d&&g.id===d.id),c=EAR21(),c0=S.cash;
+  if(d&&d.id==='D16'&&!was){try{TOWN.houseBurst=performance.now()}catch(e){}}
+  _dpay.call(this,a);if(d&&!was&&S.done.includes(d.id)&&!same&&c>0)b2Sample('dream',c,c0,d.id)};
+ ACT.gset=function(a){_gset.call(this,a);g1Snap()};
+ const _fc=fmClose;fmClose=function(){_fc.apply(this,arguments);const f=FM(),g=S.goal;
+  if(g&&!g.done&&g.paidR!==S.round){const j=S.round-g.set+1;f.target=Math.min(g.D,g.P0+(g.D-g.P0)*j/g.n0);const L=S.goalLog&&S.goalLog[S.goalLog.length-1];if(L&&L.r===S.round&&L.id===g.id)L.target=f.target}}})();
+
+// 舊存檔（b3 或之前）沒有 B1 快照：按流水回推「市集後現金 − 當時仍有效的夢想預留」；B2、S2 不回推
+function legacyB1(m){if(!S.led||!S.led.length)return null;let bal=S.open0||0,last=null,any=false;
+ for(const l of S.led){bal+=l.amt;if(l.r===m&&/-(mkt-\d+|liv)$/.test(l.key||'')){last=bal;any=true}}
+ if(!any)return null;let ear=0;for(const id of Object.keys(S.dflow||{})){const x=(S.dflow[id]||[]).find(z=>z.r===m);if(x)ear+=x.open||0}
+ return last-ear>=0?1:0}
+function fmbMonths(){const n=R(),out=[];for(let m=1;m<=n;m++){const f=(S.fmm||{})[m]||{},h=S.hist[m-1];if(!h)continue;
+ const legacy=f.b1==null&&f.b1rec==null;
+ out.push({m,b1:f.b1??(legacy?legacyB1(m):null),b1src:f.b1!=null?'snap':(legacy?'ledger':null),b2:f.b2??null,
+  s1:f.s1??(f.trade==null?null:Number(!!f.trade)),s2:f.s2??null,
+  saved:f.savePlan==null?null:(f.saved??0),savePlan:f.savePlan??null,buffer:f.buffer??null,
+  funded:f.funded??null,target:f.target??null,feasible:f.g1??(f.feasible==null?null:Number(!!f.feasible)),
+  liquid:f.liquid??null,shield:typeof f.shield==='boolean'?f.shield:null,cover:h.cover||0})}return out}
+function fmbEvidence(r,months){const why=[];const has={B:months.some(m=>m.b1!=null||m.b2!=null),S:months.some(m=>m.s1!=null||m.s2!=null),E:months.some(m=>(m.saved||0)>0)||months.some(m=>(m.buffer||0)>0),G:!!(S.goalLog&&S.goalLog.length),R:months.some(m=>m.shield!=null)};
+ const ks=r.code&&r.code!=='XX'&&r.code!=='BA'?r.code.split(''):r.single?[r.single]:[];
+ ks.forEach(k=>{if(!has[k])why.push(FKN[k]+'沒有相應紀錄')});
+ if(ks.includes('E')){const neg=S.hist.filter(h=>h&&h.W<0).length;if(neg)why.push(`有 ${neg} 個月淨額為負`)}
+ return{ok:!why.length,why,has}}
+function fmbCompute(){const months=fmbMonths(),team=S.mode==='team';
+ const input={complete:!!S.final||S.round>=R()&&S.hist.length>=R(),rounds:R(),answers:team?{B:['M','M'],S:['M','M'],E:['M','M'],G:['M','M'],R:['M','M']}:fmbAnswers(),months};
+ const r=FMB21.score(input);r.input=input;r.evid=fmbEvidence(r,months);if((r.code!=='XX'||r.single)&&!r.evid.ok){r.display='本局觀察';r.hidden=r.evid.why}
+ r.legacy=months.some(m=>m.b1src==='ledger');return r}
+// A05：同一局 JSON、畫面及兩版 PDF 使用同一份鎖定結果
+function fmbRun(){const fin=!!S.final&&S.screen==='report';
+ if(fin&&S.fmbLock&&S.fmbLock.v===FMBV)return S.fmbLock.r;
+ const r=fmbCompute();if(fin){S.fmbLock={v:FMBV,game:VER,at:new Date().toISOString(),r};try{save()}catch(e){}}return r}
+
+// ---------- A01：心願市集——直接選購、雙商品比較、自選小挑戰三者分開 ----------
+function cmpBtn(m){const r=S.r;if(!r||r.bought)return'';const own=S.owned[m.id]&&!m.rep,on=mem.cmp1===m.id;
+ return `<button class="btn sm alt cmpa${on?' on':''}" data-act="cmpadd" data-arg="${m.id}" aria-pressed="${on}" ${own?'disabled':''}>${on?'取消比較':'＋加入比較'}</button>`}
+function cmpEntry(a,b){S.cmpLog=S.cmpLog||[];const key=[a,b].sort().join('|');let e=S.cmpLog.find(x=>x.r===S.round&&x.key===key);if(e)return e;
+ const A=byId(DATA.market,a),Bm=byId(DATA.market,b),n=S.cmpLog.filter(x=>x.r===S.round).length+1;
+ e={id:`${S.gameId}-r${S.round}-cmp${n}`,r:S.round,key,a,b,pa:A.price,pb:Bm.price,sa:A.st,sb:Bm.st,diff:Math.abs(A.price-Bm.price),purpose:null,chal:null,open:null,revealed:false,pick:null,bought:null};S.cmpLog.push(e);return e}
+const cmpCur=()=>mem.cmp&&(S.cmpLog||[]).find(x=>x.id===mem.cmp.id);
+const cmpBase=e=>S.cash-S.r.cart.filter(id=>id!==e.a&&id!==e.b).reduce((s,id)=>s+byId(DATA.market,id).price,0);
+function cmpSay(e){const A=byId(DATA.market,e.a),Bm=byId(DATA.market,e.b),d=e.diff;
+ if(d===0&&e.sa===e.sb)return '兩件的價錢和快樂星都一樣。';
+ if(d===0){const m=e.sa>e.sb?A:Bm;return `價錢一樣，「${m.name}」多 ${Math.abs(e.sa-e.sb)} 粒快樂星。`}
+ const hi=e.pa>e.pb?A:Bm,lo=e.pa>e.pb?Bm:A,ds=hi.st-lo.st;
+ return ds>0?`多付 ${$(d)} 星幣，可以多獲得 ${ds} 粒快樂星。`:ds===0?`多付 ${$(d)} 星幣，快樂星同樣是 ${hi.st} 粒。`:`多付 ${$(d)} 星幣，快樂星反而少 ${-ds} 粒。`}
+// 四學階小挑戰：低小比價錢、高小計差價（客觀題，可計 S1）；初中、高中是開放式思考（不計 S1），另設自選客觀題
+function cmpChal(e,obj){const b=band()||'S',A=byId(DATA.market,e.a),Bm=byId(DATA.market,e.b),d=e.diff,hi=e.pa>=e.pb?A:Bm,lo=e.pa>=e.pb?Bm:A,ds=hi.st-lo.st;
+ const rot=arr=>{const k=Math.floor(rng(S.gameId+'|cmp|'+e.id)()*arr.length);return arr.slice(k).concat(arr.slice(0,k))};
+ const nums=(c,cand)=>{const u=[c];cand.forEach(v=>{v=Math.round(v);if(u.length<3&&v>=0&&!u.includes(v))u.push(v)});let x=c+10;while(u.length<3){if(!u.includes(x))u.push(x);x+=10}return rot(u).map(v=>[String(v),`${$(v)} 星幣`])};
+ const diffQ=()=>({id:'diff',type:'obj',q:'這兩件相差多少星幣？',opts:nums(d,[e.pa+e.pb,d+50,d+20,d-20,d+100]),correct:String(d),right:`${$(d)} 星幣`});
+ if(b==='J')return{id:'cheaper',type:'obj',q:'哪一件比較便宜？',opts:[[e.a,A.name],[e.b,Bm.name],['same','價錢一樣']],correct:e.pa===e.pb?'same':(e.pa<e.pb?e.a:e.b),right:e.pa===e.pb?'價錢一樣':`「${lo.name}」`};
+ if(b==='S')return diffQ();
+ if(!obj){if(b==='JS')return{id:'worth',type:'open',q:d>0&&ds>0?`多付 ${$(d)} 星幣，可以多得 ${ds} 粒快樂星。你覺得值得嗎？`:'這兩件之中，你會怎樣取捨？',opts:[['yes','值得'],['no','不值得'],['plan','要看我這個月的計劃']]};
+  return{id:'impact',type:'open',q:'如果選較貴的一件，對你的夢想預留和應急錢有甚麼影響？',opts:[['dream','夢想可能要遲一點實現'],['buffer','可能要動用應急錢'],['fine','影響不大，仍在計劃之內'],['unsure','我還未想清楚']]}}
+ if(b==='JS'&&d>0&&ds>0&&d%ds===0){const u=d/ds;return{id:'unit',type:'obj',q:'每多 1 粒快樂星，要多付多少星幣？',opts:nums(u,[d,u+10,u-5,d*2,u+20]),correct:String(u),right:`${$(u)} 星幣`}}
+ if(b==='SS'){const left=cmpBase(e)-hi.price-goalFund();if(left>=0&&d>0)return{id:'left',type:'obj',q:'買較貴的一件後，扣除已為夢想預留的星幣，還剩多少可以動用？',opts:nums(left,[left+d,left-d,left+goalFund()||left+50,left+100,left+20]),correct:String(left),right:`${$(left)} 星幣`}}
+ return diffQ()}
+function cmpView(){const c=mem.cmp,e=cmpCur();if(!c||!e)return'';const J=band()==='J',b=band()||'S',A=byId(DATA.market,e.a),Bm=byId(DATA.market,e.b),base=cmpBase(e),r=S.r;
+ const col=m=>{const left=base-m.price,can=left>=0&&(m.rep||!S.owned[m.id]),inC=r.cart.includes(m.id);
+  return `<div class="cmpc${e.pick===m.id?' on':''}"><div class="cmpim">${I(m.id,'ci4')}</div><b class="cmpn">${m.name}</b>
+  <div class="cmprow"><span>價錢</span><b>${m.price===0?'免費':$(m.price)+' 星幣'}</b></div><div class="cmprow"><span>快樂星</span><b>★×${m.st}</b></div><div class="cmprow"><span>${J?'買完還剩':'購買後餘額'}</span><b class="${left<0?'neg':''}">${$(left)}</b></div>
+  ${B('cmpk',inC?'保留這件':'選這件','sm',!can,m.id)}</div>`};
+ const pur=`<div class="cmpw" role="group" aria-label="比較目的"><span class="rd">${J?'這次我想：':'這次比較，我最想：'}</span>${[['save','我想留下更多星幣'],['star','我想得到更多快樂星'],['other','我有其他考慮']].map(([k,t])=>`<button class="chip${e.purpose===k?' on':''}" aria-pressed="${e.purpose===k}" data-act="cmpw" data-arg="${k}">${t}</button>`).join('')}<span class="muted">（可以不選）</span></div>`;
+ let mid='';
+ if(c.step==='gate')mid=`<div class="cmpq"><p class="rd">想先做個小挑戰，還是直接看結果？兩樣都可以。${SAYB}</p><div class="tabs pick two2">${B('cmpgo','小挑戰','alt','','chal')}${B('cmpgo','直接看結果','alt','','res')}</div></div>`;
+ else if(c.step==='chal'||c.step==='obj'){const ch=cmpChal(e,c.step==='obj');
+  mid=`<div class="cmpq"><p class="rd"><b>${ch.type==='open'?'想一想':'小挑戰'}</b>　${ch.q}${SAYB}</p><div class="tabs pick">${ch.opts.map(([v,t])=>B('cmpq',t,'alt','',v)).join('')}</div>
+  <p class="muted">${ch.type==='open'?'沒有標準答案，選你真正的想法。':e.revealed?'這一組已看過結果，這次只當練習，不計入紀錄。':'答完才會顯示結果。'}</p>
+  <div class="tabs pick">${ch.type==='open'&&(b==='JS'||b==='SS')?B('cmpgo','想試計算題','sm alt','','obj'):''}${B('cmpgo','不答了，直接看結果','sm alt','','res')}</div></div>`}
+ else{const fb=c.fb?`<b class="${c.fb.ok?'pos':'neg'}">${c.fb.ok?'答對了！':`正確答案是 ${c.fb.right}。`}</b>　`:'';
+  mid=`<div class="cmpq res" aria-live="polite"><p class="rd">${fb}${cmpSay(e)}${SAYB}</p>${e.revealed&&!e.chal&&!c.fb?`<div class="tabs pick">${B('cmpgo','試試小挑戰（只當練習）','sm alt','','chal')}</div>`:''}</div>`}
+ return `<div id="cmpov" role="dialog" aria-modal="true" aria-label="比一比"><div class="cmpb c21"><h3>比一比</h3><div class="cmp21">${col(A)}${col(Bm)}</div>${pur}${mid}<div class="foot cmpf">${B('cmpk','兩件都不選','alt','','none')}${B('cmpx','關閉','alt')}</div></div></div>`}
+function marketCard(){const r=S.r,J=band()==='J',tot=cartTotal(),c1=mem.cmp1&&byId(DATA.market,mem.cmp1),n=(S.cmpLog||[]).filter(x=>x.r===S.round).length;
+ return `<div class="card mk3"><p class="rd">${r.cart.length?`已選 ${$(tot)} 星幣，買完後還剩 <b>${$(Math.max(0,S.cash-tot))}</b> 星幣${goalFund()?`（其中 ${$(goalFund())} 已為夢想預留）`:''}。`:`你現在有 ${$(S.cash)} 星幣${goalFund()?`，其中 ${$(goalFund())} 已為夢想預留`:''}。`}${SAYB}</p>
+ ${c1?`<p class="cmp1bar" role="status">已選「<b>${c1.name}</b>」，再選一件比較。${B('cmpadd','取消','sm alt','',c1.id)}</p>`:`<p class="muted">${innerWidth<700?'想比較，就在兩件商品按「＋加入比較」。':J?'可以直接按「選擇」。想比一比，就在兩樣東西按「＋加入比較」。':'可以直接按「選擇」購物；想比較，就在兩件商品按「＋加入比較」。'}${n?`（本月已比較 ${n} 次）`:''}</p>`}</div>`}
+Object.assign(ACT,{
+ cmpadd(a){const r=S.r,m=byId(DATA.market,a);if(S.screen!=='market'||!r||r.bought||!m)return;if(S.owned[a]&&!m.rep)return;
+  if(mem.cmp1===a){mem.cmp1=null;return}if(!mem.cmp1){mem.cmp1=a;return}
+  const e=cmpEntry(mem.cmp1,a);mem.cmp={id:e.id,step:e.revealed?'res':'gate',fb:null};mem.cmp1=null},
+ cmpo(){},cmpp(){},
+ cmpx(){mem.cmp=null},
+ cmpgo(a){const c=mem.cmp,e=cmpCur();if(!c||!e)return;if(a==='res'){e.revealed=true;c.step='res'}else if(a==='chal'||a==='obj'){c.step=a;c.fb=null}},
+ cmpq(a){const c=mem.cmp,e=cmpCur();if(!c||!e||(c.step!=='chal'&&c.step!=='obj'))return;const ch=cmpChal(e,c.step==='obj'),f=FM();
+  if(ch.type==='open'){if(!e.open)e.open={q:ch.id,ans:String(a)};e.revealed=true;c.fb=null;c.step='res';return}
+  if(!ch.opts.some(o=>o[0]===String(a)))return;const ok=String(a)===ch.correct?1:0,counted=!e.revealed&&!e.chal&&f.s1==null;
+  if(!e.chal)e.chal={type:ch.id,ans:String(a),ok,counted,revealedBefore:!!e.revealed};
+  if(counted){f.s1=ok;f.s1rec={id:e.id,type:ch.id,ans:String(a),ok}}
+  c.fb={ok:!!ok,right:ch.right};e.revealed=true;c.step='res'},
+ cmpw(a){const e=cmpCur();if(!e||e.pick||!['save','star','other'].includes(a))return;e.purpose=e.purpose===a?null:a},
+ cmpk(a){const e=cmpCur(),r=S.r,f=FM();if(!e||r.bought)return;if(a!=='none'&&a!==e.a&&a!==e.b)return;e.pick=a;
+  if(a!=='none'&&!r.cart.includes(a)){const m=byId(DATA.market,a);if(S.cash-cartTotal()>=m.price&&(m.rep||!S.owned[a]))r.cart.push(a)}
+  f.cmp=`${byId(DATA.market,e.a).name} 與 ${byId(DATA.market,e.b).name}`;mem.cmp=null}});
+
+// ---------- A03：港島小屋——首次升級：原屋升級、窗戶亮燈、金色星光；可略過；重載不重播 ----------
+function fxHouse(){S.houseFx=S.round;try{TOWN.houseBurst=performance.now()}catch(e){}
+ const st=[[8,62,0],[18,30,.25],[30,12,.5],[46,6,.15],[62,10,.6],[76,24,.35],[90,52,.1],[84,76,.7],[12,82,.45],[50,24,.8],[38,40,.55],[68,44,.3]];
+ fxShow({k:'house',snd:'good',title:'港島小屋升級了！',ms:5600,
+  scene:`<div class="hsc hs21" aria-hidden="true"><span class="glow"></span><span class="hsw"><span class="arcl a1"></span><span class="arcl a2"></span><span class="arcl a3"></span>${I('f_home','hsi')}<span class="win w1"></span><span class="win w2"></span></span>${I('p_花圃','fl l')}${I('p_花圃','fl r')}${st.map((p,i)=>`<span class="gst" style="left:${p[0]}%;top:${p[1]}%;animation-delay:${(2.7+p[2]).toFixed(2)}s">✦</span>`).join('')}<span class="hfly">${SVH}</span></div>`,
+  body:`<p class="rd">小屋換上新屋頂，窗戶亮起了燈。${houseTxt()}${SAYB}</p>`})}
+(function(){if(typeof setHouseRing!=='function')return;const _sr=setHouseRing;setHouseRing=function(){const was=!!TOWN.houseUp;_sr.apply(this,arguments);
+  try{if(!was&&TOWN.houseUp&&TOWN.houseBurst&&performance.now()-TOWN.houseBurst<9000)houseBurst3D()}catch(e){}}})();
+function houseBurst3D(){const L=LOCS.home,g=L&&L.g;if(!g||!window.THREE)return;const t0=performance.now()/1000;
+ const mats=[];g.traverse(o=>{const m=o.material;if(m&&m.emissive&&m.emissiveIntensity>0&&!mats.some(x=>x.m===m))mats.push({m,v:m.emissiveIntensity})});
+ const cv=document.createElement('canvas');cv.width=cv.height=64;const cx=cv.getContext('2d');cx.translate(32,32);cx.fillStyle='#FFD766';cx.shadowColor='#FFF1B0';cx.shadowBlur=10;cx.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4,r=k%2?7:26;cx[k?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}cx.closePath();cx.fill();
+ const tex=new THREE.CanvasTexture(cv),grp=new THREE.Group(),top=g.userData.top||10,sp=[];
+ for(let i=0;i<16;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:0xFFC93C,transparent:true,depthWrite:false,depthTest:false,opacity:0}));s.userData={x:-6.8+13.6*((i*7)%16)/15,z:3.6+(i%3)*.9,y0:.8+((i*2.3)%9.5),ph:i*.37};s.scale.setScalar(1.3+(i%3)*.45);s.renderOrder=20;grp.add(s);sp.push(s)}
+ grp.position.copy(g.position);grp.rotation.y=g.rotation.y;TOWN.sc.add(grp);
+ const fn=t=>{const u=window.__hb21!=null?window.__hb21:t-t0;if(u>5.2){if(grp.parent){TOWN.sc.remove(grp);mats.forEach(x=>x.m.emissiveIntensity=x.v);g.userData.anim=(g.userData.anim||[]).filter(f=>f!==fn)}return}
+  const k=Math.max(0,Math.min(1,(u-.4)/1.6));mats.forEach(x=>x.m.emissiveIntensity=x.v*(k*k*(3-2*k))*(u<2.4?1+.35*Math.sin(u*9):1));
+  sp.forEach(s=>{const d=s.userData,v=Math.max(0,u-.8-d.ph*.25);s.position.set(d.x+Math.sin(v*1.7+d.ph)*.35,d.y0+v*1.1,d.z);s.material.opacity=v<=0?0:Math.max(0,Math.min(1,v*2)*(1-Math.max(0,(u-3.8)/1.4))*(.65+.35*Math.sin(u*7+d.ph*5)))})};
+ g.userData.anim=(g.userData.anim||[]).concat([fn])}
+
+// ---------- A06：教師附錄須輸入教師口令（網址參數只顯示輸入位置，本身不解鎖）----------
+// 課堂用的簡單門檻，並非身分驗證；正式版須由平台帳戶核實教師身分後才提供附錄。
+const TCH={h:'37f0ea2cacae375bf1a6699e051071948178ae281f3b91f9d347b467941b583c',salt:'hkl-b4-teacher',ok:false};
+function sha256(s){const K=[],H=[];let p=2,i=0;const frac=x=>((x-Math.floor(x))*4294967296)|0;while(i<64){let ok=true;for(let d=2;d*d<=p;d++)if(p%d===0){ok=false;break}if(ok){if(i<8)H[i]=frac(Math.pow(p,.5));K[i++]=frac(Math.pow(p,1/3))}p++}
+ const b=[];for(const ch of unescape(encodeURIComponent(s)))b.push(ch.charCodeAt(0));const l=b.length*8;b.push(128);while(b.length%64!==56)b.push(0);for(let k=7;k>=0;k--)b.push(k>3?0:(l>>>(k*8))&255);
+ const w=new Array(64),rr=(x,n)=>(x>>>n)|(x<<(32-n));let h=H.slice();
+ for(let o=0;o<b.length;o+=64){for(let t=0;t<16;t++)w[t]=(b[o+t*4]<<24)|(b[o+t*4+1]<<16)|(b[o+t*4+2]<<8)|b[o+t*4+3];for(let t=16;t<64;t++){const s0=rr(w[t-15],7)^rr(w[t-15],18)^(w[t-15]>>>3),s1=rr(w[t-2],17)^rr(w[t-2],19)^(w[t-2]>>>10);w[t]=(w[t-16]+s0+w[t-7]+s1)|0}
+  let [a,bb,c,d,e,f,g,hh]=h;for(let t=0;t<64;t++){const S1=rr(e,6)^rr(e,11)^rr(e,25),ch=(e&f)^(~e&g),t1=(hh+S1+ch+K[t]+w[t])|0,S0=rr(a,2)^rr(a,13)^rr(a,22),mj=(a&bb)^(a&c)^(bb&c),t2=(S0+mj)|0;hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=bb;bb=a;a=(t1+t2)|0}
+  h=[(h[0]+a)|0,(h[1]+bb)|0,(h[2]+c)|0,(h[3]+d)|0,(h[4]+e)|0,(h[5]+f)|0,(h[6]+g)|0,(h[7]+hh)|0]}
+ return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+function tchCheck(code){let h=TCH.salt+'|'+String(code||'').trim().toUpperCase();for(let i=0;i<1500;i++)h=sha256(h);return h===TCH.h}
+const teacherWant=()=>!!(ADMIN||/[?&]teacher=1(&|$)/.test(location.search));
+Object.assign(ACT,{tcode(){const el=document.getElementById('tcode'),v=el?el.value:'';if(tchCheck(v)){TCH.ok=true;mem.tmsg=''}else{TCH.ok=false;mem.tmsg='口令不正確，請再試。'}},tlock(){TCH.ok=false;mem.tmsg=''}});
+function v3View(){const want=teacherWant(),Tk=want&&TCH.ok,pages=v3Pages(Tk);
+ const gate=!want?'':Tk?`<div class="tgate ok">已開啟教師附錄，共 6 頁。${B('tlock','收起教師附錄','sm alt')}</div>`:`<div class="tgate"><label for="tcode"><b>教師附錄（第 5、6 頁）</b>　須輸入教師口令才顯示。</label><span class="tgr"><input id="tcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="教師口令">${B('tcode','確認','sm')}</span>${mem.tmsg?`<span class="neg" role="alert">${mem.tmsg}</span>`:''}</div>`;
+ const tools=mem.rs?`<div class="prtool"><span>清除後不能恢復。老師看過了嗎？</span>${B('reset2','確定清除，再玩一局')}${B('noreset','返回','alt')}</div>`:`<div class="prtool">${B('print',Tk?'下載完整報告（6 頁，連教師附錄）':'列印／存成 PDF（4 頁）')}${B('repjson','下載報告資料（平台連接用）','alt')}${B('reset','再玩一局','alt')}</div>`;
+ return `${ADMIN?'<div class="note">管理員測試紀錄：這不是學生紀錄。</div>':''}${tools}${gate}<div class="v3w v21">${pages.join('')}</div>${tools}`}
+
+// ---------- A05、A10：財商足跡（FMB 2.1 版式）----------
+const DSHORT={D01:'尋寶圖',D02:'故事書',D03:'小展覽',D04:'看日出',D05:'花園',D06:'關愛日',D07:'單車旅程',D08:'短片',D09:'音樂會',D10:'圖書館',D11:'驚喜旅行',D12:'科學館',D13:'小店',D14:'作品展',D15:'博士進修',D16:'小屋',D17:'照顧站',D18:'工作室',D19:'助學計劃',D20:'環遊世界'};
+const DACT={D01:'去尋寶',D02:'出故事書',D03:'辦小展覽',D04:'看日出',D05:'種花',D06:'辦動物關愛日',D07:'踏單車遊港島',D08:'拍短片',D09:'辦音樂會',D10:'開流動圖書館',D11:'帶家人旅行',D12:'建小科學館',D13:'開小店',D14:'辦作品展',D15:'讀博士',D16:'住進小屋',D17:'開動物照顧站',D18:'開創意工作室',D19:'推行助學計劃',D20:'環遊世界'};
+const DDONE={D13:'開小店',D05:'建好花園',D16:'建好小屋',D15:'完成進修'},DMAKE={D13:'開店',D05:'建小花園',D16:'建小屋',D15:'完成進修'};
+const dShort=id=>DSHORT[id]||byId(DATA.dreams,id).name,dAct=id=>DACT[id]||`完成「${byId(DATA.dreams,id).name}」`,dDone=id=>DDONE[id]||`完成${dShort(id)}`,dMake=id=>DMAKE[id]||`完成${dShort(id)}`;
+const FKS={B:'收支',S:'消費',E:'儲備',G:'目標',R:'風險'};
+const STRH={B:['看清收支再決定','我怎樣安排每月收支？'],S:['先比較再選擇','我怎樣比較和取捨？'],E:['先留起應急的錢','我怎樣為突發事情留錢？'],G:['把目標分成小步','我怎樣一步步實現夢想？'],R:['為意外先作準備','我怎樣為意外作準備？']};
+const DLIKE21={A:'找線索',H:'幫助別人',C:'想新點子',O:'安排事情',P:'動手完成',X:'探索'};
+const CONF21=['還沒有信心','有一點信心','頗有信心','很有信心'];
+const SELF21={B:'買東西前先看看還剩多少錢',S:'比較後再選擇',E:'每月留錢應急',G:'每月為夢想留錢',R:'先了解星盾再決定'};
+const TRY21={B:'買東西前先看餘款',S:'比較後再買',E:'每月留一點應急錢',G:'每月為夢想留錢',R:'先了解星盾再決定'};
+const STEP21={B:'下次付款前，先說出買完還剩多少星幣，再決定買不買。',S:'下次選兩件商品，先算相差多少，再說出一個值得多付或想省下這筆錢的理由。',E:'下次領薪後，先存起一小筆，再去市集。',G:'下次先選一個夢想，算出每月要留多少，再逐月留起。',R:'下次去命運碼頭前，先想想：突然要付 500 星幣，錢從哪裏來？'};
+const CNQ=n=>n===2?'兩':CN(n);
+const FKN21={B:'收支安排',S:'消費取捨',E:'應急\u0003\u0004儲備',G:'目標規劃',R:'風險準備'},ER21='應急\u0003\u0004儲備';
+const sameAll=a=>a.length>0&&a.every(x=>x===a[0]);
+const dateCN=()=>{const d=new Date();return `${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`};
+function v3Head(p,t,tch){return `<header><b>港生活．講生活　/　${tch?'FMB 2.1 試行　教師附錄':'我的財商足跡'}</b><span>${String(p).padStart(2,'0')}　/　${t}</span></header>`}
+function v3Foot(p,N){return `<footer><span>FMB 2.1 試行　星盾 V2.2　${VER}　局號 ${S.gameId}　｜　只描述本局選擇，不作人格評定</span><b>${String(p).padStart(2,'0')}　/　${String(N).padStart(2,'0')}</b></footer>`}
+function shopLed(){return S.led.filter(l=>/-eff-D13$/.test(l.key||'')).map(l=>({r:l.r,amt:l.amt,face:+((l.label||'').match(/(\d)\s*點/)||[0,0])[1]}))}
+function headline21(){const ids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]),n=ids.length;
+ if(n===2)return `先${dAct(ids[0])}，再${dAct(ids[1])}`;if(n>2)return `${CNQ(n)}個夢想，逐一實現`;if(n===1)return `我做到了：${dAct(ids[0])}`;
+ const g=(S.goalSets||[]).slice(-1)[0];if(g)return `我開始為${dShort(g.id)}留錢`;return `我走完了${CNQ(R())}個月的港島生活`}
+function story21(){const ids=[...new Set([...(S.goalSets||[]).map(x=>x.id),...S.done])].filter(id=>S.done.includes(id)).sort((a,b)=>S.doneR[a]-S.doneR[b]);
+ if(!ids.length)return storyLine()||`你完成了${CNQ(R())}個月的港島生活。`;if(ids.length>2)return storyLine();
+ const s1=dreamStory(ids[0]),a1=s1.adds.map(x=>x.add);let t='';
+ if(a1.length>=2&&sameAll(a1))t=`你連續${CNQ(a1.length)}個月各留起 ${NUM(a1[0])} 星幣${s1.extra>0?`，再付 ${NUM(s1.extra)} 星幣${dMake(ids[0])}`:`，剛好夠${dMake(ids[0])}`}。`;
+ else if(a1.length)t=`你分${CNQ(a1.length)}個月留起 ${NUM(s1.ear||s1.sum)} 星幣${s1.extra>0?`，再付 ${NUM(s1.extra)} 星幣`:''}${dMake(ids[0])}。`;
+ else t=`你在第 ${s1.paidR} 月一次付清 ${NUM(s1.price)} 星幣，${dDone(ids[0])}。`;
+ if(ids[1]){const s2=dreamStory(ids[1]),a2=s2.adds.map(x=>x.add),sh=ids[0]==='D13'?shopLed()[0]:null;
+  if(sh&&sh.amt<0&&a2.length)t+=`即使小店第一個月虧了 ${NUM(-sh.amt)} 星幣，你仍按計劃為${ids[1]==='D05'?'小花園':dShort(ids[1])}留起 ${NUM(a2[0])} 星幣。`;
+  else if(a2.length)t+=`之後又為${dShort(ids[1])}留起 ${NUM(s2.ear||s2.sum)} 星幣，第 ${s2.paidR} 月${dDone(ids[1])}。`;
+  else t+=`第 ${s2.paidR} 月再一次付清 ${NUM(s2.price)} 星幣，${dDone(ids[1])}。`}
+ return t}
+function awHint21(sc,miss){if(miss.length===1&&miss[0].k==='happy'){const k=Math.max(1,sc.n||R()),Sc=CFG.sc;for(let s=1;s<=5;s++){const hs=Math.max(0,Math.min(20,12*Math.min((sc.hs+s)/(Sc.hT*k),1)+sc.H2));if(FMB21.ge(Math.round(hs*10+1e-7)/10,Sc.th.H))return `你只差${CNQ(s)}粒快樂星就能集齊四枚獎章。下次試試參加免費活動吧！`}}
+ return awHint(sc,miss)}
+function jobLine21(){const j=job();if(!j)return'';const like=S.pri?`職業問卷中，你最喜歡${DLIKE21[S.pri]}${S.sec?`，其次是${DLIKE21[S.sec]}`:''}。`:'';
+ const sci=S.job==='J03'&&S.done.includes('D13')?'試試像科學家一樣，先猜小店下月會賺還是蝕，再記下結果。':'';
+ return like+(sci||(V2&&V2.jobs30&&V2.jobs30[S.job]?NW(V2.jobs30[S.job].c):''))}
+function next21(D){const ms=D.fm.input.months,neg=D.H.findIndex(h=>h.W<0);if(neg>=0)return `第 ${neg+1} 月結餘變成負數。下次試試先留一筆應急錢，再安排其他開支。`;
+ const noSave=ms.find(m=>(m.saved||0)===0&&S.done.some(id=>S.doneR[id]===m.m));if(noSave){const dn=S.done.find(id=>S.doneR[id]===noSave.m);return `${dMake(dn)}那個月，你暫停了儲蓄。下次試試先存起 100 星幣，再看看能否如期${dMake(dn)}。`}
+ const ns=ms.find(m=>m.savePlan!=null&&(m.saved||0)<m.savePlan);if(ns)return `第 ${ns.m} 月定了存款目標，但沒有確認存入。下次領薪後先存，再去市集。`;
+ const sp=D.H.map((h,i)=>({m:i+1,s:h.spent||0})).sort((a,b)=>b.s-a.s)[0];if(sp&&sp.s>=100)return `第 ${sp.m} 月市集花了 ${NUM(sp.s)} 星幣，是本局最多的一個月。下次試試先比一比，再決定買不買。`;
+ return nextTry(D.sc)}
+// 「換個選擇會怎樣？」：用本局真實買過的商品和同類較便宜的一件，不改動實際消費
+function alt21(D){const bought=m=>S.led.filter(l=>l.r===m&&/-mkt-\d+$/.test(l.key||'')&&l.amt<0).map(l=>DATA.market.find(x=>'市集：'+x.name===l.label)).filter(Boolean);
+ let pick=null;const pairs=[...(S.cmpLog||[]).map(e=>({r:e.r,a:e.a,b:e.b,pick:e.pick})),...Object.keys(S.fmm||{}).map(m=>{const c=S.fmm[m].cmpRec;return c?{r:+m,a:c.a,b:c.b,pick:c.pick}:null}).filter(Boolean)];
+ for(const p of pairs.sort((x,y)=>{const dx=Math.abs(byId(DATA.market,x.a).price-byId(DATA.market,x.b).price),dy=Math.abs(byId(DATA.market,y.a).price-byId(DATA.market,y.b).price);return dy-dx||x.r-y.r})){if(!p.pick||p.pick==='none')continue;const me=byId(DATA.market,p.pick),ot=byId(DATA.market,p.pick===p.a?p.b:p.a);if(me.price>ot.price&&bought(p.r).some(x=>x.id===me.id)){pick={m:p.r,me,ot};break}}
+ if(!pick){const all=[];for(let m=1;m<=R();m++)bought(m).forEach(x=>all.push({m,me:x}));all.sort((a,b)=>b.me.price-a.me.price);
+  for(const c of all){const ot=DATA.market.filter(x=>x.c===c.me.c&&x.price>0&&x.price<c.me.price).sort((a,b)=>b.price-a.price)[0];if(ot&&c.me.price-ot.price>=10){pick={m:c.m,me:c.me,ot};break}}}
+ if(pick)return `<div class="sun"><b>換個選擇會怎樣？</b>　第${CN(pick.m)}個月，你花了 ${NUM(pick.me.price)} 星幣買「${pick.me.name}」。如果改選 ${NUM(pick.ot.price)} 星幣的「${pick.ot.name}」，就能多留 ${NUM(pick.me.price-pick.ot.price)} 星幣。你會怎樣選？</div>`;
+ return `<div class="sun"><b>換個選擇會怎樣？</b>　如果每月多存 50 星幣，${CNQ(R())}個月就能多留 ${NUM(50*R())} 星幣。你會想把這筆錢留給哪個夢想？</div>`}
+// 第 3 頁：情境題中的你（由題庫選項及解說組成，不另作推論）
+function clue21(k){if(S.mode==='team')return'團隊局不設個人情境題。';const L=FQ4(),A=(S.fq40&&S.fq40.ans)||[],its=L.map((q,i)=>({q,i})).filter(x=>x.q.d===FKD[k]);
+ if(!S.fq40||!S.fq40.done)return'已有遊戲紀錄，還需要更多回答才能一起分析。';
+ const def=its.filter(x=>A[x.i]!=null&&A[x.i]!==3),wr=def.find(x=>A[x.i]!==x.q.a),ok=def.filter(x=>A[x.i]===x.q.a),un=its.find(x=>A[x.i]===3);
+ if(wr)return `你選擇「${NW(String(wr.q.o[A[wr.i]]).replace(/。$/,''))}」。想一想：${NW(wr.q.why)}`;
+ if(ok.length>=2)return `兩題都答對。你明白：${NW(ok[ok.length-1].q.why)}`;
+ if(ok.length===1&&un)return `一題答對；另一題你選了「不確定」。提示：${NW(un.q.why)}`;
+ if(ok.length===1)return `你明白：${NW(ok[0].q.why)}`;
+ if(un)return `你選了「不確定」。提示：${NW(un.q.why)}`;return'這個範疇的題目未作答。'}
+// 第 3 頁：遊戲中的你（只列已確認事實；沒有用的功能不推論）
+function act21(k,D){const ms=D.fm.input.months,H=D.H,n=H.length,J=band()==='J';
+ if(k==='B'){const tot=H.reduce((a,h)=>a+(h.spent||0),0),neg=H.filter(h=>h.C<0).length;return `${CNQ(n)}個月共花 ${NUM(tot)} 星幣逛市集，${neg?`有 ${neg} 個月月底可用星幣是負數`:'月底都有餘款'}。`}
+ if(k==='S'){const cm=(S.cmpLog||[]).length+Object.keys(S.fmm||{}).filter(m=>S.fmm[m].cmpRec).length,s1=ms.filter(m=>m.s1!=null),s2=ms.filter(m=>m.s2!=null);
+  if(!cm)return'這局未用比一比，下次可以試一次。';
+  return `你比較了 ${cm} 次${s1.length?`，${s1.filter(m=>m.s1===1).length} 次算對${J?'價錢':'差價'}`:''}。${s2.length?`有 ${s2.filter(m=>m.s2===1).length} 次的選擇符合你說的目的。`:'你最重視價錢還是快樂星？'}`}
+ if(k==='E'){const dep=ms.filter(m=>(m.saved||0)>0),miss=ms.find(m=>m.savePlan!=null&&(m.saved||0)<m.savePlan),w=(S.mv||[]).filter(x=>x.kind==='w');
+  if(!dep.length&&!ms.some(m=>m.savePlan!=null))return `這局沒有存入${ER21}，期末${ER21}有 ${NUM(S.pod)} 星幣。`;
+  return `${dep.length?`你有 ${dep.length} 個月${sameAll(dep.map(m=>m.saved))?`各存入 ${NUM(dep[0].saved)} 星幣`:`存入共 ${NUM(dep.reduce((a,m)=>a+m.saved,0))} 星幣`}。`:'這局沒有確認存入。'}${miss?`第 ${miss.m} 月有計劃，但沒有確認存入。`:''}${w.length?`第 ${w[0].r} 月取出 ${NUM(w[0].amount)}（${MVN[w[0].purpose]||'未指定用途'}）。`:''}`}
+ if(k==='G'){const ids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]);if(ids.length)return `${ids.map(id=>`第 ${S.doneR[id]} 月${dDone(id)}`).join('，')}。${ids.length===2?'兩次':ids.length>2?`${CNQ(ids.length)}次`:''}都付清了款項。`;
+  const g=(S.goalLog||[]).slice(-1)[0];if(g)return `你為${dShort(g.id)}留起 ${NUM(g.fund||0)} 星幣，還差 ${NUM(Math.max(0,g.D-(g.fund||0)))}。`;return'這局沒有在夢想燈塔選主目標。'}
+ if(k==='R'){const b=H.filter(h=>h.shield).length,un=D.ev.find(x=>!x.shield&&x.loss>0),cv=D.mx;if(!ms.some(m=>m.shield!=null))return'未有揭卡前的紀錄。';
+  return `${b?`你買了 ${b} 次星盾。`:'你沒有買星盾。'}${un?`第 ${un.m} 月${b?'沒有買，':''}${un.e.name}要自己付 ${NUM(un.self)} 星幣。`:cv?`第 ${cv.m} 月${cv.e.name}，星盾分擔了 ${NUM(cv.cover)} 星幣。`:b?'這局星盾沒有需要代付。':'這局也沒有遇到星盾可分擔的事。'}`}}
+function strength21(D){const fm=D.fm,rows=fm.rows,top=rows.filter(x=>x.eligible).sort((a,b)=>b.C-a.C).slice(0,2).map(x=>x.k);
+ const part={G:()=>{const n=new Set((S.goalSets||[]).map(x=>x.id)).size;return n>1?`為${CNQ(n)}個夢想都留了錢`:n===1?'為夢想逐月留了錢':'完成了夢想'},R:()=>'預備了應付意外的星幣',E:()=>'每月都留起一點應急錢',B:()=>'買完東西仍留住計劃好的錢',S:()=>'會先比較再選擇'};
+ let t='';if(top.length){t='你'+part[top[0]]()+(top[1]?'，也'+part[top[1]]():'')+'。';if(top.includes('R')){const fc=D.ev.filter(x=>x.cover>0&&x.self===0)[0]||D.mx;if(fc)t+=`第 ${fc.m} 月${fc.e.name}，星盾幫你付${fc.self===0?'清了':'了'} ${NUM(fc.cover)} 星幣。`}}
+ else t=story21();return{top,t}}
+function radar21(rows){const cx=150,cy=122,R0=88,ang=i=>-Math.PI/2+i*2*Math.PI/5,pt=(i,r)=>[cx+Math.cos(ang(i))*r,cy+Math.sin(ang(i))*r];let g='';
+ [1,2,3,4].forEach(f=>{g+=`<polygon points="${rows.map((_,i)=>pt(i,R0*f/4).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#cfe1e3"/>`});
+ rows.forEach((x,i)=>{const[ax,ay]=pt(i,R0),[lx,ly]=pt(i,R0+24);g+=`<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" stroke="#d7e6e8"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="${x.C==null?'#8aa0a8':'#0b6b63'}" font-weight="${x.C==null?500:700}">${FKN21[x.k]}</text>`});
+ for(let i=0;i<5;i++){const a=rows[i],b=rows[(i+1)%5];if(a.C!=null&&b.C!=null){const p=pt(i,R0*a.C/4),q=pt((i+1)%5,R0*b.C/4);g+=`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="#168781" stroke-width="3.5" stroke-linecap="round"/>`}}
+ if(rows.every(x=>x.C!=null))g=`<polygon points="${rows.map((x,i)=>pt(i,R0*x.C/4).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="rgba(22,135,129,.16)" stroke="none"/>`+g;
+ rows.forEach((x,i)=>{if(x.C!=null){const[px,py]=pt(i,R0*x.C/4);g+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="#168781"/>`}});
+ return `<svg width="300" height="250" viewBox="0 0 300 250" role="img" aria-label="五個範疇的雷達圖，缺資料的範疇不畫點">${g}</svg>`}
+// 缺資料原因（取代「未觀察」）：學生頁用完整句子，教師頁用短語
+function lack21(x,ms,teacher){const k=x.k,c=x.counts,q=x.n<2;
+ const cm=(S.cmpLog||[]).length+Object.keys(S.fmm||{}).filter(m=>S.fmm[m].cmpRec).length,legacy=ms.some(m=>m.b1src==='ledger');
+ let b='';
+ if(k==='B')b=c[0]>=2&&c[1]<2?(teacher?'可說明餘款，缺承諾快照':'已知每月買完還有餘款；未有足夠的「付款前承諾」紀錄。'):c[0]<2?(teacher?'市集紀錄不足兩個月':'市集紀錄未夠兩個月。'):'';
+ else if(k==='S')b=!cm?(teacher?'本局未用比一比':'這局未用比一比，下次可以試一次。'):c[0]>=2&&c[1]<2?(teacher?'差價有紀錄，選購目的缺失':`你有 ${ms.filter(m=>m.s1===1).length} 次算對差價，還未有足夠資料了解選購原因。`):c[0]<2&&c[1]>=2?(teacher?'有選購目的，小挑戰答案不足':'已知你的選購目的；小挑戰答案未夠兩次。'):(teacher?'比較紀錄不足兩個月':'比較紀錄未夠兩個月。');
+ else if(c[0]<2||c[1]<2)b=teacher?'行為紀錄不足兩個月':'這方面的遊戲紀錄未夠兩個月。';
+ const qq=q?(teacher?(x.n===0?'問卷沒有明確答案':'問卷只有一題明確答案'):(S.fq40&&S.fq40.done?'情境題未有兩個明確答案。':'已有遊戲紀錄，還需要更多回答才能一起分析。')):'';
+ return [b,qq].filter(Boolean).join(teacher?'；':'')||(teacher?'資料待補':'資料不足，暫不合成。')}
+function self21(D){const RF=(S.refl&&S.refl.ans)||[],qv=S.refl&&S.refl.qv;if(!(qv==='R2'||qv==='R3'))return{me:'',do:'',nx:''};const q1=RF[0],q2=RF[1],q3=RF[2];
+ const me=q1==null&&q3==null?'':`${q1==null?'':q1===5?'你還不確定自己哪一項做得最好':`你覺得自己最擅長${SELF21[REFLK[q1]]}`}${q3!=null?`${q1==null?'你':'，也'}${CONF21[q3]}分清「需要」和「想要」`:''}。`;
+ let dd='';if(q1!=null&&q1<5){const k=REFLK[q1];if(k==='G'){const ids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]),last=ids[ids.length-1],s=last&&dreamStory(last),a=s?s.adds.map(x=>x.add):[];
+   dd=s&&a.length>=2&&sameAll(a)?`${ids.length>1?`${dMake(ids[0])}後，你又`:'你'}連續${CNQ(a.length)}個月各留起 ${NUM(a[0])} 星幣，${s.extra>0?`再付 ${NUM(s.extra)} 星幣就`:'剛好夠'}${dMake(last)}。`:act21('G',D)}else dd=act21(k,D)}
+ const nx=q2!=null?`你想試試${TRY21[REFLK[q2]]}。${STEP21[REFLK[q2]]}`:'';return{me,do:dd,nx}}
+function v3Pages(teacher){const D=v3Data(),sc=D.sc,fm=D.fm,j=job(),N=teacher?6:4,b=band(),gr=GRADES[S.grade]||'',ms=fm.input.months,PNr='儲備',nR=R();
+ const aw=AWARDS.map(a=>({...a,on:!!sc.aw[a.k]})).sort((x,y)=>(y.on?1:0)-(x.on?1:0));
+ const sel=S.done.map(id=>byId(DATA.dreams,id)).sort((x,y)=>DG(y)-DG(x));const hero=sel.length?DART(sel[0],'v3hero'):I('av_'+AV[S.av||0][0],'v3hero');
+ const named=fm.display!=='本局觀察'&&fm.display!=='本局傾向';
+ const pair=fm.code!=='XX'&&fm.code!=='BA'?fm.code.split('').map(k=>FKN21[k]).join(' × '):fm.code==='BA'?'五方面表現相近':fm.tie.length?`${fm.tie.map(k=>FKN21[k]).join('、')}並列`:fm.single&&!fm.hidden?FKN21[fm.single]:'';
+ const nd=S.done.length,sub=named?fm.display:nd>=2?`我的${CNQ(nd)}個夢想`:nd===1?'我的夢想':'我的足跡';
+ const kick=`${named?'本局稱號':fm.display}　｜　${sub}`,title=named?headline21():headline21();
+ const miss=aw.filter(a=>!a.on),hint=miss.length?awHint21(sc,miss):'四枚獎章全部獲得！';
+ const jl=jobLine21();
+ const p1=`<section>${v3Head(1,`${gr}　•　${CNQ(nR)}個月`)}<h1>我的財商足跡 Financial DNA</h1><div class="v3hero-row">${hero}<div><b class="kick">${kick}</b><div class="ttl">${title}</div><p>${story21()}</p>${pair&&!fm.hidden?`<span class="pair">${pair}</span>`:''}</div></div>
+ <div class="row">${[[`${f1(sc.T)} / 100`,'遊戲總分'],[`${nd} 個`,'夢想實現'],[`${S.stars||0} 粒`,'快樂星'],[NUM(D.last.W),`期末星幣連${PNr}`]].map(x=>`<div class="stat"><div class="big">${x[0]}</div>${x[1]}</div>`).join('')}</div>
+ <h2>你獲得了${CNQ(aw.filter(a=>a.on).length)}枚獎章　｜　共四枚</h2><div class="row bdgs3">${aw.map(a=>`<div>${a.on?I('bdg_'+a.k,'v3b'):`<span class="off">${I('bdg_'+a.k,'v3b')}</span>`}<br><b>${a.n}${a.on?'':'・未獲得'}</b></div>`).join('')}</div><p>${hint}</p>
+ ${j?`<div class="box"><div class="row">${I(j.art||('job_'+j.id),'v3j')}<div><h2 style="margin:0">本局職業　｜　${j.name}</h2>${jl}</div></div></div>`:''}
+ <div class="sun"><b>下次挑戰</b>　${next21(D)}</div><small>${gr}　•　${dateCN()}　•　遊戲總分用於頒獎，財商觀察用於學習回饋。</small>${v3Foot(1,N)}</section>`;
+ // 第 2 頁：每月收支
+ const s1=salM(1),l1=livM(1),same=D.H.every((h,i)=>salM(i+1)===s1&&livM(i+1)===l1);
+ const rows2=D.H.map((h,i)=>{const m=i+1;const dn=S.done.filter(id=>S.doneR[id]===m).map(dShort);
+  const prog=dn.length?dn.join('、')+'達成':(()=>{for(const id of Object.keys(S.dflow||{})){const x=(S.dflow[id]||[]).find(z=>z.r===m);if(x&&x.close>0)return `${dShort(id)} ${NUM(x.close)}`}return '—'})();
+  const items=S.led.filter(l=>l.r===m&&/^市集：/.test(l.label)).map(l=>l.label.replace(/^市集：/,'').replace('（免費）',''));
+  return `<tr><td>${CN(m)}</td><td>${prog}</td><td>${items.length?items.slice(0,2).join('、')+(items.length>2?'…':''):'沒有消費'}</td><td>${NUM(h.spent||0)}</td><td>${NUM(h.C)}</td><td>${NUM(h.B)}</td><td>${NUM(h.W)}</td></tr>`}).join('');
+ const dids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]);
+ const dbox=(dids.length>2?'<div class="v3dg">':'')+dids.map((id,ix)=>{const s=dreamStory(id),d=s.d,a=s.adds.map(x=>x.add),prev=ix?dids[ix-1]:null;let t='';
+  if(a.length){const lead=prev&&S.doneR[prev]<s.adds[0].r?`${dMake(prev)}後還有${CNQ(nR-S.doneR[prev])}個月。`:'';
+   t=id==='D13'||!sameAll(a)||a.length<2?`${CNQ(a.length)}個月共預留 ${NUM(s.ear||s.sum)}${s.extra>0?`，付款時再付 ${NUM(s.extra)}`:'，夠數時一次付款'}。`:`${lead}你每月預留 ${NUM(a[0])}，就能趕在${s.paidR===nR?'最後一個月':`第 ${s.paidR} 月`}完成${id==='D05'?'花園':dShort(id)}。${s.extra>0?`付款時再付 ${NUM(s.extra)}。`:''}`;
+   if(id!=='D13')t+='預留的錢仍在錢包，完成夢想時才扣一次。'}
+  else t=`你在第 ${s.paidR} 月一次付清 ${NUM(s.price)} 星幣。`;
+  if(id==='D13'){const sh=shopLed();if(sh.length){t+=sh.map((x,i2)=>`${i2===0?'開店後，你':i2===1?'下月':`第 ${x.r} 月`}擲出 ${x.face} 點，${x.amt<0?(i2===0?'先蝕了':'蝕了'):'賺了'} ${NUM(Math.abs(x.amt))}。`).join('');const tot=sh.reduce((q,x)=>q+x.amt,0);t+=`${sh.length>1?`${CNQ(sh.length)}次營業合計${tot>=0?'賺':'蝕'} ${NUM(Math.abs(tot))}，`:''}${tot<s.price?'還未賺回開店的費用。':'已賺回開店的費用。'}`}else t+=s.paidR>=nR?'本局已沒有下一個月，小店未有營業紀錄。':''}
+  return `<div class="box${dids.length>2?' sm2':''}"><div class="row">${DART(d,'v3d')}<div><h2 style="margin:0">第 ${s.paidR} 月　｜　${d.name}・${NUM(s.price)} 星幣</h2>${t}</div></div></div>`}).join('')+(dids.length>2?'</div>':'');
+ const p2=`<section>${v3Head(2,'每月收支')}<h1>我的星幣去了哪裏？</h1><p>你帶着 ${NUM(S.open0||CFG.start)} 星幣出發。${same&&s1?`每月先領 ${NUM(s1)} 星幣，再付 ${NUM(l1)} 星幣生活費。剩下的 ${NUM(s1-l1)} 星幣，加上之前的結餘，就可以用來安排其他需要。`:`每月先領薪金，再付生活費（${D.H.map((h,i)=>`${NUM(salM(i+1))}−${NUM(livM(i+1))}`).join('、')}），剩下的加上之前的結餘，就可以安排其他需要。`}</p>
+ <table class="t2"><tr><td>月份</td><td>夢想進度</td><td>市集選擇</td><td>市集實付</td><td>月底可用</td><td>${PNr}</td><td>合共</td></tr>${rows2}</table><small>單位為星幣。把錢存入${PNr}，只是換了存放位置。合共包括可用星幣和${PNr}。</small>${dbox}${alt21(D)}${v3Foot(2,N)}</section>`;
+ // 第 3 頁：五個範疇
+ const st=strength21(D),full=fm.rows.filter(x=>x.C!=null),missK=fm.rows.filter(x=>x.C==null).map(x=>FKS[x.k]);
+ const h3=st.top.length?STRH[st.top[0]][1]:'我怎樣想，又怎樣做？';
+ const tbl=fm.rows.map(x=>`<tr><td>${FKN21[x.k]}</td><td>${clue21(x.k)}</td><td>${act21(x.k,D)}${x.C==null?`<br><span class="lk">${lack21(x,ms,false)}</span>`:''}</td></tr>`).join('');
+ const note3=`線點愈靠外，這局的表現愈突出。${missK.length?`${missK.join('和')}只列出已知事實，空白不代表零分。`:''}`;
+ const viz=full.length>=3?`<div class="row r3"><div style="flex:0 0 300px">${radar21(fm.rows)}</div><div><h2 style="margin-top:0">${st.top.length?`你的強項　｜　${STRH[st.top[0]][0]}`:'這一局的足跡'}</h2><p>${st.t}</p><p class="sm">${note3}</p></div></div>`
+  :`<div class="box"><h2 style="margin-top:0">${st.top.length?`你的強項　｜　${STRH[st.top[0]][0]}`:'這一局的足跡'}</h2><p>${st.t}</p><p class="sm">這一局可以完整分析的範疇少於三個，所以不畫雷達圖，改用文字說明。空白不代表零分。</p></div><div class="cards5">${fm.rows.map(x=>`<div class="c5${x.C==null?' na':''}"><b>${FKN21[x.k]}</b><span>${x.C==null?lack21(x,ms,false):act21(x.k,D)}</span></div>`).join('')}</div>`;
+ const sf=self21(D),lowk=fm.rows.filter(x=>x.C!=null).sort((a,b2)=>a.C-b2.C)[0];
+ const selfBox=sf.me||sf.do?`<div class="box self21">${sf.me?`<p><b>你眼中的自己</b>　${sf.me}</p>`:''}${sf.do?`<p><b>你的做法</b>　${sf.do}</p>`:''}</div>`:'';
+ const nxBox=`<div class="sun"><b>下一步小挑戰</b>　${sf.nx||STEP21[lowk?lowk.k:'S']}</div>`;
+ const p3=`<section>${v3Head(3,'Financial DNA')}<h1>${h3}</h1>${viz}
+ <table class="v3t t3"><tr><td>財商範疇</td><td>情境題中的你</td><td>遊戲中的你</td></tr>${full.length>=3?tbl:fm.rows.map(x=>`<tr><td>${FKN21[x.k]}</td><td>${clue21(x.k)}</td><td>${act21(x.k,D)}</td></tr>`).join('')}</table>${selfBox}${nxBox}${v3Foot(3,N)}</section>`;
+ // 第 4 頁：星盾與親子練習
+ const evr=D.ev.map(x=>`<tr><td>${CN(x.m)}　${x.e.name||'—'}</td><td>${x.shield?'有':'沒有'}・${x.e.t!=='b'?(x.e.t==='g'?`收入增加 ${NUM(x.e.amt)}`:'平常事'):!x.ins?'不包括':x.cover===0?'沒有分擔':x.self===0?'全額':'九成'}</td><td>${NUM(x.loss)}</td><td>${NUM(x.cover)}</td><td>${NUM(x.self)}</td></tr>`).join('');
+ const mx=D.mx,net=D.covT-D.fees,cmp=net>0?`今局少付了 ${NUM(net)}`:net===0?'今局兩者一樣':`今局多付了 ${NUM(-net)}`;
+ const HM={J:['有 10 元，急需買上課用的鉛筆，花了 4 元。每天再存 1 元，要多少天才回到 10 元？','還有 6 元，還欠 4 元，要 4 天。'],S:['修好眼鏡後，應急錢只餘 20 元。每星期可以存 10 元，要多久才能回到 100 元？如果第四星期只能存 5 元，又要多久？','還欠 80 元，原本需要 8 星期。少存了 5 元，第八星期只有 95 元，到第九星期再存 5 元就達標。'],JS:['用去 300 元應急錢，首月補 60，以後每月最多補 120。最快多少個月補回？如果第二個月只補到 80 元，又要多久？','原本 60＋120＋120＝300，要 3 個月。第二個月只補 80，就要 4 個月：60＋80＋120＝260，第四個月再補 40。'],SS:['1,200 元儲備用去 900。之後三個月分別補 200、300、300，還差多少回復原額？如果第四個月想一次補足，當月至少要有多少可以存入？','三個月共補回 800，還差 100 元。第四個月至少要有 100 元可以存入。']};const hm=HM[b]||HM.S;
+ const p4=`<section>${v3Head(4,'星盾與親子練習')}<h1>星盾幫了你甚麼？</h1>${mx?`<div class="box shbox">${I('ui_星盾','v3sh')}<div><h2 style="margin:0">第 ${mx.m} 月・${mx.e.name}　｜　今局分擔最多的一次</h2>要付 ${NUM(mx.loss)} 星幣。星盾分擔 <b>${NUM(mx.cover)}</b>，你自付 <b>${NUM(mx.self)}</b>。連本月星盾費共付 ${NUM(mx.self+CFG.premium)}，比沒有星盾少付 ${NUM(mx.loss-mx.self-CFG.premium)}。</div></div>`:`<div class="box shbox">${I('ui_星盾','v3sh')}<div>今局星盾沒有代付過。${D.bought?`你買了${CNQ(D.bought)}次星盾，共付 ${NUM(D.fees)} 星幣。`:'你沒有買星盾。'}</div></div>`}
+ <table class="t4"><tr><td>月份及事件</td><td>當月星盾</td><td>原損失</td><td>星盾分擔</td><td>自己支付</td></tr>${evr}<tr><td>全局合計</td><td>${D.bought?`買了${CNQ(D.bought)}次`:'沒有買'}</td><td>${NUM(D.lossT)}</td><td>${NUM(D.covT)}</td><td>${NUM(D.selfT)}</td></tr></table>
+ <div class="sun"><b>全額保障 ${D.full} 次　｜　九成保障 ${D.part} 次</b><br>${D.bought?`${CNQ(D.bought)}次星盾共花了 ${NUM(D.fees)} 星幣，加上自己付的 ${NUM(D.selfT)}，合共花了 ${NUM(D.fees+D.selfT)}。`:`你自己付了 ${NUM(D.selfT)}。`}假如遇到完全相同的事，沒有星盾就要付 ${NUM(D.lossT)}。${D.bought?`${cmp}，下次的結果可以不同。`:'下次的結果可以不同。'}</div>
+ <div class="box wbox"><h2 style="margin:0">親子挑戰　｜　五分鐘補回應急錢</h2><p>${hm[0]}</p><p><b>一起核對</b>　${hm[1]}</p></div><small>星盾只屬遊戲設定（${SSV}），不涉及真實保險產品。今局遇到的事件不能用來預測下一局。</small>${v3Foot(4,N)}</section>`;
+ if(!teacher)return [p1,p2,p3,p4];
+ // 第 5 頁：教師附錄・量度依據
+ const J=b==='J',defQ=fm.rows.reduce((a,x)=>a+x.n,0),okQ=fm.rows.reduce((a,x)=>a+x.ok,0),totQ=FQ4().length||10;
+ const chg=FK.filter(k=>fm.changes.some(c=>c[0]===k)).map(k=>`${FKS[k]}第 ${fm.changes.filter(c=>c[0]===k).map(c=>c[1]).join('、')} 題`).join('或');
+ const TE={B:{ok:'能留住承諾款項'},E:{'明白也做到':'知行一致，可挑戰更高存款目標','已有行動，可再了解原因':'有儲蓄行動，追問用途','明白方法，還可實踐':'明白原因，鼓勵落實存款','一起試一小步':'由小額存款開始'},G:{'明白也做到':'能把目標拆成每月行動','已有行動，可再了解原因':'已有預留，追問計算方法','明白方法，還可實踐':'懂得計算，鼓勵按月預留','一起試一小步':'先選一個小目標'},R:{'明白也做到':'有準備，亦明白保障範圍','已有行動，可再了解原因':'有能力應付，需辨認保障範圍','明白方法，還可實踐':'明白風險，資金準備不足','一起試一小步':'由認識星盾開始'},S:{'明白也做到':'會比較，選擇亦符合目的','已有行動，可再了解原因':'有比較行動，追問取捨理由','明白方法，還可實踐':'明白取捨，鼓勵先比較再買','一起試一小步':'由比較兩件商品開始'}};TE.B=Object.assign({'明白也做到':'能留住承諾款項','已有行動，可再了解原因':'能留住款項，追問計算方法','明白方法，還可實踐':'懂得計算，付款前先核對承諾','一起試一小步':'由付款前看餘款開始'},TE.B);
+ const kt=fm.rows.map(x=>`<tr><td>${x.k} ${FKN21[x.k]}</td><td>${x.n?`${x.ok}/${x.n}`:'—'}</td><td>${x.K==null?'—':x.K.toFixed(2)}</td><td>${x.A==null?'—':x.A.toFixed(2)}</td><td>${x.C==null?'—':x.C.toFixed(2)}</td><td>${x.C==null?lack21(x,ms,true):(TE[x.k][x.relation]||x.relation)}</td></tr>`).join('');
+ const cnt=(k,i)=>{const r=fm.rows[FK.indexOf(k)],n=r.counts[i];return{n,ok:n?Math.round(r.rates[i]*n):0,rt:r.rates[i]}};
+ const anyCmp=(S.cmpLog||[]).length+Object.keys(S.fmm||{}).filter(m=>S.fmm[m].cmpRec).length;
+ const wrongS=ms.filter(m=>m.s1===0).map(m=>CN(m.m));
+ const OB={B:[(c=>c.n?`市集後仍可保留原預留款 ${c.ok}/${c.n}${fm.legacy?'，按流水回推':''}`:'未有市集結算紀錄')(cnt('B',0)),(c=>c.n?`其他選擇性付款後仍保留承諾款項 ${c.ok}/${c.n}`:fm.legacy?'缺逐筆付款前承諾紀錄，不以月底餘額代替':'本局沒有在持有預留款時另作選擇性付款，不取樣')(cnt('B',1))],
+  S:[(c=>c.n?`${J?'比價':'差價'} ${c.ok}/${c.n}${wrongS.length?`，第${wrongS.join('、')}月答錯`:''}`:anyCmp?'未有有效的小挑戰答案（已看結果或開放題不計）':'本局未用比一比')(cnt('S',0)),(c=>c.n?`選擇符合本人所說目的 ${c.ok}/${c.n}`:anyCmp?'沒有可判斷的選購目的，不能假定選便宜才正確':'本局未用比一比')(cnt('S',1))],
+  E:[(c=>c.n?`存款目標達成率平均 ${Math.round(c.rt*100)}%（${c.n} 個月有目標）`:'沒有設定存款目標')(cnt('E',0)),(c=>c.n?`揭卡前 ${ms.filter(m=>m.buffer!=null).map(m=>NUM(m.buffer)).join('、')}，相對 450 平均 ${(c.rt*100).toFixed(1)}%`:'未有揭卡前儲備紀錄')(cnt('E',1))],
+  G:[(c=>c.n?`按固定收支推算，${c.ok}/${c.n} 可行`:'沒有進行中的主目標')(cnt('G',0)),(c=>c.n?`各月累積進度平均 ${Math.round(c.rt*100)}%（${c.n} 個月），付款月按完成計`:'沒有進行中的主目標')(cnt('G',1))],
+  R:[(c=>c.n?`可承擔 500 可保事件的自付額 ${c.ok}/${c.n}`:'未有揭卡前資金紀錄')(cnt('R',0)),(c=>c.n?`可自行承擔 230 不保事件 ${c.ok}/${c.n}`:'未有揭卡前資金紀錄')(cnt('R',1))]};
+ const ot=FK.map(k=>`<tr><td>${FKS[k]}</td><td>${OB[k][0]}</td><td>${OB[k][1]}</td></tr>`).join('');
+ const cq=(()=>{const e=(S.cmpLog||[]).slice().sort((x,y)=>y.diff-x.diff)[0]||Object.keys(S.fmm||{}).map(m=>S.fmm[m].cmpRec).filter(Boolean).map(c=>({a:c.a,b:c.b,diff:Math.abs(byId(DATA.market,c.a).price-byId(DATA.market,c.b).price)})).sort((x,y)=>y.diff-x.diff)[0];
+  return e&&e.diff>0?`「${byId(DATA.market,e.a).name}」和「${byId(DATA.market,e.b).name}」相差 ${NUM(e.diff)} 星幣，你願意多付嗎？請學生說出多付可得到甚麼，及需要放棄甚麼。接納有根據的不同選擇。`:'兩件價錢不同的商品，你會怎樣決定？請學生說出多付可得到甚麼，及需要放棄甚麼。接納有根據的不同選擇。'})();
+ const head5=fm.code!=='XX'?`${fm.display==='本局觀察'?'本局觀察':named?'本局稱號':'本局傾向'}　${fm.code}　｜　${fm.code==='BA'?'五域接近':fm.code.split('').map(k=>FKN21[k]).join(' × ')}`:fm.tie.length?`本局觀察　｜　${fm.tie.map(k=>FKN21[k]).join('、')}並列`:fm.single?`本局觀察　｜　只有${FKN21[fm.single]}有足夠支持`:'本局觀察　｜　未有分類';
+ const p5=`<section class="tch">${v3Head(5,'量度依據',1)}<h1>教師附錄　｜　從行為理解選擇</h1><div class="dark5"><b>${head5}</b><br>${S.mode==='team'?'團隊局只列團隊事實，不設個人稱號。':(defQ===totQ?`${totQ} 題均有明確答案，答對 ${okQ} 題。`:`${totQ} 題中 ${defQ} 題有明確答案，答對 ${okQ} 題。`)}${fm.code==='XX'&&!fm.single&&!fm.tie.length?`未有分類：${fm.reason}。`:''}${fm.changes.length?`單獨改變${chg}的對錯，配對會改變，因此只描述這一局。`:''}${named?`「${fm.display}」只紀念本局的行動，不代表固定人格。`:''}${fm.hidden?`稱號不顯示：${fm.hidden.join('；')}。`:''}財商分析不影響比賽得分。</div>
+ <table class="t5"><tr><td>範疇</td><td>答對</td><td>理解 K</td><td>行動 A</td><td>綜合 C</td><td>教學解讀</td></tr>${kt}</table><small>理解＝4 × 正確率（「不確定」及略過不入分母）。行動＝兩項平均達成率相加 × 2，每項至少兩個有效月份。綜合取兩者平均，須有兩題明確答案。按原值判定，破折號代表暫不合成，缺值不當作 0。</small>
+ <h2>十項行為依據　｜　${CNQ(nR)}個月份</h2><table class="t5b"><tr><td>範疇</td><td>第一項</td><td>第二項</td></tr>${ot}</table>
+ <div class="sun"><b>課堂追問　｜　需要、想要與機會成本</b><br>${cq}</div><small>${fm.legacy?'這一局由舊版存檔重算：市集後餘款按流水回推；未記錄的選購目的及付款前承諾不作推斷。':'每項指標每月最多記一次；沒有機會或沒有使用的功能記為空值，不推斷學生沒有自行比較或計劃。'}這是試行量度，未經常模或心理測量驗證，不能當成固定人格或心理診斷。</small>${v3Foot(5,N)}</section>`;
+ // 第 6 頁：教師附錄・核算與教學（保留 b3 逐月流水）
+ const H=D.H,c=f=>H.filter(f).length,n=nR;
+ const sct=`<table class="sc6"><tr><td>遊戲計分</td><td>本局得分</td><td>核算依據</td></tr>
+ <tr><td>理財</td><td>${f1(sc.F)} / 30</td><td>生活費付清 ${f1(sc.F1)}（${c(h=>h.L>=0)}／${n} 個月），平均${PNr} ${f1(sc.F2)}，期末結餘 ${f1(sc.F3)}。</td></tr>
+ <tr><td>夢想</td><td>${f1(sc.D)} / 30</td><td>${sc.dl.length?sc.dl.map(x=>`${byId(DATA.dreams,x.id).name} ${x.p}`).join('，'):'沒有完成夢想'}。</td></tr>
+ <tr><td>快樂</td><td>${f1(sc.HS)} / 20</td><td>${sc.hs} 粒星 ${f1(sc.H1)}，加上 ${c(h=>h.H>0&&h.W>=0)} 個月有星且結餘非負 ${f1(sc.H2)}。</td></tr>
+ <tr><td>保障</td><td>${f1(sc.PS)} / 20</td><td>${c(h=>h.P)} 個月事先有準備 ${f1(sc.P1)}，${c(h=>h.W>=0)} 個月結餘非負 ${f1(sc.P2)}。</td></tr>
+ <tr><td>總分</td><td>${f1(sc.T)} / 100</td><td>四項各先四捨五入至一位小數，再相加；獎章按顯示分數判定。</td></tr></table>`;
+ const th=CFG.sc.th,awk=`理財 ${f1(sc.F)}（門檻 ${th.F}）、夢想 ${f1(sc.D)}（${th.D}，至少 ${th.Dn} 個夢想）、快樂 ${f1(sc.HS)}（${th.H}）、總分 ${f1(sc.T)}（港生活之星 ${th.T}）。${sc.aw.happy?'':`快樂距 ${th.H} 分尚欠 ${f1(Math.max(0,th.H-sc.HS))}。`}`;
+ const inc=S.led.filter(l=>(l.key||'').endsWith('-sal')).reduce((a,l)=>a+l.amt,0),sum=re=>S.led.filter(l=>re.test(l.key||'')).reduce((a,l)=>a+l.amt,0);
+ const liv=-sum(/-liv$/),mkt=-sum(/-mkt-\d+$/),drm=-sum(/-drm-/),prm=-sum(/-prm$/),shop=sum(/-eff-D13$/),evPos=S.led.filter(l=>/-evt-/.test(l.key||'')&&l.amt>0).reduce((a,l)=>a+l.amt,0),evNeg=-S.led.filter(l=>/-evt-/.test(l.key||'')&&l.amt<0).reduce((a,l)=>a+l.amt,0);
+ const flowIds=Object.keys(S.dflow||{});
+ const flow=flowIds.length?`<table class="fl6"><tr><td>夢想・月</td><td>上期</td><td>新增</td><td>調低／解除</td><td>剩餘</td><td>付款（預留＋另付）</td></tr>${flowIds.map(id=>(S.dflow[id]||[]).map(x=>`<tr><td>${byId(DATA.dreams,id).name.slice(0,5)}・${x.r}</td><td>${NUM(x.open)}</td><td>${NUM(x.add)}</td><td>${x.cut?NUM(-x.cut)+'（'+(x.note||'月底星幣不足')+'）':'0'}</td><td>${NUM(x.close)}</td><td>${x.pay?`${NUM(x.pay)}（${NUM(x.used)}＋${NUM(x.extra)}）`:'—'}</td></tr>`).join('')).join('')}</table>`:'<p class="sm">本局沒有選主目標。</p>';
+ const ask6=(()=>{const hit=ms.find(m=>(m.saved||0)===0&&S.done.some(id=>S.doneR[id]===m.m));if(hit){const h=H[hit.m-1],id=S.done.find(x=>S.doneR[x]===hit.m);if(h&&h.C>=100)return[`${dMake(id).replace(/^完成/,'圓夢')}和儲錢能否同時做到？`,`第${CN(hit.m)}月結束時有 ${NUM(h.C)} 星幣可用，另有 ${NUM(h.B)} ${PNr}。若當月照常存入 100，其他選擇不變，便會有 ${NUM(h.C-100)} 可用和 ${NUM(h.B+100)} ${PNr}，仍可如期${dMake(id)}，合共仍是 ${NUM(h.W)}。請學生解釋為何存款不是支出，再說說手上多留現金有甚麼好處。`]}
+  return['由紀錄追問',v3Ask(D)]})();
+ const p6=`<section class="tch">${v3Head(6,'核算與教學',1)}<h1>教師附錄　｜　由紀錄追溯結果</h1>${sct}<div class="box sm"><b>獎章核對</b>　${awk}</div>
+ <div class="box sm"><b>期末結餘核對　｜　單位為星幣</b><br>起始 ${NUM(S.open0||CFG.start)} ＋ 薪金 ${NUM(inc)} ＋ 小店營業淨額 ${NUM(shop)} ＋ 好事收入 ${NUM(evPos)} − 生活費 ${NUM(liv)} − 市集 ${NUM(mkt)} − 夢想 ${NUM(drm)} − 星盾費用 ${NUM(prm)} − 事件自付 ${NUM(evNeg)} ＝ <b>${NUM((S.open0||CFG.start)+inc+shop+evPos-liv-mkt-drm-prm-evNeg)}</b>（可用 ${NUM(D.last.C)}，${PNr} ${NUM(D.last.B)}）。星盾分擔已從自付額扣除。</div>
+ <h2>夢想流水（預留只在錢包標記，付款時才扣）</h2>${flow}
+ <p class="sm"><b>${PNr}流水</b>　${(S.mv||[]).length?S.mv.map(x=>`第 ${x.r} 月${x.kind==='d'?'存入':'取出'} ${NUM(x.amount)}${x.kind==='w'?`（${MVN[x.purpose]}）`:''}`).join('；'):'本局沒有存入或取出。'}</p>
+ <div class="sun sm"><b>課堂追問　｜　${ask6[0]}</b><br>${ask6[1]}</div>
+ <p class="sm"><b>數學與財商</b>　收支加減、差價與機會成本。預留不重扣，轉存不改變總資產。</p>
+ <p class="sm">資料來源　${VER}／局號 ${S.gameId}／星盾 ${SSV}／題庫 ${QBV}／量度 ${FMBV}／報告 ${RPV}／操作 ${V3OPV}／反思 ${(S.refl&&S.refl.qv)||'R1'}${S.fmbLock?`／結果鎖定於 ${(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`)(new Date(S.fmbLock.at))}`:''}。資料只存本機瀏覽器，不自動上傳；按「再玩一局」並確認即清除。教師附錄須輸入教師口令才顯示；這只是課堂用的簡單門檻，正式版須由平台帳戶核實教師身分。</p>${v3Foot(6,N)}</section>`;
+ return [p1,p2,p3,p4,p5,p6]}
+function v3Json(){const D=v3Data(),fm=D.fm;return{schema:'hkl-report-3',versions:{game:VER,rules:SSV,questions:QBV,fmb:FMBV,report:RPV,ops:V3OPV,refl:(S.refl&&S.refl.qv)||'R1'},gameId:S.gameId,band:band(),grade:GRADES[S.grade],mode:S.mode||'solo',rounds:R(),job:S.job,pri:S.pri,sec:S.sec,wage:S.wage,
+ score:{F:+f1(D.sc.F),D:+f1(D.sc.D),P:+f1(D.sc.PS),H:+f1(D.sc.HS),T:+f1(D.sc.T)},awards:AWARDS.filter(a=>D.sc.aw[a.k]).map(a=>a.k),
+ fmb:{code:fm.code,display:fm.display,reason:fm.reason,tie:fm.tie,single:fm.single||null,changes:fm.changes,hidden:fm.hidden||null,legacy:!!fm.legacy,lockedAt:S.fmbLock?S.fmbLock.at:null,rows:fm.rows,input:fm.input},
+ months:D.H.map((h,i)=>({m:i+1,rv:SSV,ev:h.ev,shield:h.shield,fee:h.shield?CFG.premium:0,insured:!!h.insurable,loss:D.ev[i].loss,cover:h.cover,self:D.ev[i].self,fromPod:h.fromPod,C:h.C,B:h.B,W:h.W})),
+ decisions:Object.keys(S.fmm||{}).map(m=>{const f=S.fmm[m];return{m:+m,b1:f.b1??null,b1rec:f.b1rec||null,b2:f.b2??null,b2s:f.b2s||[],s1:f.s1??null,s1rec:f.s1rec||null,s2:f.s2??null,s2rec:f.s2rec||null,g1:f.g1??null,g1rec:f.g1rec||null}}),
+ compares:S.cmpLog||[],movements:S.mv||[],goals:S.goalLog||[],dreamFlow:S.dflow||{},reflection:{qv:(S.refl&&S.refl.qv)||'R1',ans:(S.refl&&S.refl.ans)||[]},dreams:S.done.map(id=>({id,m:S.doneR[id]})),
+ shield:{bought:D.bought,fees:D.fees,loss:D.lossT,cover:D.covT,self:D.selfT,diff:D.covT-D.fees,full:D.full,part:D.part,max:D.mx?{m:D.mx.m,ev:D.mx.e.id,cover:D.mx.cover}:null},
+ storage:'localStorage（本機）；不自動上傳；清除＝再玩一局確認或清除瀏覽器資料'}}
+// ===== v2.0-b4 完 =====
+
 document.addEventListener('pointerdown',()=>{if(TTS.blocked){TTS.blocked=0;TTS.akey=null;setTimeout(ttsAuto,0)}},true);
 setInterval(()=>{const c=document.getElementById('clock');if(c&&mem.w)c.textContent=Math.floor((Date.now()-mem.w.t0)/1000)},1000);
 load();if(!S||S.v!==7||['title','entry'].includes(S.screen))fresh();else if(S.screen==='summary'&&S.final){S.final.shown=1;mem.sumGate=1}else mem.resume=1;render();ttsInit();
