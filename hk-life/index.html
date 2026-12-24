@@ -637,6 +637,31 @@ body.town #cmpov,body.bg #cmpov{padding-top:calc(var(--hudh,60px) + 6px);align-i
 @media(max-width:700px){.item.mk{display:grid;grid-template-columns:2fr 3fr;column-gap:4px}.item.mk>*{grid-column:1/-1}.item.mk>.btn{grid-column:auto;margin-top:2px;min-height:40px;padding:4px 2px}.item.mk>.btn:first-of-type:last-child{grid-column:1/-1}.item.mk>.btn.cmpa{font-size:13px;margin-top:2px}.card.mk3 p{margin:2px 0}.card.mk3 .muted{font-size:13px}}
 @media(max-width:700px){.cmp1bar{padding:4px 8px;flex-wrap:nowrap;font-size:14px;margin:2px 0}.cmp1bar .btn{min-height:36px;padding:2px 10px;flex:0 0 auto;margin-left:auto}.card.mk3{padding:8px 10px;margin:6px 0}}
 @keyframes c21pop{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}.cmpq.res .pos{display:inline-block;animation:c21pop .45s both}@media(prefers-reduced-motion:reduce){.cmpq.res .pos{animation:none}}
+
+/* ===== v2.0-b5 ===== */
+.t5p{margin-top:6px}.t5p p{margin:4px 0}
+.card.t5c{border-left:4px solid #168781;background:#f4faf8}.card.t5c p{margin:4px 0}
+.v3w section.p3n .sun{margin:6px 0 8px}
+.v3w table.t3n{width:100%;border-collapse:collapse;font-size:11.4px;line-height:1.42;table-layout:fixed}
+.v3w table.t3n td{border-bottom:1px solid #d7e6e8;padding:5px 5px;vertical-align:top}
+.v3w table.t3n tr:first-child td{background:#0b6b63;color:#fff;font-weight:700;font-size:12px}
+.v3w table.t3n td:first-child{width:11%;font-weight:700;color:#0b6b63}
+.v3w table.t3n td:nth-child(2){width:31%}.v3w table.t3n td:nth-child(3){width:27%}.v3w table.t3n td:nth-child(4){width:31%}
+.v3w .q8{display:block;margin-top:3px;color:#4a5d63;font-size:10.6px;line-height:1.38}
+.v3w .self21 p{margin:2px 0;font-size:12px}
+.v3w .t5trial{font-size:10.6px;line-height:1.4;margin:6px 0}
+.v3w .pv5{color:#a0522d;font-size:11px;margin:0 0 4px}
+.cv5row{align-items:center}
+.cv5{position:relative;flex:0 0 250px;display:flex;flex-direction:column;gap:4px}
+.cv5l{position:relative;width:250px;height:170px;border-radius:14px;overflow:hidden;background:#eaf4f2}
+.cv5l .cv5img{width:100%;height:100%;object-fit:cover;display:block}
+.cv5l .cv5img.ph{display:flex;align-items:center;justify-content:center;font-size:64px}
+.cv5av{position:absolute;left:8px;bottom:8px;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cv5av .cv5a{width:56px;height:56px;object-fit:contain}
+.cv5t{font-size:12px;line-height:1.4;color:#fff}.cv5t p{margin:2px 0;color:#fff}
+.cv5c{color:#ffd27a;font-size:13px;margin-right:6px}
+.cv5g{display:inline-block;background:#168781;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px}.cv5g.go{background:#d98c1e}.cv5g.rv{background:#6b7b86}
+.v3w .v3hero-row .cv5 .cv5c,.v3w .cv5 b.cv5c{color:#ffd27a}.v3w .v3hero-row .cv5 .cv5t p{color:#fff}
 </style></head><body>
 <canvas id="town" aria-hidden="true"></canvas><div id="hud" role="banner"></div><main id="app"></main><div id="townui" role="region" aria-label="小鎮操作"></div><button id="sheetT" class="btn sm alt" data-act="sheet" aria-label="收起或展開面板">收起／展開</button><div id="mm" aria-hidden="true"><img data-art="minimap" alt=""><i id="mmdot"></i></div><div id="adm"></div><div id="fx" aria-live="polite"></div>
 <script>
@@ -649,7 +674,7 @@ const DATA={"rules":"V1205-RC8-UI-DICE","jobs":[{"id":"J01","p":"A","s":"O","nam
 const T2S={"並": "并", "乾": "干", "亂": "乱", "佈": "布", "佔": "占", "併": "并", "來": "来", "係": "系", "倉": "仓", "個": "个", "們": "们", "側": "侧", "傘": "伞", "備": "备", "傳": "传", "傷": "伤", "傾": "倾", "僱": "雇", "價": "价", "儀": "仪", "優": "优", "儲": "储", "兌": "兑", "兒": "儿", "內": "内", "兩": "两", "冊": "册", "別": "别", "刪": "删", "則": "则", "剛": "刚", "創": "创", "劃": "划", "劇": "剧", "動": "动", "務": "务", "勞": "劳", "勵": "励", "匯": "汇", "區": "区", "協": "协", "卻": "却", "參": "参", "吳": "吴", "員": "员", "問": "问", "啟": "启", "單": "单", "嗎": "吗", "嘗": "尝", "嚨": "咙", "嚮": "向", "嚴": "严", "國": "国", "圍": "围", "園": "园", "圓": "圆", "圖": "图", "堅": "坚", "報": "报", "場": "场", "塊": "块", "塗": "涂", "壞": "坏", "夠": "够", "夢": "梦", "夥": "伙", "夾": "夹", "娛": "娱", "媽": "妈", "學": "学", "實": "实", "審": "审", "寫": "写", "寵": "宠", "寶": "宝", "將": "将", "專": "专", "尋": "寻", "對": "对", "導": "导", "屜": "屉", "層": "层", "屬": "属", "島": "岛", "師": "师", "帳": "帐", "帶": "带", "幣": "币", "幫": "帮", "幾": "几", "庫": "库", "廚": "厨", "廣": "广", "張": "张", "強": "强", "後": "后", "徑": "径", "從": "从", "復": "复", "愛": "爱", "態": "态", "慣": "惯", "慮": "虑", "慳": "悭", "憶": "忆", "應": "应", "戰": "战", "戲": "戏", "戶": "户", "捨": "舍", "捲": "卷", "掛": "挂", "揀": "拣", "換": "换", "損": "损", "搶": "抢", "摺": "折", "撐": "撑", "撥": "拨", "撿": "捡", "擁": "拥", "擇": "择", "擊": "击", "擋": "挡", "擔": "担", "據": "据", "擬": "拟", "擲": "掷", "擺": "摆", "攝": "摄", "攤": "摊", "數": "数", "斷": "断", "於": "于", "時": "时", "暢": "畅", "暫": "暂", "暱": "昵", "曆": "历", "書": "书", "會": "会", "東": "东", "條": "条", "棄": "弃", "棧": "栈", "業": "业", "構": "构", "樂": "乐", "樑": "梁", "樓": "楼", "標": "标", "樣": "样", "樹": "树", "橋": "桥", "機": "机", "橫": "横", "檔": "档", "檢": "检", "檻": "槛", "櫚": "榈", "欄": "栏", "權": "权", "歡": "欢", "歷": "历", "歸": "归", "氣": "气", "決": "决", "沒": "没", "況": "况", "淨": "净", "減": "减", "測": "测", "準": "准", "溫": "温", "滿": "满", "漁": "渔", "潤": "润", "濕": "湿", "濟": "济", "濱": "滨", "瀏": "浏", "灣": "湾", "為": "为", "無": "无", "熱": "热", "燈": "灯", "燒": "烧", "燙": "烫", "營": "营", "爍": "烁", "爐": "炉", "狀": "状", "獎": "奖", "獨": "独", "獲": "获", "獸": "兽", "現": "现", "環": "环", "產": "产", "畫": "画", "當": "当", "疇": "畴", "疊": "叠", "療": "疗", "發": "发", "盤": "盘", "確": "确", "碼": "码", "磚": "砖", "礎": "础", "礙": "碍", "禮": "礼", "稅": "税", "種": "种", "稱": "称", "積": "积", "穩": "稳", "穫": "获", "競": "竞", "筆": "笔", "節": "节", "範": "范", "築": "筑", "簡": "简", "簽": "签", "籌": "筹", "籠": "笼", "籤": "签", "粵": "粤", "糧": "粮", "紀": "纪", "約": "约", "紅": "红", "紋": "纹", "紙": "纸", "級": "级", "紮": "扎", "細": "细", "紹": "绍", "終": "终", "組": "组", "結": "结", "絡": "络", "給": "给", "統": "统", "經": "经", "綜": "综", "綠": "绿", "維": "维", "網": "网", "線": "线", "編": "编", "練": "练", "縮": "缩", "總": "总", "繞": "绕", "繪": "绘", "繹": "绎", "繼": "继", "續": "续", "義": "义", "習": "习", "聞": "闻", "聲": "声", "職": "职", "聽": "听", "腦": "脑", "腳": "脚", "腸": "肠", "膚": "肤", "臉": "脸", "與": "与", "興": "兴", "舉": "举", "舊": "旧", "舖": "铺", "華": "华", "萬": "万", "葉": "叶", "著": "着", "藍": "蓝", "藝": "艺", "蘿": "萝", "處": "处", "號": "号", "虧": "亏", "螢": "萤", "術": "术", "裏": "里", "補": "补", "裝": "装", "裡": "里", "製": "制", "複": "复", "褲": "裤", "見": "见", "規": "规", "視": "视", "親": "亲", "覺": "觉", "覽": "览", "觀": "观", "訂": "订", "計": "计", "訊": "讯", "討": "讨", "託": "托", "記": "记", "設": "设", "訴": "诉", "診": "诊", "評": "评", "試": "试", "詩": "诗", "話": "话", "該": "该", "詳": "详", "誌": "志", "認": "认", "語": "语", "說": "说", "誰": "谁", "課": "课", "調": "调", "請": "请", "論": "论", "講": "讲", "謝": "谢", "謹": "谨", "證": "证", "識": "识", "議": "议", "護": "护", "讀": "读", "變": "变", "讓": "让", "負": "负", "財": "财", "貨": "货", "販": "贩", "責": "责", "貴": "贵", "買": "买", "貸": "贷", "費": "费", "貼": "贴", "資": "资", "賞": "赏", "賣": "卖", "質": "质", "賺": "赚", "購": "购", "賽": "赛", "贈": "赠", "跡": "迹", "車": "车", "軟": "软", "軸": "轴", "較": "较", "載": "载", "輔": "辅", "輕": "轻", "輛": "辆", "輪": "轮", "輯": "辑", "輸": "输", "轉": "转", "辦": "办", "辭": "辞", "農": "农", "這": "这", "連": "连", "週": "周", "進": "进", "遊": "游", "運": "运", "過": "过", "達": "达", "遠": "远", "適": "适", "遲": "迟", "選": "选", "遺": "遗", "還": "还", "邊": "边", "邏": "逻", "郵": "邮", "鄰": "邻", "醫": "医", "釋": "释", "針": "针", "鈕": "钮", "鉛": "铅", "銀": "银", "銷": "销", "錄": "录", "錢": "钱", "錯": "错", "錶": "表", "鍵": "键", "鎖": "锁", "鎮": "镇", "鏈": "链", "鏡": "镜", "鐘": "钟", "長": "长", "門": "门", "閃": "闪", "閉": "闭", "開": "开", "閒": "闲", "間": "间", "閱": "阅", "闆": "板", "闊": "阔", "關": "关", "闡": "阐", "陰": "阴", "陳": "陈", "陸": "陆", "陽": "阳", "隊": "队", "階": "阶", "際": "际", "隨": "随", "險": "险", "隱": "隐", "雙": "双", "雞": "鸡", "離": "离", "難": "难", "電": "电", "靜": "静", "響": "响", "頁": "页", "頂": "顶", "項": "项", "順": "顺", "須": "须", "預": "预", "頒": "颁", "領": "领", "頭": "头", "頻": "频", "題": "题", "額": "额", "顏": "颜", "願": "愿", "類": "类", "顧": "顾", "顯": "显", "風": "风", "颱": "台", "飛": "飞", "飯": "饭", "飲": "饮", "飾": "饰", "餅": "饼", "養": "养", "餘": "余", "館": "馆", "饋": "馈", "馬": "马", "駁": "驳", "騎": "骑", "驗": "验", "驚": "惊", "驟": "骤", "體": "体", "鬆": "松", "魚": "鱼", "鳥": "鸟", "麵": "面", "麼": "么", "黃": "黄", "點": "点", "齊": "齐", "齒": "齿"};
 // ===== P2-21 總開關：發佈版改為 false，「原型」「測試值」「測試計法」字樣會一次過拿走（v0.9.3：已定名，數學題已審，不再有「暫名」「示範題・待審核」） =====
 const DRAFT_LABELS=false;
-const VER='v2.0-b4';
+const VER='v2.0-b5';
 const DR=(s,alt='')=>DRAFT_LABELS?s:alt;
 const GAME='港生活．講生活';
 const TITLE=()=>DRAFT_LABELS?`${GAME}｜原型 ${VER}`:GAME;
@@ -1652,7 +1677,7 @@ function score(input){
 return{keys,names,level,cost,maxClaim,observe,score}})();
 // ===== v2.0-b1：星盾 V2.2 × FMB 2.0 × 我的財商足跡 V3（Chai 20261216 交接包）=====
 // 規則來源：04_StarShield_V2.2、01_FMB2/fmb2.mjs（照搬運算）、05_財商足跡_V3、00_必須跟進_八項技術修正
-const SSV='SS-2.2',QBV='FQ40-SS2.2-20261216',FMBV='FMB-2.1-pilot',RPV='財商足跡V3-FMB2.1';
+const SSV='SS-2.2',QBV='FQ40-SS2.2-20261216',FMBV='FMB-2.1-pilot',RPV='財商足跡V3-FMB2.1-T12';
 const SS22={E16:-400,E17:-600,E18:-350,E19:-700,E20:-500,E21:-300,E22:-400,E23:-550,E24:-300,E25:-600,E26:-700,E27:-750,E28:-900,E29:-350,E30:-500,E31:-600,E32:-400,E33:-650,E34:-800,E35:-300,E36:-650,E47:-650,E48:-550,E49:-880,E50:-450,E52:-450,E53:-350,E55:-500,E57:-550,E60:-700};
 let AMT0=null;
 // 新局用 V2.2 卡價；舊存檔（沒有 ssv）照舊規則完成，不混用
@@ -2219,7 +2244,7 @@ function adminUI(){const el=document.getElementById('adm');if(!el)return;if(!ADM
 
 // v1.0-rc6.1（H6-P1-1）：快速連按兩下時，第二下（0.45 秒內）不處理，免得落在新畫面同一位置的按鈕上，跳過星幣銀行、夢想燈塔或確認步驟
 let TAP0=0;
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.disabled)return;const a=b.dataset.act;if(!ACT[a]&&a!=='say')return;if(ev.isTrusted){const n=performance.now();if(n-TAP0<450)return;TAP0=n}if(a==='say'){speak(b.dataset.t||readEl(b.closest('.rd')));return}if(a!=='reset')mem.rs=0;ACT[a](b.dataset.arg);render();if(!['cart','dep','wd','wdc','cat','att','dd','dpc','fsel','shieldc','lang','enter','leave','av','flat','chat','jump','mode','ar','print','rounds','grade','vh','adm','noanim','mpg','dpg','stab','bz','hinfo','fxok','tipx','dleave','dskip','dice','toastx','sfx','ctlok','deck','repjson','cmpp','cmpn','cmpq','cmpk','cmpx','cmpo','cmpadd','cmpgo','cmpw','tcode','tlock'].includes(a))window.scrollTo(0,0)});
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-act]');if(!b||b.tagName==='SELECT'||b.disabled)return;const a=b.dataset.act;if(!ACT[a]&&a!=='say')return;if(ev.isTrusted){const n=performance.now();if(n-TAP0<450)return;TAP0=n}if(a==='say'){speak(b.dataset.t||readEl(b.closest('.rd')));return}if(a!=='reset')mem.rs=0;ACT[a](b.dataset.arg);render();if(!['cart','dep','wd','wdc','cat','att','dd','dpc','fsel','shieldc','lang','enter','leave','av','flat','chat','jump','mode','ar','print','rounds','grade','vh','adm','noanim','mpg','dpg','stab','bz','hinfo','fxok','tipx','dleave','dskip','dice','toastx','sfx','ctlok','deck','repjson','cmpp','cmpn','cmpq','cmpk','cmpx','cmpo','cmpadd','cmpgo','cmpw','tcode','tlock','t5x','lhx','rkx'].includes(a))window.scrollTo(0,0)});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&FX.q.length){fxNext()}});
 document.addEventListener('input',ev=>{const t=ev.target;if(!S||(t.id!=='nick'&&t.id!=='sid'))return;const v=clIn(t.value);if(t.id==='nick')S.nick=v;else S.sid=v;save()});
 
@@ -2419,7 +2444,7 @@ function sha256(s){const K=[],H=[];let p=2,i=0;const frac=x=>((x-Math.floor(x))*
   h=[(h[0]+a)|0,(h[1]+bb)|0,(h[2]+c)|0,(h[3]+d)|0,(h[4]+e)|0,(h[5]+f)|0,(h[6]+g)|0,(h[7]+hh)|0]}
  return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
 function tchCheck(code){let h=TCH.salt+'|'+String(code||'').trim().toUpperCase();for(let i=0;i<1500;i++)h=sha256(h);return h===TCH.h}
-const teacherWant=()=>!!(ADMIN||/[?&]teacher=1(&|$)/.test(location.search));
+const teacherWant=()=>!!(ADMIN||/[?&]teacher=1(&|$)/.test(location.search)||/teacher/.test(location.hash||''));
 Object.assign(ACT,{tcode(){const el=document.getElementById('tcode'),v=el?el.value:'';if(tchCheck(v)){TCH.ok=true;mem.tmsg=''}else{TCH.ok=false;mem.tmsg='口令不正確，請再試。'}},tlock(){TCH.ok=false;mem.tmsg=''}});
 function v3View(){const want=teacherWant(),Tk=want&&TCH.ok,pages=v3Pages(Tk);
  const gate=!want?'':Tk?`<div class="tgate ok">已開啟教師附錄，共 6 頁。${B('tlock','收起教師附錄','sm alt')}</div>`:`<div class="tgate"><label for="tcode"><b>教師附錄（第 5、6 頁）</b>　須輸入教師口令才顯示。</label><span class="tgr"><input id="tcode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" aria-label="教師口令">${B('tcode','確認','sm')}</span>${mem.tmsg?`<span class="neg" role="alert">${mem.tmsg}</span>`:''}</div>`;
@@ -2524,7 +2549,7 @@ function self21(D){const RF=(S.refl&&S.refl.ans)||[],qv=S.refl&&S.refl.qv;if(!(q
  let dd='';if(q1!=null&&q1<5){const k=REFLK[q1];if(k==='G'){const ids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]),last=ids[ids.length-1],s=last&&dreamStory(last),a=s?s.adds.map(x=>x.add):[];
    dd=s&&a.length>=2&&sameAll(a)?`${ids.length>1?`${dMake(ids[0])}後，你又`:'你'}連續${CNQ(a.length)}個月各留起 ${NUM(a[0])} 星幣，${s.extra>0?`再付 ${NUM(s.extra)} 星幣就`:'剛好夠'}${dMake(last)}。`:act21('G',D)}else dd=act21(k,D)}
  const nx=q2!=null?`你想試試${TRY21[REFLK[q2]]}。${STEP21[REFLK[q2]]}`:'';return{me,do:dd,nx}}
-function v3Pages(teacher){const D=v3Data(),sc=D.sc,fm=D.fm,j=job(),N=teacher?6:4,b=band(),gr=GRADES[S.grade]||'',ms=fm.input.months,PNr='儲備',nR=R();
+function v3Pages_b4(teacher){const D=v3Data(),sc=D.sc,fm=D.fm,j=job(),N=teacher?6:4,b=band(),gr=GRADES[S.grade]||'',ms=fm.input.months,PNr='儲備',nR=R();
  const aw=AWARDS.map(a=>({...a,on:!!sc.aw[a.k]})).sort((x,y)=>(y.on?1:0)-(x.on?1:0));
  const sel=S.done.map(id=>byId(DATA.dreams,id)).sort((x,y)=>DG(y)-DG(x));const hero=sel.length?DART(sel[0],'v3hero'):I('av_'+AV[S.av||0][0],'v3hero');
  const named=fm.display!=='本局觀察'&&fm.display!=='本局傾向';
@@ -2619,7 +2644,7 @@ function v3Pages(teacher){const D=v3Data(),sc=D.sc,fm=D.fm,j=job(),N=teacher?6:4
  <p class="sm"><b>數學與財商</b>　收支加減、差價與機會成本。預留不重扣，轉存不改變總資產。</p>
  <p class="sm">資料來源　${VER}／局號 ${S.gameId}／星盾 ${SSV}／題庫 ${QBV}／量度 ${FMBV}／報告 ${RPV}／操作 ${V3OPV}／反思 ${(S.refl&&S.refl.qv)||'R1'}${S.fmbLock?`／結果鎖定於 ${(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`)(new Date(S.fmbLock.at))}`:''}。資料只存本機瀏覽器，不自動上傳；按「再玩一局」並確認即清除。教師附錄須輸入教師口令才顯示；這只是課堂用的簡單門檻，正式版須由平台帳戶核實教師身分。</p>${v3Foot(6,N)}</section>`;
  return [p1,p2,p3,p4,p5,p6]}
-function v3Json(){const D=v3Data(),fm=D.fm;return{schema:'hkl-report-3',versions:{game:VER,rules:SSV,questions:QBV,fmb:FMBV,report:RPV,ops:V3OPV,refl:(S.refl&&S.refl.qv)||'R1'},gameId:S.gameId,band:band(),grade:GRADES[S.grade],mode:S.mode||'solo',rounds:R(),job:S.job,pri:S.pri,sec:S.sec,wage:S.wage,
+function v3Json_b4(){const D=v3Data(),fm=D.fm;return{schema:'hkl-report-3',versions:{game:VER,rules:SSV,questions:QBV,fmb:FMBV,report:RPV,ops:V3OPV,refl:(S.refl&&S.refl.qv)||'R1'},gameId:S.gameId,band:band(),grade:GRADES[S.grade],mode:S.mode||'solo',rounds:R(),job:S.job,pri:S.pri,sec:S.sec,wage:S.wage,
  score:{F:+f1(D.sc.F),D:+f1(D.sc.D),P:+f1(D.sc.PS),H:+f1(D.sc.HS),T:+f1(D.sc.T)},awards:AWARDS.filter(a=>D.sc.aw[a.k]).map(a=>a.k),
  fmb:{code:fm.code,display:fm.display,reason:fm.reason,tie:fm.tie,single:fm.single||null,changes:fm.changes,hidden:fm.hidden||null,legacy:!!fm.legacy,lockedAt:S.fmbLock?S.fmbLock.at:null,rows:fm.rows,input:fm.input},
  months:D.H.map((h,i)=>({m:i+1,rv:SSV,ev:h.ev,shield:h.shield,fee:h.shield?CFG.premium:0,insured:!!h.insurable,loss:D.ev[i].loss,cover:h.cover,self:D.ev[i].self,fromPod:h.fromPod,C:h.C,B:h.B,W:h.W})),
@@ -2628,6 +2653,213 @@ function v3Json(){const D=v3Data(),fm=D.fm;return{schema:'hkl-report-3',versions
  shield:{bought:D.bought,fees:D.fees,loss:D.lossT,cover:D.covT,self:D.selfT,diff:D.covT-D.fees,full:D.full,part:D.part,max:D.mx?{m:D.mx.m,ev:D.mx.e.id,cover:D.mx.cover}:null},
  storage:'localStorage（本機）；不自動上傳；清除＝再玩一局確認或清除瀏覽器資料'}}
 // ===== v2.0-b4 完 =====
+
+
+// ===== v2.0-b5：CHAI 20261223「b4 驗收補充／FMB 2.1」=====
+// 規格來源：CHAI_b4_FMB21.pdf（11 頁）、01_逐項回填.csv、00_交接說明.txt、B2_100.csv。
+// 不變：遊戲經濟、薪金、夢想價目、四星計法、星盾 V2.2、五回合基準；正式 FMB 結果及稱號不被試算覆蓋。
+const A07J={"J01": "按月列出收支，圈出餘額變化最大的一月，查明原因。", "J02": "設計一條付款前的規則，試試剛夠錢和差一元兩種情況。", "J03": "用同一次事件比較有盾和無盾的自付額，只改一個條件。", "J04": "把一筆工程費分成材料和預備金，試算材料漲價後的差額。", "J05": "把看病和物品維修分開，核對哪筆能由星盾分擔。", "J06": "把必要用品按急切程度排序，留一筆錢應付臨時需要。", "J07": "用圖畫向同學說明預留和付款的分別。", "J08": "替社區活動找一個免費方案，再檢查交通費。", "J09": "為動物照顧站分開日常飼料和突發診療的預算。", "J10": "先列照顧對象每天必需的物品，再安排娛樂。", "J11": "比較兩種軟件實際使用兩個月的費用。", "J12": "算一算印十本書的總成本及每本成本。", "J13": "把家具分為入住前必需和可以稍後添置兩組。", "J14": "比較外景與室內拍攝，把交通和器材都算進去。", "J15": "比較租用與製作佈景的費用，考慮會用多少次。", "J16": "核對期初餘額加收入減支出，能否對上月末總額。", "J17": "找出星盾條件中的受保項目和代付上限，各舉一例。", "J18": "把場租和交通相加，看看還能否留下應急費。", "J19": "由出發日倒數，算出每月最少要留多少旅費。", "J20": "比較大量購入的單價和未用完的浪費。", "J21": "把安全檢查列為必要開支，再比較兩個報價。", "J22": "比較即時維修和延後維修可能增加的支出。", "J23": "用同一份菜單計算每人食材成本。", "J24": "比較修理和更換機器在半年內的總費用。", "J25": "列出可預計的保養費及突發維修費，分開準備。", "J26": "記錄三次觀察的交通與材料費，估算下次需要。", "J27": "設計兩條路線，連同車費比較每人的花費。", "J28": "把種子的一次支出和每月養護費分開記錄。", "J29": "比較建造費和每月節省的費用，算算五個月的影響。", "J30": "列出不能省略的安全裝備，再分配餘下經費。"};
+const A08G={"FQ1-01": "試把車費放在另一個袋，餘下 6 元才用來買別的東西。", "FQ1-02": "想一想，哪一件事不能等到明天？", "FQ1-03": "買了較便宜的一支，還可留下 2 元。", "FQ1-04": "先想想你要的是和朋友玩，還是一定要買門票。", "FQ1-05": "試畫四個小格，每放入 1 元就塗一格。", "FQ1-06": "先問家人哪雙鞋合腳，買好後再慢慢儲。", "FQ1-07": "畫十個圓，塗好八個，看看還有幾個。", "FQ1-08": "把卡的錢放好，再看看還有沒有錢買小食。", "FQ1-09": "先指一指清單上有沒有這件事。", "FQ1-10": "出門前看天氣，就像抽卡前想想可以怎樣準備。", "FQ2-01": "試把小食費改成 19 元，看看哪一筆錢會不夠。", "FQ2-02": "先圈出不能少的支出，再找一筆剛好可省下的錢。", "FQ2-03": "要比較付款時的價錢，不要只看減了多少。", "FQ2-04": "兩個人都想留下錢，先算每人最多能花多少。", "FQ2-05": "把需要、儲蓄和自由使用的錢分成三份。", "FQ2-06": "每星期補回 10 元，要多久才可補回 80 元？", "FQ2-07": "試在日曆上標出四次存款。", "FQ2-08": "今天若花 15 元，到期便會差 5 元。", "FQ2-09": "把醫療和物品分成兩張單據，逐張看保障範圍。", "FQ2-10": "試算一下，若今月要自己付款，手上的錢夠嗎？", "FQ3-01": "400－120－80－100＝100。帳面餘款不等於可自由花費。", "FQ3-02": "把錢從儲蓄轉到錢包，總額有沒有改變？", "FQ3-03": "甲的折後價是 160 元。運費若少 5 元，兩店便同價。", "FQ3-04": "每小時連交通平均 45 元。先統一比較時數。", "FQ3-05": "以 10 元作保底，餘款較多的一週再調高。", "FQ3-06": "借用解決了期限問題。急修多花的 300 元還值得嗎？", "FQ3-07": "試在第 2 個月核對是否已多儲 240 元。", "FQ3-08": "今天最多能花 60 元。多花 20 元，就要另找方法補足。", "FQ3-09": "先分受保和不受保。若連當月星盾費也計算，合共付 360。", "FQ3-10": "試用同一事件分別計算有、沒有星盾時還剩多少。", "FQ4-01": "把已指定的 600 元再花一次，就會影響下週交費。", "FQ4-02": "削減娛樂和降低本月儲蓄的影響不同，還要重算旅行達標日。", "FQ4-03": "甲為 90×5＋80，乙為 85×6。改用一個月，結果會怎樣？", "FQ4-04": "不支援所需格式的方案，價格再低也未能完成工作。", "FQ4-05": "以較低餘款設固定額，再用額外收入縮短期限。", "FQ4-06": "補回期間再有急用，手上還有多少可動用資金？", "FQ4-07": "前四個月每月 375 元，提早分擔最後兩個月的壓力。", "FQ4-08": "350 元比可用空間多 150 元。要維持原期，就要另省 150 元。", "FQ4-09": "連星盾費共付 430。上限使實際自付超過醫療費一成。", "FQ4-10": "同時列出沒出事與大額受保損失兩種情況，比較當時能否承擔。"};
+
+const PV5=(()=>{try{return /[?&]preview=1(&|$)/.test(location.search)||/preview/.test(location.hash||'')}catch(e){return false}})();
+// ---------- A01／A02：收支安排 2.1 試算（只供教師核對，不覆蓋正式結果）----------
+const B5T=(()=>{const keys=FMB21.keys,ge=FMB21.ge,eq=(a,b)=>Math.abs(a-b)<1e-9;
+ function bRow(input){const q=input.answers?.B??['M','M'],n=q.filter(t=>t==='Y'||t==='N').length,ok=q.filter(t=>t==='Y').length;
+  // K：兩題均明確作答才計算；每題答對 2 分；「不確定」或略過不當答錯。A：0 月只列事實、1 月只列單次例子（不計 A／C），2 月只試算，3 月起才可排序
+  const K=n===2?2*ok:null;const vm=input.months.filter(m=>m.b2===0||m.b2===1),v=vm.length,s=vm.filter(m=>m.b2===1).length;
+  const A=v>=2?4*s/v:null,C=K!=null&&A!=null?(K+A)/2:null,stage=v===0?'facts':v===1?'single':v===2?'trial':'rank';
+  const eligible=stage==='rank'&&ok>=1&&C!=null&&ge(A,2.5)&&ge(C,2.5);
+  return{k:'B',q,n,ok,K,A,C,valid:v,succ:s,months:vm.map(m=>({m:m.m,ok:m.b2})),stage,eligible,prominent:eligible&&ge(C,3.4),level:C==null?null:FMB21.level(C),counts:[null,v],rates:[null,v?s/v:null]}}
+ function evaluate(input){const base=FMB21.evaluate(input),rows=base.rows.map(r=>r.k==='B'?bRow(input):r),total=base.total,months=input.months;
+  const rank=rows.filter(x=>x.eligible).sort((a,b)=>b.C-a.C||keys.indexOf(a.k)-keys.indexOf(b.k));
+  let code='XX',reason='支持範疇不足',tie=[],single=null;
+  if(!input.complete||input.rounds!==months.length)reason='本局未完成';
+  else if(total<8||rows.some(x=>x.n===0))reason='明確答案不足';
+  else if(rank.length===5&&rank[0].C-rank[4].C<.8-1e-9){code='BA';reason='五域均有支持且接近'}
+  else if(rank.length>2&&eq(rank[1].C,rank[2].C)){tie=rank.filter(x=>eq(x.C,rank[1].C)).map(x=>x.k);reason='分界並列'}
+  else if(rank.length>=2){code=keys.filter(k=>rank.slice(0,2).some(x=>x.k===k)).join('');reason='兩域有支持'}
+  else if(rank.length===1){single=rank[0].k;reason='只有一域有支持'}
+  return{version:'FMB-2.1-B-trial',rows,total,code,reason,tie,single,top:rank.map(x=>x.k)}}
+ function score(input){const out=evaluate(input),changes=[];
+  for(const k of keys)for(let i=0;i<2;i++){const t=input.answers?.[k]?.[i];if(t!=='Y'&&t!=='N')continue;const q=input.answers[k].slice();q[i]=t==='Y'?'N':'Y';
+   const alt=evaluate({...input,answers:{...input.answers,[k]:q}});if(alt.code!==out.code||alt.single!==out.single||alt.tie.join()!==out.tie.join())changes.push(k+(i+1))}
+  const r={...out,changes,display:out.code==='XX'?'本局觀察':changes.length?'本局傾向':FMB21.names[out.code]};
+  try{const ev=fmbEvidence(r,input.months);if((r.code!=='XX'||r.single)&&!ev.ok){r.display='本局觀察';r.hidden=ev.why}}catch(e){}
+  return r}
+ return{bRow,evaluate,score}})();
+const STAGE5={facts:'0 個月：只列事實',single:'1 個月：單次例子',trial:'2 個月：只試算，不排序',rank:'3 個月或以上：可參與強項排序'};
+function b5Trial(fm){try{const t=B5T.score(fm.input),b=t.rows.find(x=>x.k==='B'),o=fm.rows.find(x=>x.k==='B');
+ const same=t.code===fm.code&&(t.single||null)===(fm.single||null)&&t.tie.join()===fm.tie.join()&&t.display===fm.display;
+ // B1 只作說明：逛完市集後，仍保留預留款的月份
+ const b1=[],b1no=[];for(const m of fm.input.months){const f=(S.fmm||{})[m.m]||{},c=f.b1rec?f.b1rec.commit:null;if(c>0){(m.b1===1?b1:b1no).push(m.m)}}
+ return{version:'FMB-2.1-B-trial',B:b,official:{code:fm.code,display:fm.display,tie:fm.tie,single:fm.single||null,B:{K:o.K,A:o.A,C:o.C,eligible:o.eligible}},code:t.code,display:t.display,reason:t.reason,tie:t.tie,single:t.single,changes:t.changes,hidden:t.hidden||null,same,b1Kept:b1,b1Used:b1no}}catch(e){return{error:String(e)}}}
+
+// ---------- 主動改目標：先記調整，再用新額核對（A01 第 02 點）----------
+(function(){const _gs=ACT.gset;ACT.gset=function(a){const g=S.goal,was=g&&!g.done?{id:g.id,fund:EAR21()}:null;_gs.call(this,a);const n=S.goal;
+ if(was&&n&&n.id!==was.id){const f=FM();f.b2adj=(f.b2adj||[]).concat([{from:was.id,fundBefore:was.fund,to:n.id,fundAfter:EAR21()}])}}})();
+
+// ---------- 教學提示紀錄（A04／A05）：已展示、主動展開、確認結果；不加分 ----------
+function t5rec(kind,key,data,exp){S.teach=S.teach||[];const id=`${S.gameId}-r${S.round}-${kind}-${key}`;let e=S.teach.find(x=>x.id===id);
+ if(!e){e={id,r:S.round,kind,key,shown:true,expanded:false,confirmed:null,data:data||null};S.teach.push(e)}else if(data&&!e.confirmed)e.data=data;if(exp)e.expanded=true;return e}
+const t5open=(kind,key)=>!!(S.teach||[]).find(x=>x.id===`${S.gameId}-r${S.round}-${kind}-${key}`&&x.expanded);
+function t5confirm(kinds,res){(S.teach||[]).filter(x=>x.r===S.round&&kinds.includes(x.kind)&&!x.confirmed).forEach(x=>{x.confirmed=res})}
+(function(){const _b=ACT.buy;ACT.buy=function(a){const r=S.r,was=r&&r.bought;_b.call(this,a);if(r&&!was&&r.bought)t5confirm(['unit','opp','cart'],{cashAfter:S.cash,spent:r.spent||0,cart:r.cart.slice()})};
+ const _s=ACT.shield;ACT.shield=function(a){const r=S.r,was=r&&r.shield!=null;_s.call(this,a);if(r&&!was&&r.shield!=null)t5confirm(['risk'],{shield:r.shield,cashAfter:S.cash})};
+ const _d=ACT.dskip;ACT.dskip=function(a){const was=S.screen;_d.call(this,a);if(was==='dream'&&S.screen!=='dream')t5confirm(['lh','phd'],{fund:(S.goal&&!S.goal.done)?EAR21():0,goal:S.goal?S.goal.id:null,paid:S.done.filter(id=>S.doneR[id]===S.round)})}})();
+Object.assign(ACT,{
+ t5x(a){if(S.screen!=='market'||!S.r||S.r.bought)return;t5rec('unit',String(a||''),null,true)},
+ lhx(){if(S.screen!=='dream')return;t5rec('lh','f',null,true)},
+ rkx(){if(S.screen!=='shield'||!S.r||S.r.shield!=null)return;t5rec('risk','f',null,true)}});
+const r1=v=>{const x=Math.round(v*10)/10;return Number.isInteger(x)?String(x):x.toFixed(1)};
+
+// ---------- A03：比較目的自選三項；A04：初中差價、每星成本、機會成本 ----------
+function unit5(e){const A=byId(DATA.market,e.a),Bm=byId(DATA.market,e.b),u=m=>m.price===0?`「${m.name}」免費`:m.st===0?`「${m.name}」沒有快樂星，不計每星成本`:`「${m.name}」每星 ${r1(m.price/m.st)} 星幣`;
+ const lines=[`${u(A)}；${u(Bm)}。`];const lo=e.sa<=e.sb?A:Bm,hi=lo===A?Bm:A;
+ if(lo.st>0&&hi.st>lo.st&&lo.price<hi.price)lines.push(`若只需 ${lo.st} 粒星，「${lo.name}」仍可少付 ${$(hi.price-lo.price)}。`);
+ return lines}
+function opp5(e){const base=cmpBase(e),A=byId(DATA.market,e.a),Bm=byId(DATA.market,e.b),g=S.goal&&!S.goal.done?S.goal:null,dn=dreamNow();
+ const la=base-A.price,lb=base-Bm.price;
+ if(!g)return{la,lb,t:`你現在可用 ${$(base)}。選「${A.name}」剩 ${$(la)}；選「${Bm.name}」剩 ${$(lb)}。少花的錢可以留給夢想或應急。`};
+ const nm=byId(DATA.dreams,g.id).name,f=l=>l<0?'星幣不夠':l>=g.D&&!dn?'今天可以完成':`還差 ${$(Math.max(0,g.D-l))}`;
+ return{la,lb,goal:g.id,D:g.D,t:`你有 ${$(base)}，「${nm}」要 ${$(g.D)}。選「${A.name}」剩 ${$(la)}，${f(la)}。選「${Bm.name}」剩 ${$(lb)}，${f(lb)}。你想先完成哪件事？`}}
+function cmpView(){const c=mem.cmp,e=cmpCur();if(!c||!e)return'';const J=band()==='J',b=band()||'S',A=byId(DATA.market,e.a),Bm=byId(DATA.market,e.b),base=cmpBase(e),r=S.r;
+ const col=m=>{const left=base-m.price,can=left>=0&&(m.rep||!S.owned[m.id]),inC=r.cart.includes(m.id);
+  return `<div class="cmpc${e.pick===m.id?' on':''}"><div class="cmpim">${I(m.id,'ci4')}</div><b class="cmpn">${m.name}</b>
+  <div class="cmprow"><span>價錢</span><b>${m.price===0?'免費':$(m.price)+' 星幣'}</b></div><div class="cmprow"><span>快樂星</span><b>★×${m.st}</b></div><div class="cmprow"><span>${J?'買完還剩':'購買後餘額'}</span><b class="${left<0?'neg':''}">${$(left)}</b></div>
+  ${B('cmpk',inC?'保留這件':'選這件','sm',!can,m.id)}</div>`};
+ const pur=`<div class="cmpw" role="group" aria-label="比較目的"><span class="rd">${J?'這次我想：':'這次比較，我：'}</span>${[['save','想少花一點'],['star','想得到更多星'],['other','只喜歡這款']].map(([k,t])=>`<button class="chip${e.purpose===k?' on':''}" aria-pressed="${e.purpose===k}" data-act="cmpw" data-arg="${k}">${t}</button>`).join('')}<span class="muted">（可以不選；不選或只喜歡這款都不扣分）</span></div>`;
+ let mid='';
+ if(c.step==='gate')mid=`<div class="cmpq"><p class="rd">想先做個小挑戰，還是直接看結果？兩樣都可以。${SAYB}</p><div class="tabs pick two2">${B('cmpgo','小挑戰','alt','','chal')}${B('cmpgo','直接看結果','alt','','res')}</div></div>`;
+ else if(c.step==='chal'||c.step==='obj'){const ch=cmpChal(e,c.step==='obj');
+  mid=`<div class="cmpq"><p class="rd"><b>${ch.type==='open'?'想一想':'小挑戰'}</b>　${ch.q}${SAYB}</p><div class="tabs pick">${ch.opts.map(([v,t])=>B('cmpq',t,'alt','',v)).join('')}</div>
+  <p class="muted">${ch.type==='open'?'沒有標準答案，選你真正的想法。':e.revealed?'這一組已看過結果，這次只當練習，不計入紀錄。':'答完才會顯示結果。'}</p>
+  <div class="tabs pick">${ch.type==='open'&&(b==='JS'||b==='SS')?B('cmpgo','想試計算題','sm alt','','obj'):''}${B('cmpgo','不答了，直接看結果','sm alt','','res')}</div></div>`}
+ else{const fb=c.fb?`<b class="${c.fb.ok?'pos':'neg'}">${c.fb.ok?'答對了！':`正確答案是 ${c.fb.right}。`}</b>　`:'';
+  let teach='';
+  if(b==='JS'){// 初中：先顯示差價（上一句），再按「看看每粒星的成本」展開；只在看結果後顯示，免得提早透露小挑戰答案
+   const op=opp5(e),un=unit5(e),open=t5open('unit',e.id);t5rec('unit',e.id,{a:e.a,b:e.b,pa:e.pa,pb:e.pb,sa:e.sa,sb:e.sb,lines:un,opp:op.t,la:op.la,lb:op.lb});
+   teach=`<div class="t5p">${open?`<p class="rd"><b>每粒星的成本</b>　${un.join('')}${SAYB}</p><p class="rd"><b>機會成本</b>　${op.t}${SAYB}</p>`:B('t5x','看看每粒星的成本','sm alt','',e.id)}</div>`}
+  mid=`<div class="cmpq res" aria-live="polite"><p class="rd">${fb}${cmpSay(e)}${SAYB}</p>${teach}${e.revealed&&!e.chal&&!c.fb?`<div class="tabs pick">${B('cmpgo','試試小挑戰（只當練習）','sm alt','','chal')}</div>`:''}</div>`}
+ return `<div id="cmpov" role="dialog" aria-modal="true" aria-label="比一比"><div class="cmpb c21"><h3>比一比</h3><div class="cmp21">${col(A)}${col(Bm)}</div>${pur}${mid}<div class="foot cmpf">${B('cmpk','兩件都不選','alt','','none')}${B('cmpx','關閉','alt')}</div></div></div>`}
+// 購物車：低小保留「還剩多少」；高小加「還差多少」；初中只顯示一句對夢想的影響
+function marketCard(){const r=S.r,b=band()||'S',J=b==='J',tot=cartTotal(),c1=mem.cmp1&&byId(DATA.market,mem.cmp1),n=(S.cmpLog||[]).filter(x=>x.r===S.round).length,g=S.goal&&!S.goal.done?S.goal:null,gn=g?byId(DATA.dreams,g.id).name:'',left=S.cash-tot;
+ const gap=g?(left>=g.D&&!dreamNow()?`仍夠付「${gn}」`:`距離「${gn}」還差 ${$(Math.max(0,g.D-left))} 星幣`):'';
+ let line;
+ if(b==='JS'&&r.cart.length){line=g?`買完還剩 <b>${$(Math.max(0,left))}</b> 星幣，${gap}。`:`買完還剩 <b>${$(Math.max(0,left))}</b> 星幣；這局未選主目標。`;t5rec('cart','c',{tot,left,goal:g?g.id:null,D:g?g.D:null})}
+ else line=r.cart.length?`已選 ${$(tot)} 星幣，買完後還剩 <b>${$(Math.max(0,left))}</b> 星幣${goalFund()?`（其中 ${$(goalFund())} 已為夢想預留）`:''}${b==='S'&&g?`；${gap}`:''}。`:`你現在有 ${$(S.cash)} 星幣${goalFund()?`，其中 ${$(goalFund())} 已為夢想預留`:''}${b==='S'&&g?`；距離「${gn}」還差 ${$(Math.max(0,g.D-S.cash))} 星幣`:''}。`;
+ return `<div class="card mk3"><p class="rd">${line}${SAYB}</p>
+ ${c1?`<p class="cmp1bar" role="status">已選「<b>${c1.name}</b>」，再選一件比較。${B('cmpadd','取消','sm alt','',c1.id)}</p>`:`<p class="muted">${innerWidth<700?'想比較，就在兩件商品按「＋加入比較」。':J?'可以直接按「選擇」。想比一比，就在兩樣東西按「＋加入比較」。':'可以直接按「選擇」購物；想比較，就在兩件商品按「＋加入比較」。'}${n?`（本月已比較 ${n} 次）`:''}</p>`}</div>`}
+
+// ---------- A05：高中——夢想燈塔「比較未來幾個月」、星盾站「風險承受」、月結「確定／可能」；A09：博士進修提示 ----------
+const ins5=(html,add)=>{if(!add)return html;let i=html.indexOf('<!--pbx-->'),L=10;if(i<0){i=html.indexOf('</h2>');L=5}return i<0?add+html:html.slice(0,i+L)+add+html.slice(i+L)};
+const left5=()=>Math.max(0,R()-S.round);
+function phd5(){const d=byId(DATA.dreams,'D15'),X=left5()*CFG.phdPlus;return{X,t:`本局餘下月份可多收 ${$(X)} 星幣。進修也可以是你想完成的夢想。`,price:DG(d)}}
+function lh5(){const g=S.goal&&!S.goal.done?S.goal:null,f=FM(),L=[],R5=R(),k=left5();
+ if(g){const P=EAR21(),pct=Math.round(P/g.D*100),owe=Math.max(0,g.D-P),n=f.L==null?R5-S.round+1:R5-S.round,nm=byId(DATA.dreams,g.id).name;
+  L.push(`<b>目標進度</b>　「${nm}」目標 ${$(g.D)}，已預留 ${$(P)}，進度 ${pct}%。`+(owe===0?'預留已足夠。':n>1?`尚差 ${$(owe)}，餘下${CNQ(n)}次可各留 ${$(Math.ceil(owe/n))}。`:`尚差 ${$(owe)}。${n===1?'這是最後一次預留機會。':'本局已沒有預留機會。'}`))}
+ else L.push('<b>目標進度</b>　未選主目標。選了主目標後，這裏會計算還差多少。');
+ const phd=S.done.includes('D15'),house=S.done.includes('D16');
+ if(phd){const m=S.doneR.D15,kk=Math.max(0,R5-m);L.push(`<b>長期成本</b>　第 ${m} 月完成博士進修，餘下${CNQ(kk)}個月每月多 ${CFG.phdPlus}，合共 ${$(kk*CFG.phdPlus)}。五回合價格 ${$(DG(byId(DATA.dreams,'D15')))}，局內仍相差 ${$(Math.max(0,DG(byId(DATA.dreams,'D15'))-kk*CFG.phdPlus))}。另有夢想成就，遊戲結局也不是人生的終點。`)}
+ else{const p=phd5();L.push(`<b>長期成本</b>　若本月完成博士進修（${$(p.price)}），餘下${CNQ(k)}個月每月多 ${CFG.phdPlus}，合共 ${$(p.X)}，局內仍相差 ${$(Math.max(0,p.price-p.X))}。另有夢想成就，遊戲結局也不是人生的終點。`)}
+ if(!house){const hp=DG(byId(DATA.dreams,'D16')),cut=CFG.living-Math.max(CFG.livingMin,CFG.living-CFG.houseCut);L.push(`<b>同樣計法</b>　港島小屋 ${$(hp)}：若本月完成，餘下${CNQ(k)}個月每月少付 ${cut}，合共 ${$(k*cut)}。`)}
+ L.push(`<span class="muted">確定效果：薪金、生活費、已完成夢想的每月效果。可能發生：命運卡、小店骰子，不能預知，所以不計入上面的數字。</span>`);
+ return L}
+(function(){const _dr=VIEW.dream;VIEW.dream=function(){let h=_dr.call(this),add='';const b=band()||'S',d=mem.dd&&byId(DATA.dreams,mem.dd);
+ if(d&&d.id==='D15'&&!S.done.includes('D15')){const p=phd5();t5rec('phd','D15',{X:p.X,round:S.round});add+=`<div class="card t5c"><p class="rd"><b>博士進修</b>　${p.t}${SAYB}</p></div>`}
+ if(b==='SS'){const open=t5open('lh','f'),L=lh5();t5rec('lh','f',{lines:L.map(x=>x.replace(/<[^>]+>/g,''))});add+=`<div class="card t5c">${open?L.map(x=>`<p class="rd">${x}</p>`).join(''):`<p class="rd">想看看選擇對未來幾個月的影響？${SAYB}</p>${B('lhx','比較未來幾個月','sm alt')}`}</div>`}
+ return ins5(h,add)}})();
+function risk5(){const av=freeCash(),p=CFG.premium,c=FMB21.cost(600,true,true),un=230;
+ return{av,lines:[`可用 ${$(av)} 星幣（已扣除夢想預留）。假設遇上受保損失 600：不買要自付 600，餘 ${$(av-600)}${av-600<0?`，差 ${$(600-av)}`:''}；已買則共付 ${p}＋${c.self}，餘 ${$(av-p-c.self)}。`,`沒遇事仍付 ${p}，餘 ${$(av-p)}。若是物品維修（例如 ${un}），星盾不分擔：買了餘 ${$(av-p-un)}，不買餘 ${$(av-un)}。`],self600:c.self}}
+(function(){const _sh=VIEW.shield;VIEW.shield=function(){const h=_sh.call(this),r=S.r;if((band()||'S')!=='SS'||!r||r.shield!=null)return h;
+ const open=t5open('risk','f'),k=risk5();t5rec('risk','f',{av:k.av,lines:k.lines});
+ return ins5(h,`<div class="card t5c">${open?`<p class="rd"><b>風險承受</b>　${k.lines.join('')}${SAYB}</p><p class="muted">以上只是假設，不代表本月會發生；揭卡前不知道會抽到甚麼。</p>`:`<p class="rd">想先算算自己能承受多少損失？${SAYB}</p>${B('rkx','比較有沒有星盾','sm alt')}`}</div>`)}})();
+(function(){const _st=VIEW.settle;VIEW.settle=function(){const h=_st.call(this);if((band()||'S')!=='SS'||S.round>=R())return h;
+ const sal=(S.wage||0)+(S.done.includes('D15')?CFG.phdPlus:0),liv=S.done.includes('D16')?Math.max(CFG.livingMin,CFG.living-CFG.houseCut):CFG.living;
+ return ins5(h,`<div class="card t5c"><p class="rd"><b>下月確定的收支</b>　薪金 ${$(sal)}、生活費 ${$(liv)}，相差 ${$(sal-liv)}。<span class="muted">命運卡和小店骰子屬可能發生的事，不計入。</span>${SAYB}</p></div>`)}})();
+
+// ---------- A07：按本局職業選取一句職業練習 ----------
+function jobLine21(){const j=job();if(!j)return'';const sc=S.dirSc||{},pri=S.pri,sec=S.sec;let like='';
+ if(pri){const top=Object.keys(sc).filter(k=>sc[k]===sc[pri]&&k!==pri),tie2=Object.keys(sc).filter(k=>k!==pri&&k!==sec&&sc[k]===sc[sec]);
+  like=`職業問卷中，你最突出的方向是${DLIKE21[pri]}${top.length?`（與${top.map(k=>DLIKE21[k]).join('、')}同分，由你選定）`:''}${sec?`，其次是${DLIKE21[sec]}${tie2.length?`（與${tie2.map(k=>DLIKE21[k]).join('、')}同分）`:''}`:''}，所以配對${j.name}。`}
+ const pr=A07J[S.job];return like+(pr?`<br><b>職業練習</b>　${pr}<span class="muted">（練習建議，不代表已做過，也不影響薪金）</span>`:'')}
+
+// ---------- T12：第 3 頁「你做了甚麼／這反映了甚麼／下一步小挑戰」；A08：每範疇選一則情境題解說（優先答錯）----------
+const PRAC5={B:'看清收支',S:'比較取捨',E:'儲蓄',G:'為夢想留錢',R:'為意外準備'};
+function list5(a){a=a.map(String);return a.length<=1?a.join(''):a.length===2?a.join(' 和 '):a.join('、')}
+const mon5=a=>a.length===2?`第 ${a[0]} 月和第 ${a[1]} 月`:`第 ${a.join('、')} 月`;
+function quiz5(k){const L=FQ4(),A=(S.fq40&&S.fq40.ans)||[],its=L.map((q,i)=>({q,i,a:A[i]})).filter(x=>x.q.d===FKD[k]);
+ if(S.mode==='team'||!S.fq40||!S.fq40.done||!its.length)return{sum:'',pick:null};
+ const wr=its.filter(x=>x.a!=null&&x.a!==3&&x.a!==x.q.a),un=its.filter(x=>x.a===3||x.a==null),ok=its.filter(x=>x.a===x.q.a);
+ const sum=wr.length?(wr.length===2?'情境題兩題都答錯。':'情境題答錯一題。'):ok.length===2?'情境題兩題都答對。':ok.length===1&&un.length?'情境題答對一題，另一題選了不確定。':un.length?'情境題選了不確定。':'';
+ const pick=wr[0]||un[0]||ok[ok.length-1]||null;return{sum,pick,wrong:!!wr[0]}}
+function p3row5(k,D){const fm=D.fm,ms=fm.input.months,H=D.H,n=H.length,J=band()==='J',out={do:'',why:'',nx:''};
+ if(k==='B'){const vm=ms.filter(m=>m.b2===0||m.b2===1),v=vm.length,s=vm.filter(m=>m.b2===1).length;
+  const kinds=[...new Set(Object.keys(S.fmm||{}).flatMap(m=>(S.fmm[m].b2s||[]).map(x=>x.kind==='shield'?'星盾':'另一個夢想')))];
+  const anyEar=(S.goalLog||[]).length||Object.keys(S.dflow||{}).length;
+  out.do=v?`${CNQ(v)}個月有可比較的付款（${kinds.join('、')}），${s===v?(v===1?'那次':`${CNQ(v)}次都`):`其中 ${s} 個月`}保留了其他目標的錢。`:anyEar?'這局在持有夢想預留款時，沒有另外付款（例如星盾或另一個夢想），所以未有可比較的例子。':'這局沒有為夢想預留星幣，未有「保留預留款」的例子。';
+  out.why=v===0?'未有例子，暫不判斷。':v===1?(s?'這是一次的例子，未足以看出習慣。':'那次動用了預留款。動用不代表做錯，只是作了取捨。'):v===2?(s===2?'兩次都保留了預留款。再多一個月的例子，就更容易看出你是否經常這樣做。':s===1?'一次保留、一次動用了預留款。動用不代表做錯，只是取捨。':'兩次都動用了預留款。動用不代表做錯，只是取捨。'):(s===v?`${CNQ(v)}個月都保留了預留款，付款前會先顧及已承諾的錢。`:`${CNQ(v)}個月中有 ${s} 個月保留了預留款。動用預留不代表決定錯誤，只是取捨。`);
+  out.nx=v<3?'下次買星盾或另一個夢想前，先說出付款後還剩多少，夠不夠留住夢想的錢。':STEP21.B}
+ if(k==='S'){const cm=(S.cmpLog||[]).length+Object.keys(S.fmm||{}).filter(m=>S.fmm[m].cmpRec).length,s1=ms.filter(m=>m.s1!=null),s2=ms.filter(m=>m.s2!=null),wr=ms.filter(m=>m.s1===0).map(m=>m.m);
+  out.do=!cm?'這局未用比一比。':`你比較了 ${cm} 次${s1.length?`，${s1.filter(m=>m.s1===1).length} 次算對${J?'價錢':'差價'}`:''}。`;
+  const pur=(S.cmpLog||[]).filter(e=>e.s2!=null);
+  out.why=!cm?'未有比較紀錄，不能推斷你怎樣取捨。':pur.length?`你說${pur[0].purpose==='save'?'想少花一點':'想得到更多星'}，最後的選擇${pur[0].s2===1?'符合':'和'}這個目的${pur[0].s2===1?'':'不同'}。`:'只憑差價，還看不出你更重視哪件物品。';
+  out.nx=wr.length?`第 ${wr[0]} 月可重看兩個標價，${J?'看看哪一件比較便宜':'再用較高的減去較低的'}。`:!cm?'下次選兩件商品按「＋加入比較」，先看差價再決定。':'下次比較時，可以先選一個目的：想少花一點，還是想得到更多星。'}
+ if(k==='E'){const dep=ms.filter(m=>(m.saved||0)>0),miss=ms.filter(m=>m.savePlan!=null&&(m.saved||0)<m.savePlan),w=(S.mv||[]).filter(x=>x.kind==='w'),neg=H.filter(h=>h.W<0).length;
+  out.do=dep.length?`${mon5(dep.map(m=>m.m))}${sameAll(dep.map(m=>m.saved))?`各存入 ${NUM(dep[0].saved)}`:`共存入 ${NUM(dep.reduce((a,m)=>a+m.saved,0))}`}，期末共有 ${NUM(S.pod)}。`:`這局沒有確認存入，期末${ER21}有 ${NUM(S.pod)}。`;
+  if(miss.length)out.do+=`${mon5(miss.map(m=>m.m))}有計劃，沒有確認存入。`;if(w.length)out.do+=`第 ${w[0].r} 月取出 ${NUM(w[0].amount)}。`;
+  out.why=dep.length===n?'你每月都先留起應急錢。':miss.length?'定計劃和確認存入是兩個步驟。':dep.length?`你有${CNQ(dep.length)}個月留起應急錢。`:'這局未有存入應急錢的行動。';if(neg)out.why+=`有 ${neg} 個月合共結餘是負數。`;
+  out.nx=miss.length?'下次按下確認後，看看儲錢罐餘額有沒有增加。':STEP21.E}
+ if(k==='G'){const ids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]),parts=[];
+  ids.forEach(id=>{const s=dreamStory(id),a=s.adds.map(x=>x.add);parts.push(a.length?`${dShort(id)}分${CNQ(a.length)}次預留${sameAll(a)?` ${NUM(a[0])}`:''}（共 ${NUM(s.ear||s.sum)}）${s.extra>0?`，付款時再付 ${NUM(s.extra)}`:'，剛好夠數'}`:`${dShort(id)}一次付清 ${NUM(s.price)}`)});
+  const g=S.goal&&!S.goal.done?S.goal:null;if(g)parts.push(`${dShort(g.id)}已預留 ${NUM(EAR21())}，還差 ${NUM(Math.max(0,g.D-EAR21()))}`);
+  out.do=parts.length?parts.join('；')+'。':'這局沒有在夢想燈塔選主目標。';
+  const earN=ids.filter(id=>dreamStory(id).adds.length).length+(g&&EAR21()>0?1:0);
+  out.why=earN>=2?'每個夢想的預留款分開計算，沒有重複算入。':earN===1?'你把目標分成每月小步。':ids.length?'你一次付清，沒有分月預留。':'未有目標紀錄，暫不判斷。';
+  out.nx=(S.goalLog||[]).length||ids.length?'下一局可試在第 2 月先算還差多少，再決定每月留多少。':'下一局可試先在夢想燈塔選一個主目標，再在第 2 月算算還差多少。'}
+ if(k==='R'){const cv=D.ev.filter(x=>x.cover>0),un=D.ev.find(x=>!x.shield&&x.loss>0);
+  out.do=cv.length?`${mon5(cv.map(x=>x.m))}${cv.length>1?'分別':''}代付 ${list5(cv.map(x=>NUM(x.cover)))}。${cv.length>1?`合共 ${NUM(D.covT)}，`:''}扣除${CNQ(D.bought)}次星盾費 ${NUM(D.fees)}，這局${D.covT-D.fees>0?`少付 ${NUM(D.covT-D.fees)}`:D.covT===D.fees?'兩者一樣':`多付 ${NUM(D.fees-D.covT)}`}。`:D.bought?`你買了${CNQ(D.bought)}次星盾，共付 ${NUM(D.fees)}；這局星盾沒有需要代付。`:un?`你沒有買星盾。第 ${un.m} 月${un.e.name}，自己付了 ${NUM(un.self)}。`:'你沒有買星盾，這局也沒有遇到要付錢的意外。';
+  out.why='下一局的事件可能不同。星盾是為不能預知的事作準備，結果好壞不代表當時決定對錯。';
+  out.nx=STEP21.R}
+ const q=quiz5(k);if(q.sum)out.why+=q.sum;
+ if(q.pick){const g=A08G[q.pick.q.id];out.q=`<span class="q8">${q.wrong?'答錯題':'情境題'}　${NW(q.pick.q.why)}${g?` → ${NW(g)}`:''}</span>`}
+ return out}
+function self5(D){const RF=(S.refl&&S.refl.ans)||[],qv=S.refl&&S.refl.qv;if(!(qv==='R2'||qv==='R3'))return'';const q1=RF[0],q2=RF[1],t=[];
+ if(q1!=null){if(q1===5)t.push('你還不確定自己哪一項做得最好。');else{const k=REFLK[q1],r=p3row5(k,D);t.push(`你覺得自己最擅長${SELF21[k]}。遊戲紀錄：${r.do}`)}}
+ if(q2!=null){const k=REFLK[q2],r=p3row5(k,D);t.push(`你最想練習${PRAC5[k]}。${r.do.replace(/。$/,'')}，${r.nx.replace(/^下次/,'下次試試').replace(/^下一局/,'下一局')}`)}
+ return t.length?`<div class="box self21"><p><b>自評怎樣連接行為？</b>　${t.join('　')}</p></div>`:''}
+function p3New(D,N){const sc=D.sc,rows=FK.map(k=>({k,...p3row5(k,D)}));
+ return `<section class="p3n">${v3Head(3,'Financial DNA')}<h1>我怎樣想，又怎樣做？</h1><div class="sun"><b>本局 ${f1(sc.T)} 分</b>　｜　${story21()}</div>
+ <table class="v3t t3n"><tr><td>財商範疇</td><td>你做了甚麼</td><td>這反映了甚麼</td><td>下一步小挑戰</td></tr>${rows.map(x=>`<tr><td>${FKN21[x.k]}</td><td>${x.do}</td><td>${x.why}</td><td>${x.nx}${x.q?'<br>'+x.q:''}</td></tr>`).join('')}</table>
+ ${self5(D)}<small>只描述本局已記錄的選擇；計劃不等於已付款，沒有作答的自評不作推測。學生版只顯示總分，不顯示各範疇分數。</small>${v3Foot(3,N)}</section>`}
+
+// ---------- A06：P1 封面（預覽：網址加 preview=1）----------
+function cover5(){const avn=(AV[S.av||0]||AV[0])[0],g=S.goal,R5=R();let id=null,tag='',st='';
+ const ids=S.done.slice().sort((a,b)=>S.doneR[a]-S.doneR[b]);
+ if(g&&g.id){id=g.id;tag=S.done.includes(id)?'已實現':'努力中'}else if(ids.length){id=ids[ids.length-1];tag='本局回顧'}
+ if(!id)return{avn,id:null,tag:'',img:I('title_d','cv5img'),st:`我走完了${CNQ(R5)}個月的港島生活。`,cap:`${avn} × 港島小鎮`};
+ const d=byId(DATA.dreams,id),done=S.done.includes(id),m=S.doneR[id];
+ if(!done){const P=EAR21();st=`我為${dShort(id)}留下 ${NUM(P)} 星幣。距離 ${NUM(DG(d))} 的目標，還差 ${NUM(Math.max(0,DG(d)-P))}。`}
+ else if(id==='D13'){const sh=shopLed();st=sh.length?(sh[0].amt<0?`我開了小店，第一次擲骰子時，才發現做生意也可能要多付錢。`:`我開了小店，第一次擲骰子就賺了 ${NUM(sh[0].amt)} 星幣。`):`我在第 ${m} 月開了小店，本局未有營業紀錄。`}
+ else if(id==='D16')st=m<R5?`我完成了港島小屋。從下個月起，每月生活費少了 ${CFG.living-Math.max(CFG.livingMin,CFG.living-CFG.houseCut)} 星幣。`:'我在最後一個月完成了港島小屋，本局已沒有下一個月。';
+ else if(id==='D15'){const k=Math.max(0,R5-m);st=k?`我在第 ${m} 月完成進修，之後${CNQ(k)}個月合共多收了 ${NUM(k*CFG.phdPlus)} 星幣。`:'我在最後一個月完成進修，本局沒有加薪月份。'}
+ else st=`我在第 ${m} 月${dDone(id)}。`;
+ return{avn,id,tag,img:DART(d,'cv5img'),st,cap:`${avn} × ${d.name}`}}
+function cover5html(){const c=cover5();return `<div class="cv5"><div class="cv5l">${c.img}<span class="cv5av">${I('av_'+c.avn,'cv5a')}</span></div><div class="cv5t"><b class="cv5c">${c.cap}</b>${c.tag?`<span class="cv5g ${c.tag==='努力中'?'go':c.tag==='本局回顧'?'rv':''}">${c.tag}</span>`:''}<p>${c.st}</p></div></div>`}
+
+// ---------- 報告組合：b4 版面上換第 3 頁、P1 職業練習及預覽封面、教師頁加試算欄 ----------
+function trialBox5(fm){const t=b5Trial(fm);if(t.error)return'';const b=t.B,f=x=>x==null?'—':x.toFixed(2);
+ return `<div class="box sm t5trial"><b>FMB 2.1 收支試算（只供教師並排核對，不覆蓋上表及稱號）</b><br>B2 有效 ${b.valid} 個月，保留 ${b.succ} 個月；K ${f(b.K)}、A ${f(b.A)}、C ${f(b.C)}；${STAGE5[b.stage]}${b.stage==='rank'?`，${b.prominent?'可列突出':b.eligible?'可列候選':'未達候選'}`:''}。正式：${t.official.code} ${t.official.display}　｜　試算：${t.code} ${t.display}${t.tie.length?`（並列 ${t.tie.join('、')}）`:''}${t.single?`（只有 ${t.single}）`:''}　→　${t.same?'相同':'<b>改變</b>'}。B1 只作說明：${t.b1Kept.length?`第 ${t.b1Kept.join('、')} 月逛完市集後仍保留預留款`:'沒有持有預留款的市集月份'}${t.b1Used.length?`；第 ${t.b1Used.join('、')} 月動用了`:''}。</div>`}
+function teachLog5(){const T=S.teach||[];if(!T.length)return'';const KN={unit:'每星成本',opp:'機會成本',cart:'購物車影響',lh:'未來幾個月',risk:'風險承受',phd:'博士進修提示'};
+ return `<p class="sm"><b>學階教學提示</b>　${T.map(x=>`第 ${x.r} 月${KN[x.kind]||x.kind}：已展示${x.expanded?'、主動展開':''}${x.confirmed?'、已確認':''}`).join('；')}（只供教學分析，不加分）</p>`}
+function v3Pages(teacher){const P=v3Pages_b4(teacher),D=v3Data(),N=teacher?6:4;
+ P[2]=p3New(D,N);
+ if(PV5)P[0]=P[0].replace(/<div class="v3hero-row">[\s\S]*?(?=<div><b class="kick">)/,`<div class="v3hero-row cv5row">${cover5html()}`).replace('<h1>我的財商足跡 Financial DNA</h1>','<h1>我的財商足跡 Financial DNA</h1><p class="pv5">封面預覽（preview=1）：正式版待 CHAI 確認後才啟用。</p>');
+ if(teacher){P[4]=P[4].replace('<h2>十項行為依據',trialBox5(D.fm)+'<h2>十項行為依據');P[5]=P[5].replace('<p class="sm"><b>數學與財商</b>',teachLog5()+'<p class="sm"><b>數學與財商</b>')}
+ return P}
+function v3Json(){const j=v3Json_b4(),D=v3Data();j.schema='hkl-report-3.1';j.versions.report=RPV;j.fmb.trialB=b5Trial(D.fm);j.teach=S.teach||[];j.preview=PV5;
+ j.p3=FK.map(k=>{const r=p3row5(k,D);return{k,do:r.do,why:r.why,next:r.nx,question:r.q?r.q.replace(/<[^>]+>/g,'').replace(/[\u0003\u0004]/g,''):null}});
+ j.cover=(()=>{const c=cover5();return{avatar:c.avn,dream:c.id,tag:c.tag,story:c.st}})();return j}
+// ===== v2.0-b5 完 =====
 
 document.addEventListener('pointerdown',()=>{if(TTS.blocked){TTS.blocked=0;TTS.akey=null;setTimeout(ttsAuto,0)}},true);
 setInterval(()=>{const c=document.getElementById('clock');if(c&&mem.w)c.textContent=Math.floor((Date.now()-mem.w.t0)/1000)},1000);
